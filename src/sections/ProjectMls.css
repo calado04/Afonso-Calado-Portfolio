@@ -40,13 +40,18 @@
   margin: 0;
 }
 
-/* A stand-in pitch behind the transparent replay video, so it reads as sitting over a live picture. */
+/*
+ * Deep graphite behind the transparent replay video: it soaks up light without
+ * being black, so the frame still reads against the page. replay.mp4 is baked
+ * over the same colour, so browsers without video alpha look identical.
+ */
 .mls__replay video {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: var(--radius);
-  background: var(--pitch) center / cover, var(--case-black);
+  background: #15171d;
 }
 
 .mls__disclaimer {

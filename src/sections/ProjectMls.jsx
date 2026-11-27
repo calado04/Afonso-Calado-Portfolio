@@ -99,7 +99,6 @@ export default function ProjectMls() {
 
           <figure className="mls__replay">
             <video
-              style={{ '--pitch': `url(${mls.replay.backdrop})` }}
               poster={mls.replay.poster}
               autoPlay={!reduceMotion}
               controls={reduceMotion}

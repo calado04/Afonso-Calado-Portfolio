@@ -10,7 +10,7 @@ export const mls = {
   title: 'MLS Scoreboard',
   tagline: 'Broadcast graphics · Concept redesign',
   oneLine:
-    'I redid the MLS score bug and its replay transition: a goal takes over the whole bar in the scoring team’s colour, and the replay cuts in with the league crest.',
+    'To elevate a plain broadcast graphic, I redesigned the MLS score bug: goals trigger a full-bar team colour takeover, followed by a dynamic league crest replay wipe.',
 
   meta: [
     { label: 'Type', value: 'Broadcast graphics' },
@@ -48,10 +48,9 @@ export const mls = {
     webm: `${media}/replay.webm`,
     mp4: `${media}/replay.mp4`,
     poster: `${media}/replay-poster.jpg`,
-    backdrop: `${media}/pitch.jpg`,
     title: 'Replay transition',
-    text: 'The crest sweeps across to cover the cut, then a small REPLAY bug stays in the corner while the replay runs. It is rendered with transparency, so it sits straight on top of the live picture.',
-    note: '7 s · rendered with an alpha channel · shown over a stand-in pitch',
+    text: 'A diagonal crest wipe covers the cut, transitioning into a corner REPLAY bug for the duration of the clip. Exported with full transparency, it drops straight onto live match footage.',
+    note: '7 s · rendered with an alpha channel',
   },
 
   disclaimer: 'Concept work. Not affiliated with or endorsed by Major League Soccer.',
