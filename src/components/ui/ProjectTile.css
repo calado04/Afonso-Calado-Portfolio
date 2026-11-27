@@ -1,0 +1,189 @@
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.tile--wide {
+  grid-column: span 7;
+  aspect-ratio: 7 / 5;
+  border-radius: var(--radius);
+}
+
+.tile--circle {
+  grid-column: span 5;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.tile__cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--ease-out);
+}
+
+.tile:hover .tile__cover {
+  transform: scale(1.04);
+}
+
+/* ---------- Drawn logo (e.g. Tonight) ---------- */
+
+/* Pure black with the soft violet glow from the app's own promo. */
+.tile__logo-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 46%, #2b2938 0%, #121118 38%, #000 72%);
+}
+
+.tile__logo {
+  font-size: clamp(2.5rem, 1rem + 4.4vw, 5.5rem);
+  color: #fff;
+  transform: translateY(-6%);
+  transition: transform 900ms var(--ease-out);
+}
+
+.tile--live:hover .tile__logo {
+  transform: translateY(-9%) scale(1.04);
+}
+
+.tile__label--bottom {
+  position: absolute;
+  bottom: var(--s-2);
+  left: 0;
+  right: 0;
+}
+
+/* ---------- Blurred colour field ---------- */
+
+.tile__field {
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  filter: blur(clamp(32px, 5vw, 72px));
+  transition: transform 1.2s var(--ease-out);
+}
+
+.tile:hover .tile__field {
+  transform: scale(1.12) rotate(6deg);
+}
+
+.tile__blob {
+  position: absolute;
+  border-radius: 50%;
+  animation: tile-drift 16s ease-in-out infinite alternate;
+}
+
+.tile__blob--a {
+  top: 18%;
+  left: 12%;
+  width: 55%;
+  height: 55%;
+}
+
+.tile__blob--b {
+  top: 38%;
+  left: 46%;
+  width: 40%;
+  height: 40%;
+  animation-duration: 12s;
+  animation-delay: -4s;
+}
+
+.tile__blob--c {
+  top: 8%;
+  left: 52%;
+  width: 45%;
+  height: 45%;
+  animation-duration: 20s;
+  animation-delay: -9s;
+}
+
+.tile__field--sky {
+  background: #0f1733;
+}
+
+.tile__field--sky .tile__blob--a {
+  background: #2f5ad8;
+}
+
+.tile__field--sky .tile__blob--b {
+  background: #a7bdff;
+}
+
+.tile__field--sky .tile__blob--c {
+  background: #18275c;
+}
+
+.tile__field--spiral {
+  background: #171b25;
+}
+
+.tile__field--spiral .tile__blob--a {
+  background: #4d5569;
+}
+
+.tile__field--spiral .tile__blob--b {
+  background: #9aa2b4;
+}
+
+.tile__field--spiral .tile__blob--c {
+  background: #2b3242;
+}
+
+@keyframes tile-drift {
+  from {
+    transform: translate(-6%, -4%) scale(1);
+  }
+
+  to {
+    transform: translate(8%, 6%) scale(1.15);
+  }
+}
+
+/* ---------- Label ---------- */
+
+.tile__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  padding: var(--s-2);
+  text-align: center;
+}
+
+.tile__title {
+  font-size: var(--t-tile);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.tile--circle .tile__title {
+  font-size: calc(var(--t-tile) * 0.8);
+}
+
+.tile__tags {
+  font-size: 0.9375rem;
+  opacity: 0.85;
+}
+
+@media (max-width: 760px) {
+  .tile--wide,
+  .tile--circle {
+    grid-column: 1 / -1;
+  }
+
+  .tile--circle {
+    justify-self: center;
+    width: 86%;
+  }
+}

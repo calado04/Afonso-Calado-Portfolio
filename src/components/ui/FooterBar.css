@@ -1,0 +1,28 @@
+.footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  mix-blend-mode: difference;
+  color: #fff;
+}
+
+.footer-bar__tags {
+  justify-self: end;
+}
+
+@media (max-width: 520px) {
+  .footer-bar__tags {
+    display: none;
+  }
+
+  .footer-bar {
+    grid-template-columns: 1fr auto;
+  }
+}

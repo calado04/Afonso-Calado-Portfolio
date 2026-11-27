@@ -1,0 +1,21 @@
+.tonight-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.tonight-logo__pin {
+  width: 1.9em;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 0.5em rgba(205, 200, 255, 0.45));
+}
+
+.tonight-logo__word {
+  font-size: 0.9em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}

@@ -1,0 +1,34 @@
+:root {
+  /* Colour — deep blue-black night, soft white ink, one blue from the dotted sky */
+  --c-paper: #0b0d13;
+  --c-ink: #eceef4;
+  --c-muted: #8d94a7;
+  --c-line: rgba(236, 238, 244, 0.12);
+  --c-surface: #151925;
+  --c-blue: #7f9cff;
+
+  color-scheme: dark;
+
+  /* Type — one neo-grotesk, sizes do the work */
+  --f-sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  --t-small: 0.8125rem;
+  --t-body: 1.0625rem;
+  --t-intro: clamp(1.5rem, 1rem + 1.6vw, 2.375rem);
+  --t-tile: clamp(3.5rem, 1rem + 9vw, 10rem);
+
+  /* Space (8pt) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-12: 6rem;
+  --s-16: 8rem;
+
+  --edge: max(16px, 1.5vw); /* the reference runs content close to the screen edge */
+  --radius: 24px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
