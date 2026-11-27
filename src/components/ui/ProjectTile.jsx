@@ -1,4 +1,5 @@
 import TonightLogo from './TonightLogo';
+import MlsBoard from './MlsBoard';
 
 import './ProjectTile.css';
 
@@ -7,6 +8,11 @@ const VISUALS = {
   'tonight-logo': () => (
     <div className="tile__logo-field" aria-hidden="true">
       <TonightLogo className="tile__logo" />
+    </div>
+  ),
+  'mls-board': () => (
+    <div className="tile__logo-field tile__logo-field--pitch" aria-hidden="true">
+      <MlsBoard className="tile__board" />
     </div>
   ),
 };

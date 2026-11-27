@@ -1,0 +1,61 @@
+/* MLS page: broadcast-monitor black, with the live board as the hero. */
+.case--mls {
+  --case-black: #07080b;
+}
+
+.mls__mark {
+  width: min(100%, 300px);
+  font-size: 1rem;
+}
+
+.mls__live {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.mls__frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 80vh;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius);
+  background: var(--case-black);
+}
+
+.mls__hint {
+  font-size: 0.9375rem;
+}
+
+.mls__statement {
+  grid-column: auto;
+}
+
+.mls__replay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+/* A stand-in pitch behind the transparent replay video, so it reads as sitting over a live picture. */
+.mls__replay video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--pitch) center / cover, var(--case-black);
+}
+
+.mls__disclaimer {
+  margin-top: var(--s-3);
+  font-size: var(--t-small);
+}
+
+@media (max-width: 600px) {
+  .mls__frame {
+    aspect-ratio: 4 / 3;
+  }
+}

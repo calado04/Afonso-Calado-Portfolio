@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goal Scoreboard Promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080b;--ink:#f4f5f7;--mute:#7a808c;--line:rgba(255,255,255,.08);--seg:rgba(255,255,255,.12)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#07080b;--ink:#f4f5f7}}
+:root[data-theme="dark"]{--bg:#07080b;--ink:#f4f5f7}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"Barlow Condensed",system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+.stage{position:relative;height:100%;min-height:340px;display:grid;place-items:center;isolation:isolate;padding:0 16px}
+.bg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.glow{position:absolute;top:50%;width:90vmax;height:70vmax;transform:translateY(-50%);border-radius:50%;opacity:.14;filter:blur(40px)}
+.glow.l{left:-45vmax}.glow.r{right:-45vmax}
+.lines{position:absolute;inset:-50%;background:repeating-linear-gradient(115deg,transparent 0 46px,var(--line) 46px 47px);animation:drift 14s linear infinite;mask-image:radial-gradient(closest-side,#000 30%,transparent 85%);-webkit-mask-image:radial-gradient(closest-side,#000 30%,transparent 85%)}
+@keyframes drift{to{transform:translateX(102px)}}
+.bignum{position:absolute;right:4vw;bottom:-6vmin;font-size:46vmin;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.07);letter-spacing:-.02em;will-change:transform,opacity}
+.rail{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent)}
+.rail.t{top:calc(50% - min(12vw,130px))}.rail.b{top:calc(50% + min(12vw,130px))}
+.hud{position:absolute;left:24px;right:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.hud.top{top:20px}.hud.bot{bottom:20px;gap:16px}
+.live{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff2d46;box-shadow:0 0 0 0 rgba(255,45,70,.6);animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(255,45,70,0)}}
+.board{position:relative;width:min(100%,1080px);will-change:transform}
+.board svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+.meta{position:absolute;left:0;right:0;top:calc(100% + 22px);display:flex;justify-content:center;align-items:center;gap:14px;font-size:clamp(13px,1.6vw,17px);letter-spacing:.3em;font-weight:600;color:var(--mute);text-transform:uppercase}
+.chip{width:22px;height:4px}
+.prog{display:flex;gap:4px;flex:1;max-width:520px}
+.prog i{flex:1;height:3px;background:var(--seg);position:relative;overflow:hidden}
+.prog i b{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(0)}
+.ctrl{display:flex;gap:6px}
+.ctrl button{all:unset;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);color:var(--ink);font:600 13px "Barlow Condensed",sans-serif}
+.ctrl button:hover{background:rgba(255,255,255,.08)}
+.ctrl button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html.capture .board{width:1560px}
+html.capture .lines{display:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media (max-width:600px){.hud{left:16px;right:16px;font-size:11px;letter-spacing:.16em}.hud .r{display:none}.meta{top:calc(100% + 14px)}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="board" id="board">
+    <svg id="sb" viewBox="0 0 486 37" xmlns="http://www.w3.org/2000/svg" font-family="Barlow Condensed, sans-serif">
+      <defs>
+        <clipPath id="clip"><rect width="486" height="37"/></clipPath>
+        <linearGradient id="sheenG" x1="0" x2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity=".38"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="ts" x="-20%" y="-50%" width="140%" height="200%">
+          <feDropShadow dx="0" dy=".6" stdDeviation=".9" flood-color="#000" flood-opacity=".3"/>
+        </filter>
+      </defs>
+      <g clip-path="url(#clip)">
+        <rect width="103" height="37" fill="#000"/>
+        <text id="clock" x="51.5" y="26.4" text-anchor="middle" fill="#fff" font-size="22" font-weight="700" letter-spacing=".6">00:00</text>
+        <rect id="hc" x="103" width="38" height="37"/>
+        <rect x="141" width="152" height="37" fill="#DCDCDC"/>
+        <rect x="296" width="152" height="37" fill="#DCDCDC"/>
+        <rect x="293" width="1" height="37" fill="#888888"/>
+        <rect x="295" width="1" height="37" fill="#888888"/>
+        <rect id="ac" x="448" width="38" height="37"/>
+        <text id="hn" x="158" y="27" font-size="24" font-weight="700" fill="#000" letter-spacing=".4">ATL</text>
+        <g id="hsG"><text id="hs" x="280" y="27.2" text-anchor="end" font-size="25" font-weight="700" fill="#000">0</text></g>
+        <g id="asG"><text id="as" x="308.5" y="27.2" font-size="25" font-weight="700" fill="#000">0</text></g>
+        <text id="an" x="429" y="27" text-anchor="end" font-size="24" font-weight="700" fill="#000" letter-spacing=".4">MIA</text>
+
+        <rect id="fill" y="0" height="37" width="0"/>
+        <polygon id="sheen" points="0,37 16,0 52,0 36,37" fill="url(#sheenG)" opacity="0"/>
+        <g id="golo" filter="url(#ts)" opacity="0">
+          <text id="goloEcho" x="243" y="29.2" text-anchor="middle" font-size="30" font-weight="800" fill="none" stroke="#FFFFFF" stroke-width=".5">GOAL</text>
+          <text id="goloT" x="243" y="29.2" text-anchor="middle" font-size="30" font-weight="800" fill="#FFFFFF">GOAL</text>
+        </g>
+        <g id="wipe">
+          <polygon id="w1" points="0,37 20,0 580,0 560,37"/>
+          <polygon id="w2" points="566,37 586,0 600,0 580,37"/>
+          <polygon id="w3" points="-12,37 8,0 15,0 -5,37" fill="#FFFFFF"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <canvas id="fx"></canvas>
+</div>
+
+<script>
+(() => {
+  // [homeColor, home, away, awayColor, scorer 0=home 1=away]
+  const FX = [
+    ["#762130","ATL","MIA","#D5849D",0],
+    ["#C39E6D","LAFC","LA","#00245D",1],
+    ["#5D9741","SEA","POR","#004812",0],
+    ["#6CACE4","NYC","RBNY","#ED1E36",1],
+    ["#F05323","CIN","CLB","#FEDD00",0],
+    ["#00B140","ATX","DAL","#E81F3E",1],
+    ["#633492","ORL","CLT","#1A85C8",0],
+    ["#B1872D","PHI","DC","#EF3E42",1],
+    ["#DD004A","STL","SKC","#91B0D5",0],
+    ["#00A3E0","SD","SJ","#0067B1",1],
+    ["#ECE83A","NSH","CHI","#C8102E",0],
+    ["#CE0E2D","NE","MTL","#0033A1",1],
+    ["#B81137","TOR","MIN","#8CD2F4",0],
+    ["#FF6B00","HOU","COL","#960A2C",1],
+    ["#B30838","RSL","VAN","#00245E",0]
+  ];
+  const N = FX.length, D = 6.8, W = 486, H = 37;
+  const GOAL = 3.0, FILL_END = 3.36, GOLO_IN = 3.2, BURST = 3.3, GOLO_OUT = 4.45,
+        RET0 = 4.6, RET1 = 5.0, POP0 = 5.0, POP1 = 5.42, WIPE = 0.3;
+
+  // pacing: fixture 1 holds 3.0s before the goal, the montage (2-15) only 1.2s
+  const GPRE = FX.map((_,i) => i === 0 ? 3.0 : 1.2);
+  const DUR = GPRE.map(g => g + (D - GOAL));
+  const START = []; let LOOP = 0; DUR.forEach(d => { START.push(LOOP); LOOP += d; });
+  // cumulative scoreline before each fixture (left = home-side goals, right = away-side goals)
+  const CUM = []; { let h = 0, a = 0; FX.forEach(f => { CUM.push([h,a]); f[4] ? a++ : h++; }); }
+  // u = time on the fixture-1 timeline, so every event after the goal keeps the same offsets
+  function locate(T){
+    const m = T - Math.floor(T/LOOP)*LOOP;
+    let i = N-1; while(i > 0 && START[i] > m) i--;
+    const t = m - START[i];
+    return { idx:i, t, u: t + (GOAL - GPRE[i]) };
+  }
+  const $ = id => document.getElementById(id);
+  const el = {
+    clock:$("clock"), hc:$("hc"), ac:$("ac"), hn:$("hn"), an:$("an"), hs:$("hs"), as:$("as"),
+    hsG:$("hsG"), asG:$("asG"), fill:$("fill"), sheen:$("sheen"), golo:$("golo"),
+    goloT:$("goloT"), goloEcho:$("goloEcho"), wipe:$("wipe"), w1:$("w1"), w2:$("w2"),
+    board:$("board"), sb:$("sb"),
+    cv:$("fx"), stage:$("stage")
+  };
+
+  // ---- easing ----
+  const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+  const seg = (t,a,b) => clamp((t-a)/(b-a));
+  const lerp = (a,b,e) => a + (b-a)*e;
+  const outCubic = x => 1 - Math.pow(1-x,3);
+  const inOutCubic = x => x<.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2;
+  const outBack = (x,s=1.9) => 1 + (s+1)*Math.pow(x-1,3) + s*Math.pow(x-1,2);
+  const outExpo = x => x===1 ? 1 : 1 - Math.pow(2,-10*x);
+  function bezier(p1x,p1y,p2x,p2y){
+    const cx=3*p1x, bx=3*(p2x-p1x)-cx, ax=1-cx-bx, cy=3*p1y, by=3*(p2y-p1y)-cy, ay=1-cy-by;
+    const sx=t=>((ax*t+bx)*t+cx)*t, sy=t=>((ay*t+by)*t+cy)*t, dx=t=>(3*ax*t+2*bx)*t+cx;
+    return x => { if(x<=0) return 0; if(x>=1) return 1; let t=x;
+      for(let i=0;i<8;i++){ const e=sx(t)-x, d=dx(t); if(Math.abs(e)<1e-5||!d) break; t-=e/d; }
+      return sy(clamp(t)); };
+  }
+  const snap = bezier(.72,0,.12,1);      // broadcast takeover curve
+  const retract = bezier(.6,0,.2,1);
+
+
+  // ---- fixture setup ----
+  let cur = -1;
+  const pad = n => String(n).padStart(2,"0");
+  function setFixture(i){
+    cur = i;
+    const [hcol,h,a,acol] = FX[i];
+    el.hc.setAttribute("fill",hcol); el.ac.setAttribute("fill",acol);
+    el.hn.textContent = h; el.an.textContent = a;
+    parts.length = 0;
+  }
+
+  // ---- confetti ----
+  const ctx = el.cv.getContext("2d");
+  const parts = [];
+  let dpr = 1;
+  function resize(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    const r = el.stage.getBoundingClientRect();
+    el.cv.width = r.width*dpr; el.cv.height = r.height*dpr;
+  }
+  addEventListener("resize", resize); resize();
+
+  function burst(count, spread, speedMul){
+    const sr = el.stage.getBoundingClientRect(), r = el.sb.getBoundingClientRect();
+    const k = r.width / W;
+    for(let n=0;n<count;n++){
+      const ribbon = Math.random() < .35;
+      const ang = -Math.PI/2 + (Math.random()-.5)*Math.PI*1.45;
+      const sp = (90 + Math.random()*230) * k * speedMul;
+      parts.push({
+        x: r.left - sr.left + (W/2 + (Math.random()-.5)*spread)*k,
+        y: r.top - sr.top + (H/2 + (Math.random()-.5)*20)*k,
+        vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp,
+        w: (ribbon ? 6 + Math.random()*5 : 2.2 + Math.random()*2.6) * k,
+        h: (ribbon ? 1 + Math.random()*.6 : 1.4 + Math.random()*1.8) * k,
+        rot: Math.random()*Math.PI*2, vr: (Math.random()-.5)*14,
+        flip: Math.random()*Math.PI*2, vf: 5 + Math.random()*12,
+        sway: Math.random()*Math.PI*2, swayA: (8 + Math.random()*16)*k,
+        age: 0, life: 1.3 + Math.random()*1.2, k
+      });
+    }
+  }
+  function stepConfetti(dt){
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0,0,el.cv.width,el.cv.height);
+    if(!parts.length) return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.fillStyle = "#FFFFFF";
+    const drag = Math.pow(.22, dt);
+    for(let i=parts.length-1;i>=0;i--){
+      const p = parts[i];
+      p.age += dt;
+      if(p.age > p.life){ parts.splice(i,1); continue; }
+      p.vx *= drag; p.vy = p.vy*drag + 230*p.k*dt;
+      p.x += p.vx*dt + Math.cos(p.sway + p.age*4)*p.swayA*dt;
+      p.y += p.vy*dt;
+      p.rot += p.vr*dt; p.flip += p.vf*dt;
+      const fade = 1 - clamp((p.age - p.life*.55)/(p.life*.45));
+      ctx.globalAlpha = fade;
+      ctx.save();
+      ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.scale(1, Math.max(.08, Math.abs(Math.cos(p.flip)))); // 3D flip
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // ---- frame render ----
+  const tf = (cx,cy,s) => `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`;
+  function render(T){
+    const L0 = locate(T), idx = L0.idx, t = L0.u, tr = L0.t;
+    if(idx !== cur) setFixture(idx);
+    const [hcol,,,acol,sc] = FX[idx];
+    const scol = sc ? acol : hcol;
+
+    // clock: accelerated match time
+    const startS = (12 + (idx*29) % 74)*60 + (idx*17) % 60;
+    const gs = Math.floor(startS + tr*14);
+    el.clock.textContent = `${pad(Math.floor(gs/60))}:${pad(gs%60)}`;
+
+    // score
+    const goal = t >= GOAL;
+    const [ch,ca] = CUM[idx];
+    el.hs.textContent = ch + (goal && sc===0 ? 1 : 0);
+    el.as.textContent = ca + (goal && sc===1 ? 1 : 0);
+
+    // color takeover + retract
+    const b0 = sc ? 448 : 103, b1 = sc ? 486 : 141;
+    let e = 0;
+    if(t >= GOAL && t < RET0) e = snap(seg(t,GOAL,FILL_END));
+    else if(t >= RET0 && t < RET1) e = 1 - retract(seg(t,RET0,RET1));
+    if(e > 0){
+      const L = lerp(b0,0,e), R = lerp(b1,W,e);
+      el.fill.setAttribute("x",L); el.fill.setAttribute("width",R-L);
+      el.fill.setAttribute("fill",scol);
+    } else el.fill.setAttribute("width",0);
+
+    // sheen across fill
+    const sh = seg(t,3.12,3.72);
+    if(sh>0 && sh<1){
+      el.sheen.setAttribute("opacity", Math.sin(sh*Math.PI)*.9);
+      const x = sc ? lerp(W+20,-60,outCubic(sh)) : lerp(-60,W+20,outCubic(sh));
+      el.sheen.setAttribute("transform",`translate(${x} 0)`);
+    } else el.sheen.setAttribute("opacity",0);
+
+    // GOLO typography
+    if(t >= GOLO_IN && t < RET0){
+      const pin = seg(t,GOLO_IN,GOLO_IN+.34), pout = seg(t,GOLO_OUT,GOLO_OUT+.18);
+      const s = lerp(2.3,1,outBack(pin,1.7)) * lerp(1,.88,pout);
+      const ls = lerp(0,9,outExpo(seg(t,GOLO_IN,GOLO_OUT+.1)));
+      el.golo.setAttribute("opacity", clamp(pin*4) * (1-pout));
+      el.goloT.setAttribute("transform", tf(243,18.5,s));
+      el.goloT.style.letterSpacing = ls+"px";
+      el.goloT.setAttribute("x", 243 + ls/2);
+      const ec = seg(t,GOLO_IN+.22,GOLO_IN+.85);
+      el.goloEcho.style.letterSpacing = ls+"px";
+      el.goloEcho.setAttribute("x", 243 + ls/2);
+      el.goloEcho.setAttribute("transform", tf(243,18.5,lerp(1,1.75,outCubic(ec))));
+      el.goloEcho.setAttribute("opacity", ec>0 && ec<1 ? (1-ec)*.7 : 0);
+    } else el.golo.setAttribute("opacity",0);
+
+    // score pop on reveal
+    const pp = seg(t,POP0,POP1), pg = sc ? el.asG : el.hsG, og = sc ? el.hsG : el.asG;
+    og.removeAttribute("transform");
+    if(pp>0 && pp<1) pg.setAttribute("transform", tf(sc?314.5:274,18.5, lerp(1.55,1,outBack(pp,2.4))));
+    else pg.removeAttribute("transform");
+
+    // impact jolt
+    const j = seg(t,BURST,BURST+.5);
+    if(j>0 && j<1){
+      const d = Math.pow(1-j,3);
+      el.board.style.transform = `translateY(${Math.sin(j*40)*3*d}px) scale(${1+.018*d})`;
+    } else el.board.style.transform = "";
+
+    // match wipe (cover end of fixture, reveal start of next)
+    let wp = -1, wf = FX[idx];
+    if(t > D-WIPE){ wp = (t-(D-WIPE))/(2*WIPE); wf = FX[(idx+1)%N]; }
+    else if(tr < WIPE && T >= DUR[0]){ wp = (tr+WIPE)/(2*WIPE); }
+    if(wp >= 0){
+      el.wipe.style.display = "";
+      el.w1.setAttribute("fill", wf[0]); el.w2.setAttribute("fill", wf[3]);
+      el.wipe.setAttribute("transform",`translate(${lerp(-600,498,inOutCubic(wp))} 0)`);
+    } else el.wipe.style.display = "none";
+  }
+
+  // ---- loop / controls ----
+  const CAPTURE = new URLSearchParams(location.search).has("capture");
+  let T = CAPTURE ? LOOP : WIPE + .01, last = performance.now(), playing = true, prevT = locate(T).u;
+  function tick(dt){
+    if(playing) T += dt;
+    const t = locate(T).u;
+    if(playing){
+      if(prevT < BURST && t >= BURST){ burst(120,150,1); }
+      if(prevT < BURST+.12 && t >= BURST+.12){ burst(60,260,.75); }
+    }
+    prevT = t;
+    render(T);
+    stepConfetti(playing ? dt : 0);
+  }
+  function frame(now){
+    tick(Math.min(.05,(now-last)/1000)); last = now;
+    requestAnimationFrame(frame);
+  }
+  // capture mode: frames are stepped externally at a fixed rate
+  window.__capture = { step: tick, total: LOOP, ready: () => document.fonts.ready };
+  const jump = d => { let c = Math.floor(T/LOOP), k = locate(T).idx + d; if(k < 0){ k += N; c--; } if(k >= N){ k -= N; c++; } T = Math.max(0,c)*LOOP + START[k] + WIPE + .01; prevT = locate(T).u; parts.length = 0; };
+  const toggle = () => { playing = !playing; };
+  addEventListener("keydown", e => {
+    if(e.code === "Space"){ e.preventDefault(); toggle(); }
+    else if(e.key === "ArrowRight") jump(1);
+    else if(e.key === "ArrowLeft") jump(-1);
+  });
+  document.fonts && document.fonts.ready.then(resize);
+  if(CAPTURE){ document.documentElement.classList.add("capture"); resize(); tick(0); }
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

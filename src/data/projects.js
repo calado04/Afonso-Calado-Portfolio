@@ -18,7 +18,15 @@ export const projects = [
     tags: ['iOS app', 'Nightlife'],
     href: '#tonight',
   },
-  { id: '02', status: 'soon', shape: 'circle', palette: 'spiral', tags: ['Broadcast'] },
+  {
+    id: '02',
+    status: 'live',
+    shape: 'circle',
+    visual: 'mls-board',
+    title: 'MLS Scoreboard',
+    tags: ['Broadcast', 'Motion'],
+    href: '#mls',
+  },
   { id: '03', status: 'soon', shape: 'circle', palette: 'spiral', tags: ['Motion'] },
   { id: '04', status: 'soon', shape: 'wide', palette: 'sky', tags: ['UI System'] },
 ];
