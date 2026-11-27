@@ -22,7 +22,7 @@ export const projects = [
     id: '02',
     status: 'live',
     shape: 'circle',
-    visual: 'mls-board',
+    visual: 'mls-crest',
     title: 'MLS Scoreboard',
     tags: ['Broadcast', 'Motion'],
     href: '#mls',

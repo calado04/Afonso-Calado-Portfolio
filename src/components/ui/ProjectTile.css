@@ -63,23 +63,24 @@
   right: 0;
 }
 
-/* MLS scoreboard tile: the board on a dark field lit in both teams' colours. */
+/* MLS tile: the league crest on a dark field lit in the crest's red and navy. */
 .tile__logo-field--pitch {
   background:
-    radial-gradient(circle at 12% 50%, rgba(118, 33, 48, 0.55), transparent 45%),
-    radial-gradient(circle at 88% 50%, rgba(213, 132, 157, 0.35), transparent 45%),
-    repeating-linear-gradient(115deg, transparent 0 22px, rgba(255, 255, 255, 0.04) 22px 23px),
+    radial-gradient(circle at 30% 30%, rgba(200, 32, 38, 0.35), transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(0, 120, 200, 0.25), transparent 50%),
     #07080b;
 }
 
-.tile__board {
-  width: 82%;
+.tile__crest {
+  width: 42%;
+  height: auto;
   transform: translateY(-8%);
+  filter: drop-shadow(0 16px 30px rgba(0, 0, 0, 0.55));
   transition: transform 900ms var(--ease-out);
 }
 
-.tile--live:hover .tile__board {
-  transform: translateY(-10%) scale(1.04);
+.tile--live:hover .tile__crest {
+  transform: translateY(-11%) scale(1.05);
 }
 
 /* ---------- Blurred colour field ---------- */
