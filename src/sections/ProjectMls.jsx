@@ -98,19 +98,12 @@ export default function ProjectMls() {
           <p className="case__statement mls__statement">{mls.replay.text}</p>
 
           <figure className="mls__replay">
-            <video
-              poster={mls.replay.poster}
-              autoPlay={!reduceMotion}
-              controls={reduceMotion}
-              muted
-              loop
-              playsInline
-              preload="auto"
-              aria-label="Replay transition: the MLS crest sweeps across the screen, then a REPLAY bug appears in the corner"
-            >
-              <source src={mls.replay.webm} type="video/webm" />
-              <source src={mls.replay.mp4} type="video/mp4" />
-            </video>
+            <iframe
+              className="mls__replay-frame"
+              src={mls.replay.src}
+              title="Replay transition: the MLS crest wipes diagonally across the screen, then a REPLAY bug appears in the corner"
+              loading="lazy"
+            />
             <figcaption className="caps muted">{mls.replay.note}</figcaption>
           </figure>
         </div>

@@ -41,11 +41,10 @@
 }
 
 /*
- * Deep graphite behind the transparent replay video: it soaks up light without
- * being black, so the frame still reads against the page. replay.mp4 is baked
- * over the same colour, so browsers without video alpha look identical.
+ * Deep graphite behind the transparent replay preview: it soaks up light without
+ * being black, so the frame still reads against the page.
  */
-.mls__replay video {
+.mls__replay-frame {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;

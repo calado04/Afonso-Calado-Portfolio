@@ -45,12 +45,11 @@ export const mls = {
   ],
 
   replay: {
-    webm: `${media}/replay.webm`,
-    mp4: `${media}/replay.mp4`,
-    poster: `${media}/replay-poster.jpg`,
+    // `?alpha` makes the page transparent, so it sits on the graphite panel.
+    src: `${media}/replay.html?alpha`,
     title: 'Replay transition',
     text: 'A diagonal crest wipe covers the cut, transitioning into a corner REPLAY bug for the duration of the clip. Exported with full transparency, it drops straight onto live match footage.',
-    note: '7 s · rendered with an alpha channel',
+    note: '8 s loop · live preview, exported with an alpha channel',
   },
 
   disclaimer: 'Concept work. Not affiliated with or endorsed by Major League Soccer.',
