@@ -1,0 +1,103 @@
+# Afonso Calado — Portfolio
+
+Personal portfolio of **Afonso Calado**, a UI and motion designer. This file is the handoff from the Claude chat where the site was built (Oct 30 – Nov 28, 2026): what the site is, how it works, every decision Afonso made along the way, and what is still open. Read it before changing anything.
+
+- Live: https://afonso-calado-portfolio.vercel.app
+- Repo: https://github.com/calado04/Afonso-Calado-Portfolio (branch `main`)
+- Deploy: Vercel project `afonso-calado-portfolio` (Hobby). **Every push to `main` deploys automatically.** `vercel.json` sets Vite, `npm run build`, output `dist`.
+
+## Who Afonso is (shapes all copy)
+
+- Name on the site is **Afonso Calado**. Never "Beshii" (an early working name he dropped).
+- Calls himself a **UI and motion designer**. Designing for **games and live broadcast is his goal, not his current job** — copy must say he is working towards it, never that he is a game or broadcast designer.
+- Got into UI by tweaking the UI of **GTA FiveM scripts**, then **Roblox Studio**; now wants it as a career.
+- Tools: Figma, Adobe After Effects, Adobe Illustrator, Adobe Photoshop. AI: Claude, ChatGPT, Gemini (Higgsfield was removed at his request).
+- Approach in his words: he pictures an idea first, then adapts it to himself, using AI to ease the repetitive work.
+- Snowboards — that is why the About section has his two snowboarding photos.
+- Contact: afonsocalado06@gmail.com · LinkedIn https://www.linkedin.com/in/afonso-calado-97811b312/
+- He writes his own project copy and often sends exact wording: use his text verbatim when he gives it.
+
+## Design direction (decided, keep it)
+
+How the look evolved, so you don't repeat rejected ideas:
+
+1. First version was a heavy "broadcast HUD" theme (timecode, LIVE tally, TV monitors). **Rejected: "too much".**
+2. Rebuilt minimal, inspired by **victoriaboyko.com** (he sent screenshots): a short intro paragraph top-left with uppercase nav top-right, name fixed in the header once the intro scrolls away, a fixed bottom bar (year · link · hashtags), compact project tiles that alternate **wide rounded rectangle and circle** with a big title or number and a few hashtags, very little text.
+3. Switched from white to a **dark theme** (deep blue-black `#0b0d13`, soft white ink) for readability.
+
+Rules he has stated:
+
+- Minimal and calm. Not broadcast-styled chrome.
+- **No handwritten-looking or italic serif fonts.** One sans: Inter Tight. Barlow Condensed only inside the MLS graphics.
+- First person in copy ("I…"), brief, describing what he does — not third person, not a list of tools in the intro.
+- Snowboard photos are **rounded rectangles**, not circles.
+- The background: inspired by his two reference images (blue/white dotted cloud halftone → white/grey hand-drawn spiral), but **drawn in code, never the images themselves** (they looked low quality). No dots behind the hero text (he couldn't read it). Darker blue, fewer dots.
+- Replay preview background: not black, not a pitch — a light-absorbing deep graphite `#15171d`.
+
+## Stack
+
+React 18 + Vite 5, GSAP 3 (ScrollTrigger, SplitText, `@gsap/react` `useGSAP`), Lenis smooth scroll, one React Bits component (`SplitText`, copied from the React Bits GitHub repo because the registry was unreachable; leave it unmodified). `vite-plugin-singlefile` inlines JS/CSS/photos into `dist/index.html`; `base: './'` so `dist/` also opens by double-clicking `index.html`.
+
+```bash
+npm install
+npm run dev
+npm run build   # dist/index.html + copied /public media; keep dist/ together
+```
+
+## Structure
+
+```
+src/
+  App.jsx                 routes: home | #tonight | #mls
+  data/profile.js         intro, about lines, toolGroups (+ logos), contact   ← edit copy here
+  data/projects.js        project tiles (status, shape, visual, tags, href)
+  data/tonight.js         Tonight case-study copy (year/role/status = placeholders)
+  data/mls.js             MLS case-study copy (year/role = placeholders)
+  lib/gsap.js             registers ScrollTrigger, SplitText, useGSAP — import GSAP from here
+  lib/signal.js           shared { progress } the background canvas reads (0 sky → 1 spiral)
+  lib/lenis.js, lib/navigate.js, hooks/useRoute.js   tiny hash router + smooth section links
+  hooks/useSmoothScroll.js  Lenis driven by gsap.ticker, ScrollTrigger.refresh on fonts/load
+  components/background/SkyToSpiral.jsx + fields.js   canvas: dots slide onto an Archimedean spiral
+  components/ui/          Header, FooterBar, ProjectTile, ToolTile (3D tool tiles), TonightLogo (SVG), MlsBoard (SVG)
+  sections/               Intro, Work, About, ProjectTonight, ProjectMls (+ CSS each)
+  styles/tokens.css       colours, type scale, spacing
+public/
+  projects/tonight/       loop.mp4, promo.mp4, posters, screens/*.jpg
+  projects/mls/           scoreboard.html, scorer.html, replay.html, crest.png, assets/ (empty, see TODO)
+  tools/                  cleaned tool logo PNGs
+```
+
+## Page flow
+
+- **Home:** Intro paragraph ("Hi, I'm Afonso Calado, a UI and motion designer. I picture an idea, then make it real on screen.") → Work tiles (scrolling through them morphs the background dots into the spiral) → About ("Hey there," + his lines, 3D tool tiles in Design / AI rows, email + LinkedIn, two snowboard photos) → fixed footer bar `2026 © · PROJECTS > · #ui #motion`.
+- **Tile 01 Tonight** (`#tonight`): his native iOS nightlife app for Lisbon. Tile shows the Tonight pin logo (redrawn as SVG). Page: logo, one-liner, meta, 15 s phone loop, problem, 4 screens, design decisions, build notes (315 tests), vertical promo. Screen 08's post photo was replaced with his DJ photo at his request.
+- **Tile 02 MLS Scoreboard** (`#mls`): concept redesign of the MLS score bug. Tile shows the MLS crest he supplied. Page order: header with his intro text → live `scoreboard.html` (15 fixtures, goal takeover) → **Goal scorer card** (`scorer.html`) → the goal update (4 points) → replay transition (`replay.html?alpha`, his text) → back link + "Concept work. Not affiliated with or endorsed by Major League Soccer."
+- **Tiles 03–04:** placeholder "soon" tiles (Motion, UI System).
+
+## His HTML animations (embedded as iframes)
+
+The MLS files in `public/projects/mls/` are **Afonso's own HTML animations**. Treat them as his work: replace them when he sends a new version, and only make embed fixes. When he sends an update, re-apply these fixes to the new copy:
+
+- `replay.html`: `.frame` pinned with `position:absolute; left:50%; top:50%; margin:-540px 0 0 -960px` (his original drifts off-centre below 1920px wide); `new ResizeObserver(fit).observe(document.documentElement)` after the first `fit()`; `html.alpha{color-scheme:dark}` so the transparent iframe doesn't paint white. Embedded with `?alpha`.
+- `scorer.html`: a small script before his main script hides any `<svg image>` whose file doesn't load (no broken-image icon).
+
+## Gotchas learned the hard way
+
+- Inside `useGSAP({ scope })`, a selector string like `'#intro'` for `trigger`/`endTrigger` is looked up **inside the scope only**. For elements outside the component pass the element: `document.getElementById('intro')`.
+- Call `ScrollTrigger.refresh()` after fonts/images settle (done in `useSmoothScroll`), or start positions are wrong.
+- Media paths are **relative** (`projects/…`, `tools/…`) so the site works on Vercel, from disk and inside a sub-path. CSS `url()` to `/public` files gets processed by Vite: set those from JSX (CSS variable) instead.
+- Videos are too big to inline, so `dist/` is index.html + media, not one file.
+- Respect `prefers-reduced-motion` (already wired: GSAP reveals skip, canvas stops drifting, videos get controls).
+- Check phone width (390px): no horizontal overflow.
+
+## Open TODOs
+
+1. **MLS scorer card images missing:** `public/projects/mls/assets/miami-crest.webp` and `assets/messi.webp`. Afonso must supply them (do not download a photo of a real player from the web). They appear automatically once added.
+2. Placeholders to fill from Afonso: Tonight `year`, `role`, `status` (`src/data/tonight.js`); MLS `year`, `role` (`src/data/mls.js`).
+3. Tiles 03 and 04 are "soon" placeholders until he has more projects.
+
+## Working with Afonso
+
+- He iterates fast with short messages and screenshots; make the change, check it visually (desktop + phone), deploy.
+- After each change: build, push to `main` (Vercel deploys), tell him in a line or two what changed. He prefers no long explanations.
+- Commit as `Afonso Calado <afonsocalado06@gmail.com>`.
