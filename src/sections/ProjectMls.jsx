@@ -74,6 +74,16 @@ export default function ProjectMls() {
         <figcaption className="muted mls__hint">{mls.scoreboard.hint}</figcaption>
       </figure>
 
+      {/* ---------- Goal scorer card ---------- */}
+      <section className="case__section edge case__reveal">
+        <h2 className="caps muted case__label">{mls.scorer.label}</h2>
+
+        <div className="case__body">
+          <p className="case__statement mls__statement">{mls.scorer.text}</p>
+          <iframe className="mls__frame" src={mls.scorer.src} title={mls.scorer.title} loading="lazy" />
+        </div>
+      </section>
+
       {/* ---------- Goal update ---------- */}
       <section className="case__section edge case__reveal">
         <h2 className="caps muted case__label">The goal update</h2>

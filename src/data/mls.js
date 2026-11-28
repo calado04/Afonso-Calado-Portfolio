@@ -25,6 +25,15 @@ export const mls = {
     hint: 'Live preview. Click it, then press Space to pause and the arrow keys to change match.',
   },
 
+  scorer: {
+    src: `${media}/scorer.html`,
+    title: 'Goal scorer card: a drawer drops out of the score bug with the scorer’s crest, name, number and minute',
+    label: 'Goal scorer card',
+    text: 'After the goal, a drawer drops out of the score bug with the scorer’s card: club crest, name, shirt number and minute, with the player photo cut in on the diagonal. It holds for six seconds, then folds back into the bar.',
+    // The card loads these two images from projects/mls/assets/.
+    images: ['assets/miami-crest.webp', 'assets/messi.webp'],
+  },
+
   goalUpdate: [
     {
       title: 'Colour takeover',
