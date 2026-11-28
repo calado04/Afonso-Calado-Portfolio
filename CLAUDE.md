@@ -63,7 +63,7 @@ src/
   styles/tokens.css       colours, type scale, spacing
 public/
   projects/tonight/       loop.mp4, promo.mp4, posters, screens/*.jpg
-  projects/mls/           scoreboard.html, scorer.html, replay.html, crest.png, assets/ (empty, see TODO)
+  projects/mls/           scoreboard.html, scorer.html, replay.html, crest.png, assets/ (scorer card: messi.webp, miami-crest.webp — supplied by Afonso)
   tools/                  cleaned tool logo PNGs
 ```
 
@@ -92,9 +92,8 @@ The MLS files in `public/projects/mls/` are **Afonso's own HTML animations**. Tr
 
 ## Open TODOs
 
-1. **MLS scorer card images missing:** `public/projects/mls/assets/miami-crest.webp` and `assets/messi.webp`. Afonso must supply them (do not download a photo of a real player from the web). They appear automatically once added.
-2. Placeholders to fill from Afonso: Tonight `year`, `role`, `status` (`src/data/tonight.js`); MLS `year`, `role` (`src/data/mls.js`).
-3. Tiles 03 and 04 are "soon" placeholders until he has more projects.
+1. Placeholders to fill from Afonso: Tonight `year`, `role`, `status` (`src/data/tonight.js`); MLS `year`, `role` (`src/data/mls.js`).
+2. Tiles 03 and 04 are "soon" placeholders until he has more projects.
 
 ## Working with Afonso
 
