@@ -153,6 +153,7 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 
   const el = { hA:$("hA"), hB:$("hB"), slash:$("slash"), crest:$("crest"), bug:$("bug"), bugText:$("bugText"), flash:$("flash"),
                bugMaskText:$("bugMaskText"), shine:$("shine"), twinkle:$("twinkle") };
+  let bugRight = null;
   let textEnd = null; // right edge of REPLAY text in bug space, measured once fonts are in
 
   // unfold: scale perpendicular to the x+y=300 diagonal (s = 0 collapses the shield onto the slash)
@@ -215,7 +216,10 @@ svg.ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
     if(bugOn){
       const inn = outExpo(seg(t,OPEN,OPEN+.25));
       el.bug.setAttribute("opacity", inn);
-      el.bug.setAttribute("transform", `translate(${64 - 24*(1-inn)} 52)`);
+      // anchored top-right: right edge of the word sits 64px from the frame edge, slides in from the right
+      if(bugRight === null){ const b = el.bugText.getBBox(); if(b.width) bugRight = b.x + b.width; }
+      const bx = 1920 - 64 - (bugRight ?? 260);
+      el.bug.setAttribute("transform", `translate(${bx + 24*(1-inn)} 52)`);
       const ph = ((t-OPEN) % 1.0) / 1.0; // 1s blink: on 0.6s, off 0.4s, 60ms fades
       const on = ph < .6 ? clamp((.6-ph)/.06) : clamp((ph-.94)/.06);
       el.bugText.setAttribute("opacity", .12 + .88*on);
