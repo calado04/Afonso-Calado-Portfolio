@@ -13,9 +13,9 @@ export default function ProjectMls() {
   const rootRef = useRef(null);
   const reduceMotion = prefersReducedMotion();
 
-  // Plain black ground, like a broadcast monitor.
+  // Background: the soft blue glow only (progress 1 = halftone fully dissolved).
   useEffect(() => {
-    signal.progress = 0;
+    signal.progress = 1;
   }, []);
 
   useGSAP(

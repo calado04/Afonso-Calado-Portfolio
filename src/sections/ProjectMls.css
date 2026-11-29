@@ -1,6 +1,9 @@
 /* MLS page: broadcast-monitor black, with the live board as the hero. */
 .case--mls {
   --case-black: #07080b;
+
+  /* The page sits on the background canvas's soft blue glow; the frames keep their black. */
+  background: transparent;
 }
 
 .mls__mark {
