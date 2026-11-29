@@ -67,9 +67,14 @@ export default function About() {
           <a className="link-underline" href={`mailto:${contact.email}`}>
             {contact.email}
           </a>
-          <a className="caps link-underline" href={contact.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </a>
+          <span className="about__links">
+            <a className="caps link-underline" href={contact.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="caps link-underline" href={contact.resume} target="_blank" rel="noreferrer">
+              Resume
+            </a>
+          </span>
         </div>
       </div>
 

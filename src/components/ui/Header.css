@@ -42,4 +42,8 @@
   .header__links {
     gap: var(--s-2);
   }
+
+  .header__link--wide {
+    display: none;
+  }
 }

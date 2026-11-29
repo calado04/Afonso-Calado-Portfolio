@@ -14,7 +14,7 @@ Personal portfolio of **Afonso Calado**, a UI and motion designer. This file is 
 - Tools: Figma, Adobe After Effects, Adobe Illustrator, Adobe Photoshop. AI: Claude, ChatGPT, Gemini (Higgsfield was removed at his request).
 - Approach in his words: he pictures an idea first, then adapts it to himself, using AI to ease the repetitive work.
 - Snowboards — that is why the About section has his two snowboarding photos.
-- Contact: afonsocalado06@gmail.com · LinkedIn https://www.linkedin.com/in/afonso-calado-97811b312/
+- Contact: afonsocalado06@gmail.com · LinkedIn https://www.linkedin.com/in/afonso-calado-97811b312/ · resume PDF at `public/Afonso_Calado_Resume.pdf` (it includes his phone number; he chose to publish it)
 - He writes his own project copy and often sends exact wording: use his text verbatim when he gives it.
 
 ## Design direction (decided, keep it)
@@ -65,6 +65,7 @@ public/
   projects/tonight/       loop.mp4, promo.mp4, posters, screens/*.jpg
   projects/mls/           scoreboard.html, scorer.html, replay.html, crest.png, assets/ (scorer card: messi.webp, miami-crest.webp — supplied by Afonso)
   tools/                  cleaned tool logo PNGs
+  Afonso_Calado_Resume.pdf  his resume (EN). Linked from the header (hidden on phones) and the About contact row; replace the file to update
 ```
 
 ## Page flow

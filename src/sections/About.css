@@ -31,6 +31,11 @@
   margin-top: var(--s-3);
 }
 
+.about__links {
+  display: flex;
+  gap: var(--s-3);
+}
+
 /* ---------- Photos ---------- */
 
 .about__photos {

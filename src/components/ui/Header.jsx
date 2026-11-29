@@ -9,6 +9,8 @@ const LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Contacts', href: '#contact' },
   { label: 'LinkedIn', href: contact.linkedin },
+  // Hidden on phones (no room); the About contact row links it there.
+  { label: 'Resume', href: contact.resume, newTab: true, wideOnly: true },
 ];
 
 /**
@@ -56,11 +58,11 @@ export default function Header({ route }) {
       <nav aria-label="Main">
         <ul className="header__links">
           {LINKS.map((link) => (
-            <li key={link.label}>
+            <li key={link.label} className={link.wideOnly ? 'header__link--wide' : undefined}>
               <a
                 className="caps link-underline"
                 href={link.href}
-                {...(link.href.startsWith('http') && { target: '_blank', rel: 'noreferrer' })}
+                {...((link.newTab || link.href.startsWith('http')) && { target: '_blank', rel: 'noreferrer' })}
               >
                 {link.label}
               </a>
