@@ -41,15 +41,15 @@ export const mls = {
     },
     {
       title: 'GOAL in the bar',
-      text: 'The word lands oversized, settles in with a slight overshoot and spreads out, with a fading echo behind it.',
+      text: 'The word comes in oversized, overshoots a little as it settles, then spreads out with a fading echo behind it.',
     },
     {
       title: 'Impact',
-      text: 'A short jolt of the board, a sheen across the colour and two bursts of white confetti sell the moment.',
+      text: 'The board shakes for a moment, a sheen runs across the colour and two bursts of white confetti go off.',
     },
     {
       title: 'Score pop and match wipe',
-      text: 'The new score pops in once the bar clears. An angled wipe in the next match’s colours hands over to the next fixture.',
+      text: 'The new score pops in once the bar clears. Then an angled wipe in the next match’s colours brings in the next fixture.',
     },
   ],
 

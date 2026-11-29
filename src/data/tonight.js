@@ -11,7 +11,7 @@ export const tonight = {
   title: 'Tonight',
   tagline: 'Nightlife discovery for Lisbon · iOS app',
   oneLine:
-    "Tonight shows where the night is happening right now. It puts a live 3D map of Lisbon's bars, clubs and parties, a city photo feed, and the people you go out with in one pitch-black app.",
+    "Tonight shows which places in Lisbon are busy right now. A live 3D map of bars, clubs and parties, a photo feed from around the city and the people you go out with, all in one black app.",
 
   meta: [
     { label: 'Platform', value: 'Native iOS app · SwiftUI' },
@@ -24,7 +24,7 @@ export const tonight = {
   heroVideo: { src: `${media}/loop.mp4`, poster: `${media}/loop-poster.jpg` },
 
   problem:
-    "Deciding where to go out is scattered across Instagram stories, group chats and word of mouth. Nothing shows, at a glance and in the moment, which places are busy tonight, what your friends are posting from them, and how to get there.",
+    "To decide where to go out, you check Instagram stories, group chats and whatever friends tell you. No single app shows which places are busy tonight, what your friends are posting from there and how to get there.",
 
   screens: [
     {
@@ -52,7 +52,7 @@ export const tonight = {
   decisions: [
     {
       title: 'Pure #000 black, no borders',
-      text: "It's an app used in dark streets and clubs. OLED black keeps it quiet and lets the photos carry the colour. Light mode is supported as well.",
+      text: "People use it in dark streets and clubs, so the screen stays black and the photos are the only colour. There's a light mode too.",
     },
     {
       title: 'Frosted glass over content',
@@ -60,11 +60,11 @@ export const tonight = {
     },
     {
       title: 'Rounded type and icons',
-      text: 'Used throughout, for a softer, more social feel.',
+      text: 'Rounded type and icons everywhere make it feel softer and friendlier.',
     },
     {
-      title: 'Notifications limited on purpose',
-      text: "Only events worth leaving what you're doing for become notifications. That's why likes alert only from Mutuals.",
+      title: 'Few notifications',
+      text: "The app only notifies you about things worth stopping for. Likes only send an alert when they come from a Mutual.",
     },
   ],
 
