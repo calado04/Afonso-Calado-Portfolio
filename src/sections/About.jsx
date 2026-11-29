@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 
-import ToolTile from '../components/ui/ToolTile';
+import ToolDock from '../components/ui/ToolDock';
 import { about, contact, toolGroups } from '../data/profile';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
@@ -61,20 +61,7 @@ export default function About() {
           </p>
         ))}
 
-        <div className="tools">
-          {toolGroups.map((group) => (
-            <div key={group.label} className="tools__group">
-              <p className="caps muted">{group.label}</p>
-              <ul className="tools__grid">
-                {group.tools.map((tool) => (
-                  <li key={tool.name}>
-                    <ToolTile tool={tool} palette={group.palette} />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <ToolDock groups={toolGroups} />
 
         <div id="contact" className="about__contact about__reveal">
           <a className="link-underline" href={`mailto:${contact.email}`}>

@@ -7,22 +7,18 @@ export const about = [
   "I'm Afonso, a UI and motion designer. I'm working towards designing for games and live broadcast.",
   'It started with playing around with the UI of GTA FiveM scripts, then building in Roblox Studio. Now I want to make it my career.',
   'I picture something first, then adapt it to me. AI eases the repetitive work so I can stay on the idea.',
-  "When I'm not designing, I'm snowboarding.",
 ];
 
 /**
- * Tools, shown as 3D tiles in the About section.
- * `palette` picks the tile colour field: 'sky' (blues) or 'spiral' (greys).
+ * Tools, shown as a floating dock of app icons in the About section (components/ui/ToolDock).
  *
- * `logo` is an image in /public/tools; without one the tile shows the tool's name.
+ * `logo` is an image in /public/tools.
  * `fill` is the background colour of an icon that is itself a square (the
- * Adobe icons): the icon then covers the whole face and the tile's sides take
- * that colour.
+ * Adobe icons): the icon then fills the whole plate.
  */
 export const toolGroups = [
   {
     label: 'Design',
-    palette: 'sky',
     tools: [
       { name: 'Figma', logo: 'tools/figma.png' },
       { name: 'After Effects', maker: 'Adobe', logo: 'tools/after-effects.png', fill: '#01015b' },
@@ -32,7 +28,6 @@ export const toolGroups = [
   },
   {
     label: 'AI',
-    palette: 'spiral',
     tools: [
       { name: 'Claude', logo: 'tools/claude.png' },
       { name: 'ChatGPT', logo: 'tools/chatgpt.png' },
