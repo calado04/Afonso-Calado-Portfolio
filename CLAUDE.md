@@ -31,7 +31,7 @@ Rules he has stated:
 - **No handwritten-looking or italic serif fonts.** One sans: Inter Tight. Barlow Condensed only inside the MLS graphics.
 - First person in copy ("I…"), brief, describing what he does — not third person, not a list of tools in the intro.
 - Snowboard photos are **rounded rectangles**, not circles.
-- The background: inspired by his two reference images (blue/white dotted cloud halftone → white/grey hand-drawn spiral), but **drawn in code, never the images themselves** (they looked low quality). No dots behind the hero text (he couldn't read it). Darker blue, fewer dots.
+- The background: inspired by his reference images, but **drawn in code, never the images themselves** (they looked low quality). It starts as a blue dotted-cloud halftone (small square dots, clouds left empty) and fades into a soft blurred blue glow rising from the bottom left into a dark top right. This replaced an earlier halftone → hand-drawn spiral version (Nov 29, 2026). No dots behind the hero text (he couldn't read it). Darker blue, not too many dots.
 - Replay preview background: not black, not a pitch — a light-absorbing deep graphite `#15171d`.
 
 ## Stack
@@ -54,10 +54,10 @@ src/
   data/tonight.js         Tonight case-study copy (year/role/status = placeholders)
   data/mls.js             MLS case-study copy (year/role = placeholders)
   lib/gsap.js             registers ScrollTrigger, SplitText, useGSAP — import GSAP from here
-  lib/signal.js           shared { progress } the background canvas reads (0 sky → 1 spiral)
+  lib/signal.js           shared { progress } the background canvas reads (0 halftone sky → 1 soft glow)
   lib/lenis.js, lib/navigate.js, hooks/useRoute.js   tiny hash router + smooth section links
   hooks/useSmoothScroll.js  Lenis driven by gsap.ticker, ScrollTrigger.refresh on fonts/load
-  components/background/SkyToSpiral.jsx + fields.js   canvas: dots slide onto an Archimedean spiral
+  components/background/SkyToGlow.jsx + fields.js   canvas: halftone squares dissolve into a soft blue glow
   components/ui/          Header, FooterBar, ProjectTile, ToolTile (3D tool tiles), TonightLogo (SVG), MlsBoard (SVG)
   sections/               Intro, Work, About, ProjectTonight, ProjectMls (+ CSS each)
   styles/tokens.css       colours, type scale, spacing
@@ -69,7 +69,7 @@ public/
 
 ## Page flow
 
-- **Home:** Intro paragraph ("Hi, I'm Afonso Calado, a UI and motion designer. I picture an idea, then make it real on screen.") → Work tiles (scrolling through them morphs the background dots into the spiral) → About ("Hey there," + his lines, 3D tool tiles in Design / AI rows, email + LinkedIn, two snowboard photos) → fixed footer bar `2026 © · PROJECTS > · #ui #motion`.
+- **Home:** Intro paragraph ("Hi, I'm Afonso Calado, a UI and motion designer. I picture an idea, then make it real on screen.") → Work tiles (scrolling through them dissolves the halftone dots into the soft glow) → About ("Hey there," + his lines, 3D tool tiles in Design / AI rows, email + LinkedIn, two snowboard photos) → fixed footer bar `2026 © · PROJECTS > · #ui #motion`.
 - **Tile 01 Tonight** (`#tonight`): his native iOS nightlife app for Lisbon. Tile shows the Tonight pin logo (redrawn as SVG). Page: logo, one-liner, meta, 15 s phone loop, problem, 4 screens, design decisions, build notes (315 tests), vertical promo. Screen 08's post photo was replaced with his DJ photo at his request.
 - **Tile 02 MLS Scoreboard** (`#mls`): concept redesign of the MLS score bug. Tile shows the MLS crest he supplied. Page order: header with his intro text → live `scoreboard.html` (15 fixtures, goal takeover) → **Goal scorer card** (`scorer.html`) → the goal update (4 points) → replay transition (`replay.html?alpha`, his text) → back link + "Concept work. Not affiliated with or endorsed by Major League Soccer."
 - **Tiles 03–04:** placeholder "soon" tiles (Motion, UI System).

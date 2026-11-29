@@ -11,7 +11,7 @@ export const tonight = {
   title: 'Tonight',
   tagline: 'Nightlife discovery for Lisbon · iOS app',
   oneLine:
-    "Tonight shows which places in Lisbon are busy right now. A live 3D map of bars, clubs and parties, a photo feed from around the city and the people you go out with, all in one black app.",
+    "Tonight shows which places in Lisbon are busy right now. A live 3D map of bars, clubs and parties, a photo feed from around the city and the people you go out with, all in one app.",
 
   meta: [
     { label: 'Platform', value: 'Native iOS app · SwiftUI' },

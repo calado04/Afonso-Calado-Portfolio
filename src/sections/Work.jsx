@@ -12,7 +12,7 @@ export default function Work() {
 
   useGSAP(
     () => {
-      // Background: scrolling through the work turns the dotted sky into the spiral.
+      // Background: scrolling through the work fades the dotted sky into the soft glow.
       gsap.to(signal, {
         progress: 1,
         ease: 'none',

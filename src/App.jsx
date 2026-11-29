@@ -1,7 +1,7 @@
 import useSmoothScroll from './hooks/useSmoothScroll';
 import useRoute from './hooks/useRoute';
 
-import SkyToSpiral from './components/background/SkyToSpiral';
+import SkyToGlow from './components/background/SkyToGlow';
 import Header from './components/ui/Header';
 import FooterBar from './components/ui/FooterBar';
 
@@ -17,7 +17,7 @@ export default function App() {
 
   return (
     <>
-      <SkyToSpiral />
+      <SkyToGlow />
       <Header route={route} />
 
       <main>
