@@ -12,9 +12,9 @@ export default function ProjectTonight() {
   const rootRef = useRef(null);
   const reduceMotion = prefersReducedMotion();
 
-  // The app's own look is pure black: keep the dotted background empty here.
+  // Background: the soft blue glow only (progress 1 = halftone fully dissolved).
   useEffect(() => {
-    signal.progress = 0;
+    signal.progress = 1;
   }, []);
 
   useGSAP(
@@ -50,7 +50,7 @@ export default function ProjectTonight() {
   );
 
   return (
-    <article ref={rootRef} className="case" aria-labelledby="case-title">
+    <article ref={rootRef} className="case case--tonight" aria-labelledby="case-title">
       {/* ---------- Header ---------- */}
       <header className="case__head edge">
         <a className="caps link-underline case__back" href="#work">

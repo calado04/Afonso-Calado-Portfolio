@@ -11,6 +11,11 @@
   padding-bottom: var(--s-8);
 }
 
+/* Tonight sits on the background canvas's soft blue glow instead of flat black. */
+.case--tonight {
+  background: transparent;
+}
+
 /* ---------- Header ---------- */
 
 .case__head {
