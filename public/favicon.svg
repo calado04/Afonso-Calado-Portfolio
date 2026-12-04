@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="glow" cx="0.05" cy="1" r="0.9">
-      <stop offset="0" stop-color="#46607f"/>
-      <stop offset="0.55" stop-color="#1c2a40"/>
-      <stop offset="1" stop-color="#0b0d13"/>
-    </radialGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
-  <g fill="none" stroke="#eceef4" stroke-width="6.5">
-    <path d="M7.5 47 L18.5 17.5 L29.5 47 M11.6 38.5 H25.4" stroke-linejoin="miter"/>
-    <path d="M55.2 24.6 A11.6 11.6 0 1 0 55.2 39.4" stroke-linecap="butt"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -14 58 58">
+  <style>
+    .fill { fill: #0b0d13; }
+    .line { fill: none; stroke: #0b0d13; }
+    @media (prefers-color-scheme: dark) {
+      .fill { fill: #eceef4; }
+      .line { stroke: #eceef4; }
+    }
+  </style>
+  <!-- A and C share the same 30-unit cap height. Dark ink on light tabs, white on dark tabs. -->
+  <path class="fill" fill-rule="evenodd"
+    d="M0 30 L9 0 H15 L24 30 H17.3 L15.5 24 H8.5 L6.7 30 Z M10.15 18.5 H13.85 L12 12.33 Z"/>
+  <path class="line" stroke-width="6.4" d="M50.58 5.96 A11.8 11.8 0 1 0 50.58 24.04"/>
 </svg>
