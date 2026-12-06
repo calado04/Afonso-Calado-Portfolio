@@ -58,10 +58,12 @@ export default function ProjectTonight() {
         </a>
 
         <div className="case__intro">
-          <TonightLogo className="case__mark" withWordmark={false} />
-          <h1 id="case-title" className="case__title">
-            {tonight.title}
-          </h1>
+          <div className="case__title-row">
+            <h1 id="case-title" className="case__title">
+              {tonight.title}
+            </h1>
+            <TonightLogo className="case__mark" withWordmark={false} />
+          </div>
           <p className="caps muted">{tonight.tagline}</p>
           <p className="case__lede">{tonight.oneLine}</p>
         </div>
