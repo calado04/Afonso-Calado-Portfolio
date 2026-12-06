@@ -8,7 +8,7 @@ import { lenisRef } from './lenis';
  * leaving the project page first if needed. Section links never change the
  * URL, so the browser's own jump never fights the smooth scroll.
  */
-export const PROJECT_ROUTES = ['tonight', 'mls'];
+export const PROJECT_ROUTES = ['tonight', 'mls', 'resume'];
 
 let pendingTarget = null;
 

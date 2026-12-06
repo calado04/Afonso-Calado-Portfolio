@@ -10,6 +10,7 @@ import Work from './sections/Work';
 import About from './sections/About';
 import ProjectTonight from './sections/ProjectTonight';
 import ProjectMls from './sections/ProjectMls';
+import Resume from './sections/Resume';
 
 export default function App() {
   useSmoothScroll();
@@ -23,6 +24,7 @@ export default function App() {
       <main>
         {route === 'tonight' && <ProjectTonight />}
         {route === 'mls' && <ProjectMls />}
+        {route === 'resume' && <Resume />}
         {route === 'home' && (
           <>
             <Intro />

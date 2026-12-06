@@ -20,6 +20,8 @@ export default function useRoute() {
     const onClick = (event) => {
       const link = event.target.closest('a[href^="#"]');
       if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      // Links meant for a new tab (the resume) open there instead of routing in place.
+      if (link.target === '_blank') return;
       event.preventDefault();
       navigate(link.getAttribute('href'));
     };

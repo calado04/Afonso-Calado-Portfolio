@@ -48,7 +48,7 @@ npm run build   # dist/index.html + copied /public media; keep dist/ together
 
 ```
 src/
-  App.jsx                 routes: home | #tonight | #mls
+  App.jsx                 routes: home | #tonight | #mls | #resume
   data/profile.js         intro, about lines, toolGroups (+ logos), contact   ← edit copy here
   data/projects.js        project tiles (status, shape, visual, tags, href)
   data/tonight.js         Tonight case-study copy
@@ -65,7 +65,11 @@ public/
   projects/tonight/       loop.mp4, promo.mp4, posters, screens/*.jpg
   projects/mls/           scoreboard.html, scorer.html, replay.html, crest.png, assets/ (scorer card: messi.webp, miami-crest.webp — supplied by Afonso)
   tools/                  cleaned tool logo PNGs
-  Afonso_Calado_Resume.pdf  his resume (EN). Linked from the header (hidden on phones) and the About contact row; replace the file to update
+  Afonso_Calado_Resume.pdf  his resume (EN), linked as "Open as PDF" at the end of the #resume page
+  resume/resume.jpg       image of the resume shown on the #resume page (sections/Resume.jsx). The header (hidden on phones)
+                          and About "Resume" links open #resume in a new tab. When he sends a new PDF, replace it AND re-render the image:
+                          qlmanage -t -s 2400 -o "$TMPDIR" public/Afonso_Calado_Resume.pdf
+                          sips -s format jpeg -s formatOptions 75 "$TMPDIR/Afonso_Calado_Resume.pdf.png" --out public/resume/resume.jpg
 ```
 
 ## Page flow

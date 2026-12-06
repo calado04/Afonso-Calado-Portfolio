@@ -9,7 +9,7 @@ const LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Contacts', href: '#contact' },
   { label: 'LinkedIn', href: contact.linkedin },
-  // Hidden on phones (no room); the About contact row links it there.
+  // Opens the resume page in a new tab. Hidden on phones (no room); the About contact row links it there.
   { label: 'Resume', href: contact.resume, newTab: true, wideOnly: true },
 ];
 

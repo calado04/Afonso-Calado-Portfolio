@@ -40,5 +40,8 @@ export const contact = {
   email: 'afonsocalado06@gmail.com',
   linkedin: 'https://www.linkedin.com/in/afonso-calado-97811b312/',
   // PDF in /public, relative so it also works from disk. Replace the file to update it.
-  resume: 'Afonso_Calado_Resume.pdf',
+  // The resume page (opens in a new tab) shows an image of the CV; the PDF is linked at its end.
+  resume: '#resume',
+  resumePdf: 'Afonso_Calado_Resume.pdf',
+  resumeImage: 'resume/resume.jpg',
 };

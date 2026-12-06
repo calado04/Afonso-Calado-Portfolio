@@ -1,0 +1,41 @@
+.resume {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-4);
+  padding-top: calc(var(--s-12) + var(--s-2));
+  padding-bottom: var(--s-12);
+}
+
+.resume__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: min(100%, 900px);
+}
+
+.resume__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.resume__sheet {
+  display: block;
+  width: min(100%, 900px);
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.resume__end {
+  display: flex;
+  justify-content: center;
+  width: min(100%, 900px);
+  padding-top: var(--s-2);
+}
+
+.resume__pdf {
+  font-size: var(--t-intro);
+  letter-spacing: -0.02em;
+}
