@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-import MlsBoard from '../components/ui/MlsBoard';
 import { mls } from '../data/mls';
 import { signal } from '../lib/signal';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
@@ -50,9 +49,9 @@ export default function ProjectMls() {
         </a>
 
         <div className="case__intro">
-          <MlsBoard className="case__mark mls__mark" />
-          <h1 id="case-title" className="case__title">
-            {mls.title}
+          <h1 id="case-title" className="case__title-row mls__title">
+            <img className="case__mark mls__crest" src="projects/mls/crest.png" alt="MLS" />
+            <span className="case__title">{mls.title}</span>
           </h1>
           <p className="caps muted">{mls.tagline}</p>
           <p className="case__lede">{mls.oneLine}</p>

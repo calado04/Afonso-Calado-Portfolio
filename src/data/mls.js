@@ -5,7 +5,7 @@
 const media = 'projects/mls';
 
 export const mls = {
-  title: 'MLS Scoreboard',
+  title: 'Display Redesign',
   tagline: 'Broadcast graphics · Concept redesign',
   oneLine:
     'To elevate a plain broadcast graphic, I redesigned the MLS score bug: goals trigger a full-bar team colour takeover, followed by a dynamic league crest replay wipe.',

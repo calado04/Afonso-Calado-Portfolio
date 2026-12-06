@@ -6,9 +6,17 @@
   background: transparent;
 }
 
-.mls__mark {
-  width: min(100%, 300px);
-  font-size: 1rem;
+/* Header: the MLS crest on the left, "Display Redesign" on the right. */
+.mls__title {
+  margin: 0;
+  font-weight: inherit;
+}
+
+.mls__crest {
+  display: block;
+  flex: none;
+  width: auto;
+  height: calc(var(--t-tile) * 1.5);
 }
 
 .mls__live {

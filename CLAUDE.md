@@ -58,7 +58,7 @@ src/
   lib/lenis.js, lib/navigate.js, hooks/useRoute.js   tiny hash router + smooth section links
   hooks/useSmoothScroll.js  Lenis driven by gsap.ticker, ScrollTrigger.refresh on fonts/load
   components/background/SkyToGlow.jsx + fields.js   canvas: halftone squares dissolve into a soft blue glow
-  components/ui/          Header, FooterBar, ProjectTile, ToolDock (tool icons dock), TonightLogo (SVG), MlsBoard (SVG)
+  components/ui/          Header, FooterBar, ProjectTile, ToolDock (tool icons dock), TonightLogo (SVG)
   sections/               Intro, Work, About, ProjectTonight, ProjectMls (+ CSS each)
   styles/tokens.css       colours, type scale, spacing
 public/
@@ -72,7 +72,7 @@ public/
 
 - **Home:** Intro paragraph ("Hi, I'm Afonso Calado, a UI and motion designer. I picture an idea, then make it real on screen.") → Work tiles (scrolling through them dissolves the halftone dots into the soft glow) → About ("Hey there," + his lines, a floating dock of flat tool icons, Design | AI split by a divider, magnifying under the cursor with the name on hover, email + LinkedIn, two snowboard photos). The old 3D tool tiles were dropped as "not modern nor creative"; the "When I'm not designing, I'm snowboarding." line was removed at his request (Nov 29, 2026) → fixed footer bar `2026 © · PROJECTS > · #ui #motion`.
 - **Tile 01 Tonight** (`#tonight`): his native iOS nightlife app for Lisbon. The page sits on the soft blue glow background (sets `signal.progress = 1`), not flat black. Tile shows the Tonight pin logo (redrawn as SVG). Page: logo, one-liner, meta, 15 s phone loop, problem, 4 screens, design decisions, build notes (315 tests), vertical promo. Screen 08's post photo was replaced with his DJ photo at his request.
-- **Tile 02 MLS Scoreboard** (`#mls`): concept redesign of the MLS score bug. Tile shows the MLS crest he supplied. The page sits on the soft blue glow background (`signal.progress = 1`); the live frames keep their black. Page order: header with his intro text → live `scoreboard.html` (15 fixtures, goal takeover) → **Goal scorer card** (`scorer.html`) → the goal update (4 points) → replay transition (`replay.html?alpha`, his text) → back link + "Concept work. Not affiliated with or endorsed by Major League Soccer."
+- **Tile 02 MLS Scoreboard** (`#mls`): concept redesign of the MLS score bug. Tile shows the MLS crest he supplied. The page sits on the soft blue glow background (`signal.progress = 1`); the live frames keep their black. Page order: header (MLS crest left of the title "Display Redesign", then his intro text) → live `scoreboard.html` (15 fixtures, goal takeover) → **Goal scorer card** (`scorer.html`) → the goal update (4 points) → replay transition (`replay.html?alpha`, his text) → back link + "Concept work. Not affiliated with or endorsed by Major League Soccer."
 - **Tiles 03–04:** placeholder "soon" tiles (Motion, UI System).
 
 ## His HTML animations (embedded as iframes)
