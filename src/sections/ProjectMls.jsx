@@ -62,7 +62,7 @@ export default function ProjectMls() {
           {mls.meta.map((item) => (
             <div key={item.label} className="case__meta-item">
               <dt className="caps muted">{item.label}</dt>
-              <dd className={item.value ? '' : 'case__placeholder'}>{item.value ?? item.placeholder}</dd>
+              <dd>{item.value}</dd>
             </div>
           ))}
         </dl>

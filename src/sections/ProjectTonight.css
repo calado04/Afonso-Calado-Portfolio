@@ -87,16 +87,6 @@
   margin: 0;
 }
 
-/* Visible placeholders for facts still to fill in. */
-.case__placeholder {
-  justify-self: start;
-  padding: 2px 10px;
-  border: 1px dashed var(--c-muted);
-  border-radius: 999px;
-  color: var(--c-muted);
-  font-size: var(--t-small);
-}
-
 /* ---------- Hero ---------- */
 
 .case__hero-video {

@@ -51,8 +51,8 @@ src/
   App.jsx                 routes: home | #tonight | #mls
   data/profile.js         intro, about lines, toolGroups (+ logos), contact   ← edit copy here
   data/projects.js        project tiles (status, shape, visual, tags, href)
-  data/tonight.js         Tonight case-study copy (year/role/status = placeholders)
-  data/mls.js             MLS case-study copy (year/role = placeholders)
+  data/tonight.js         Tonight case-study copy
+  data/mls.js             MLS case-study copy
   lib/gsap.js             registers ScrollTrigger, SplitText, useGSAP — import GSAP from here
   lib/signal.js           shared { progress } the background canvas reads (0 halftone sky → 1 soft glow)
   lib/lenis.js, lib/navigate.js, hooks/useRoute.js   tiny hash router + smooth section links
@@ -93,8 +93,7 @@ The MLS files in `public/projects/mls/` are **Afonso's own HTML animations**. Tr
 
 ## Open TODOs
 
-1. Placeholders to fill from Afonso: Tonight `year`, `role`, `status` (`src/data/tonight.js`); MLS `year`, `role` (`src/data/mls.js`).
-2. Tiles 03 and 04 are "soon" placeholders until he has more projects.
+1. Tiles 03 and 04 are "soon" placeholders until he has more projects.
 
 ## Working with Afonso
 

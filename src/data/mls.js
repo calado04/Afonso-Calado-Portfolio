@@ -1,8 +1,6 @@
 /**
  * MLS Scoreboard — project page content.
  * Media lives in /public/projects/mls (relative paths, so the build also opens from disk).
- *
- * TODO: fill in `year` and `role` (left as visible placeholders).
  */
 const media = 'projects/mls';
 
@@ -15,8 +13,6 @@ export const mls = {
   meta: [
     { label: 'Type', value: 'Broadcast graphics' },
     { label: 'Includes', value: 'Score bug, goal update, replay transition' },
-    { label: 'Year', value: null, placeholder: 'Add year' },
-    { label: 'Role', value: null, placeholder: 'Add role' },
   ],
 
   scoreboard: {

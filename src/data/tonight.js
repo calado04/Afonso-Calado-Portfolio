@@ -2,8 +2,6 @@
  * Tonight — project page content, taken from the kit's CASE-STUDY.md.
  * Media lives in /public/projects/tonight and is referenced with relative
  * paths, so the built site also works when opened straight from disk.
- *
- * TODO: fill in `year`, `role` and `status` (left as visible placeholders).
  */
 const media = 'projects/tonight';
 
@@ -16,9 +14,6 @@ export const tonight = {
   meta: [
     { label: 'Platform', value: 'Native iOS app · SwiftUI' },
     { label: 'Scope', value: 'Design and development' },
-    { label: 'Year', value: null, placeholder: 'Add year' },
-    { label: 'Role', value: null, placeholder: 'Add role' },
-    { label: 'Status', value: null, placeholder: 'Add status' },
   ],
 
   heroVideo: { src: `${media}/loop.mp4`, poster: `${media}/loop-poster.jpg` },
