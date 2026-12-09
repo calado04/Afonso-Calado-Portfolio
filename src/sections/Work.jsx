@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
-import InkTitle from '../components/ui/InkTitle';
 import ProjectTile from '../components/ui/ProjectTile';
+import SubjectHalftone from '../components/ui/SubjectHalftone';
 import { projectGroups } from '../data/projects';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
@@ -40,13 +40,10 @@ export default function Work() {
     <section ref={rootRef} id="work" className="work edge" aria-label="Projects">
       {projectGroups.map((group) => (
         <div key={group.id} className="work__group" aria-labelledby={`work-${group.id}`}>
-          <InkTitle
-            id={`work-${group.id}`}
-            label={group.titleParts.join(' ')}
-            before={group.titleParts[0]}
-            after={group.titleParts[1]}
-            {...figures[group.figure]}
-          />
+          <h2 id={`work-${group.id}`} className="caps muted work__title">
+            {group.title}
+            <SubjectHalftone className="work__figure" color="#eceef4" {...figures[group.figure]} />
+          </h2>
           {group.projects.map((project) => (
             <ProjectTile key={project.id} project={project} />
           ))}

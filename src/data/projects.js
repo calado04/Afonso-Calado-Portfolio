@@ -12,8 +12,7 @@ export const projectGroups = [
   {
     id: 'screens',
     title: 'Screens I design',
-    // Big title: first word, me in ink, then the rest (see components/ui/InkTitle).
-    titleParts: ['Screens', 'design'],
+    // Ink silhouette of me shown next to the title (see sections/Work.jsx).
     figure: 'carve',
     projects: [
       {
@@ -31,7 +30,6 @@ export const projectGroups = [
   {
     id: 'motion',
     title: 'Graphics I animate',
-    titleParts: ['Graphics', 'animate'],
     figure: 'ride',
     projects: [
       {
