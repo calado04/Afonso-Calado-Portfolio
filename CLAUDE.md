@@ -67,6 +67,7 @@ public/
   projects/mls/           scoreboard.html, scorer.html, replay.html, crest.png, assets/ (scorer card: messi.webp, miami-crest.webp — supplied by Afonso)
   tools/                  cleaned tool logo PNGs
   favicon.png, apple-touch-icon.png  the hero ink figure on white (64 px rounded, 180 px), exported from the hero SubjectHalftone canvas (Dec 9, 2026; replaced the AC monogram)
+  certificates/           certificate PDFs listed under the CV on #resume (`certificates` in data/profile.js); Cambridge C1 Advanced statement of results added Dec 9, 2026
   Afonso_Calado_Resume.pdf  his resume (EN), linked as "Open as PDF" at the end of the #resume page
   resume/resume.jpg       image of the resume shown on the #resume page (sections/Resume.jsx). The header (hidden on phones)
                           and About "Resume" links open #resume in a new tab. When he sends a new PDF, replace it AND re-render the image:

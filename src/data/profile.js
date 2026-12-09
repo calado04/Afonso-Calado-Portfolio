@@ -45,3 +45,13 @@ export const contact = {
   resumePdf: 'Afonso_Calado_Resume.pdf',
   resumeImage: 'resume/resume.jpg',
 };
+
+/** Certificates, listed on the resume page (#resume) under the CV. Files in /public/certificates. */
+export const certificates = [
+  {
+    title: 'Cambridge C1 Advanced (CAE)',
+    detail: 'Certificate in Advanced English · Pass at Grade C, score 185 · CEFR level C1',
+    date: 'June 2024',
+    file: 'certificates/Cambridge_C1_Advanced_Statement_of_Results.pdf',
+  },
+];
