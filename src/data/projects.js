@@ -32,7 +32,7 @@ export const projectGroups = [
     id: 'motion',
     title: 'Graphics I animate',
     titleParts: ['Graphics', 'I animate'],
-    figure: 'goggles',
+    figure: 'ride',
     projects: [
       {
         id: '03',

@@ -18,4 +18,9 @@
   .work {
     gap: var(--s-8);
   }
+
+  /* Tiles stack full width here; 11 column gaps would be wider than a phone. */
+  .work__group {
+    column-gap: 0;
+  }
 }

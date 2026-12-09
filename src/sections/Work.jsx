@@ -6,13 +6,13 @@ import { projectGroups } from '../data/projects';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
 import carve from '../assets/snowboard-carve.jpg';
-import goggles from '../assets/snowboard-goggles.jpg';
+import ride from '../assets/snowboard-ride.jpg';
 
 import './Work.css';
 
 const figures = {
   carve: { src: carve, alt: 'Me carving on a snowboard, as an ink silhouette' },
-  goggles: { src: goggles, alt: 'Me fixing my goggles, as an ink silhouette', close: 0.03, head: 0.3 },
+  ride: { src: ride, alt: 'Me riding a snowboard, as an ink silhouette' },
 };
 
 export default function Work() {

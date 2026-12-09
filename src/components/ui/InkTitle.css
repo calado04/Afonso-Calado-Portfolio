@@ -1,8 +1,10 @@
-/* Section title in the style of the home headline, in soft white on the glow. */
+/* Section title in the style of the home headline: a full-width white band, black type, me in black ink. */
 .ink-title {
   grid-column: 1 / -1;
-  margin: var(--s-8) 0 var(--s-8);
-  color: var(--c-ink);
+  margin: var(--s-8) calc(-1 * var(--edge)) var(--s-8);
+  padding: var(--s-12) var(--edge);
+  background: #fff;
+  color: #0b0d13;
 }
 
 .ink-title__line {
@@ -36,11 +38,15 @@
 }
 
 @media (max-width: 640px) {
+  .ink-title {
+    padding-block: var(--s-8);
+  }
+
   .ink-title__line {
     display: flex;
     flex-direction: column;
     gap: 0;
-    font-size: 15vw;
+    font-size: 13.5vw;
     white-space: normal;
     text-align: center;
   }

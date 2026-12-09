@@ -28,7 +28,9 @@ export default function InkTitle({ id, before, after, src, alt, label, close = 0
       line.style.fontSize = '100px';
       const natural = line.scrollWidth;
       if (!natural) return;
-      line.style.fontSize = `${Math.min(256, (100 * row.clientWidth) / natural)}px`;
+      const style = getComputedStyle(row);
+      const room = row.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      line.style.fontSize = `${Math.min(256, (100 * room) / natural)}px`;
     };
 
     fit();
@@ -47,7 +49,7 @@ export default function InkTitle({ id, before, after, src, alt, label, close = 0
           {before}
         </span>
         <span className="ink-title__me">
-          <SubjectHalftone className="ink-title__figure" src={src} alt={alt} color="#eceef4" close={close} head={head} />
+          <SubjectHalftone className="ink-title__figure" src={src} alt={alt} color="#0b0d13" close={close} head={head} />
         </span>
         <span className="ink-title__word" aria-hidden="true">
           {after}
