@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -14 58 58">
-  <!-- Black letters, no background. A and C each fill the same 24 x 30 box. -->
-  <path fill="#000" fill-rule="evenodd"
-    d="M0 30 L9 0 H15 L24 30 H17.3 L15.5 24 H8.5 L6.7 30 Z M10.15 18.5 H13.85 L12 12.33 Z"/>
-  <path fill="none" stroke="#000" stroke-width="6.4" d="M50.08 5.56 A11.8 11.8 0 1 0 50.08 24.44"/>
-</svg>
