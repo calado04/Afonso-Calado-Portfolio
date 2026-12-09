@@ -14,6 +14,35 @@ import './Intro.css';
 export default function Intro() {
   const rootRef = useRef(null);
 
+  // Section change: the glow (with About on it) slides up over the white hero, rounded at the top.
+  useGSAP(
+    () => {
+      const root = document.documentElement;
+      const about = document.getElementById('about');
+      if (!about) return;
+      const setEdge = (progress) => {
+        root.style.setProperty('--glow-top', `${(1 - progress) * window.innerHeight}px`);
+        root.style.setProperty('--glow-round', `${Math.min(1, (1 - progress) * 4) * 32}px`);
+      };
+      setEdge(0);
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: about,
+          start: 'top bottom',
+          end: 'top top',
+          scrub: true,
+          onUpdate: (self) => setEdge(self.progress),
+          onRefresh: (self) => setEdge(self.progress),
+        },
+      }).to('.hero__block', { scale: 0.92, autoAlpha: 0.35, ease: 'none' });
+      return () => {
+        root.style.removeProperty('--glow-top');
+        root.style.removeProperty('--glow-round');
+      };
+    },
+    { scope: rootRef }
+  );
+
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;

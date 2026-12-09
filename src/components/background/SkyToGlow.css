@@ -6,4 +6,7 @@
   width: 100%;
   height: 100%;
   pointer-events: none;
+  /* Opaque, so it can slide over the white hero. Intro.jsx moves --glow-top as About scrolls up. */
+  background: var(--c-paper);
+  clip-path: inset(var(--glow-top, 0px) 0 0 0 round var(--glow-round, 0px) var(--glow-round, 0px) 0 0);
 }
