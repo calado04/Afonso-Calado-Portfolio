@@ -31,8 +31,8 @@ export const projectGroups = [
         shape: 'narrow',
         visual: 'talpeye-logo',
         title: 'Talpeye',
-        tags: ['Brand', 'UI'],
-        // No page yet: the tile is only here to see how it looks.
+        tags: ['Website', 'Client work'],
+        href: '#talpeye',
       },
       { id: '03', status: 'soon', shape: 'narrow', palette: 'sky', tags: ['UI System'] },
     ],

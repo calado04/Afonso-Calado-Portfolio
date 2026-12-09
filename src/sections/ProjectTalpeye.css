@@ -1,0 +1,66 @@
+/* Talpeye case study: reuses the .case page styles (ProjectTonight.css); screenshots in a two-up grid. */
+.talpeye__mark {
+  flex: none;
+  display: block;
+  width: min(100%, calc(var(--t-tile) * 3.2));
+  height: auto;
+}
+
+.talpeye__visit {
+  margin-top: var(--s-1);
+  padding: 10px 18px;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  transition: background 300ms var(--ease-out);
+}
+
+.talpeye__visit:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.talpeye__hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #0b0d13;
+}
+
+.talpeye__shots {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-4);
+}
+
+.talpeye__shot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.talpeye__shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: calc(var(--radius) * 0.6);
+  background: #0b0d13;
+}
+
+.talpeye__shot figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 46ch;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .talpeye__shots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

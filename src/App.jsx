@@ -9,6 +9,7 @@ import Intro from './sections/Intro';
 import Work from './sections/Work';
 import About from './sections/About';
 import ProjectTonight from './sections/ProjectTonight';
+import ProjectTalpeye from './sections/ProjectTalpeye';
 import ProjectMls from './sections/ProjectMls';
 import Resume from './sections/Resume';
 
@@ -23,6 +24,7 @@ export default function App() {
 
       <main>
         {route === 'tonight' && <ProjectTonight />}
+        {route === 'talpeye' && <ProjectTalpeye />}
         {route === 'mls' && <ProjectMls />}
         {route === 'resume' && <Resume />}
         {route === 'home' && (
