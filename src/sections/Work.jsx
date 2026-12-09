@@ -2,7 +2,6 @@ import { useRef } from 'react';
 
 import ProjectTile from '../components/ui/ProjectTile';
 import { projectGroups } from '../data/projects';
-import { signal } from '../lib/signal';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
 import './Work.css';
@@ -12,19 +11,6 @@ export default function Work() {
 
   useGSAP(
     () => {
-      // Background: About (above) stays clean; the dotted sky arrives with the projects
-      // and dissolves into the soft glow by the end of the page.
-      gsap.to(signal, {
-        progress: 1,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: rootRef.current,
-          start: 'top 55%',
-          end: 'bottom bottom',
-          scrub: 0.8,
-        },
-      });
-
       if (prefersReducedMotion()) return;
 
       gsap.utils.toArray('.tile').forEach((tile) => {

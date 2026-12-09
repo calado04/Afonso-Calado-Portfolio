@@ -1,19 +1,104 @@
-.intro {
-  padding-top: var(--s-3);
-  padding-bottom: var(--s-12);
+/* White opening headline. The fixed header and footer use difference blending, so they turn dark here. */
+.hero {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: var(--s-12);
+  background: #fff;
+  color: #0b0d13;
 }
 
-.intro__text {
-  max-width: 26ch;
-  font-size: var(--t-intro);
-  font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+.hero__block {
+  width: 100%;
 }
 
-/* Leave room for the nav on the right at mid widths. */
-@media (max-width: 900px) {
-  .intro {
-    padding-top: var(--s-8);
+.hero__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-1);
+}
+
+.hero__label {
+  margin: 0;
+  font-weight: 500;
+}
+
+.hero__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.04em;
+  margin: 0;
+  font-size: clamp(3rem, 10.4vw, 16rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.hero__word {
+  display: block;
+  padding-block: 0.06em;
+}
+
+/* The figure is taller than the letters, like the reference's portrait. */
+.hero__me {
+  position: relative;
+  flex: none;
+  display: block;
+  height: 2.3em;
+  margin-block: -0.75em;
+}
+
+.hero__figure {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.hero__note {
+  position: absolute;
+  top: 88%;
+  left: 72%;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: var(--t-small);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.hero__arrow {
+  width: 26px;
+  height: 26px;
+  margin-bottom: 4px;
+}
+
+/* Phone: the name stacks around the figure. */
+@media (max-width: 640px) {
+  .hero__title {
+    flex-direction: column;
+    gap: 0;
+    font-size: 23vw;
+  }
+
+  .hero__me {
+    height: 1.9em;
+    margin-block: 0.05em;
+  }
+
+  .hero__note {
+    top: auto;
+    bottom: 6%;
+    left: 70%;
+  }
+
+  .hero__labels {
+    font-size: var(--t-small);
   }
 }
