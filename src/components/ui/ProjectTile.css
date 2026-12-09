@@ -14,10 +14,10 @@
   border-radius: var(--radius);
 }
 
-.tile--circle {
+.tile--narrow {
   grid-column: span 5;
-  aspect-ratio: 1;
-  border-radius: 50%;
+  align-self: stretch; /* same height as the wide tile beside it */
+  border-radius: var(--radius);
 }
 
 .tile__cover {
@@ -187,7 +187,7 @@
   letter-spacing: -0.05em;
 }
 
-.tile--circle .tile__title {
+.tile--narrow .tile__title {
   font-size: calc(var(--t-tile) * 0.8);
 }
 
@@ -198,12 +198,8 @@
 
 @media (max-width: 760px) {
   .tile--wide,
-  .tile--circle {
+  .tile--narrow {
     grid-column: 1 / -1;
-  }
-
-  .tile--circle {
-    justify-self: center;
-    width: 86%;
+    aspect-ratio: 1; /* taller on phones, so the title and tags have room inside the folder */
   }
 }

@@ -1,6 +1,6 @@
 /**
  * Project tiles, in two groups shown one after the other on the home page.
- * Each group is one row: wide + circle, then circle + wide (the reference's rhythm).
+ * Each group is one row: wide + narrow, then narrow + wide (all rounded rectangles).
  *
  * `status: 'soon'` shows a blurred colour field with the tile's number.
  * `status: 'live'` links to `href` (a project page such as '#tonight', or an
@@ -11,7 +11,7 @@
 export const projectGroups = [
   {
     id: 'screens',
-    title: 'Screens I design',
+    title: 'Screens & design',
     // Ink silhouette of me shown next to the title (see sections/Work.jsx).
     figure: 'carve',
     projects: [
@@ -24,18 +24,18 @@ export const projectGroups = [
         tags: ['iOS app', 'Nightlife'],
         href: '#tonight',
       },
-      { id: '02', status: 'soon', shape: 'circle', palette: 'sky', tags: ['UI System'] },
+      { id: '02', status: 'soon', shape: 'narrow', palette: 'sky', tags: ['UI System'] },
     ],
   },
   {
     id: 'motion',
-    title: 'Graphics I animate',
+    title: 'Graphics & animate',
     figure: 'ride',
     projects: [
       {
         id: '03',
         status: 'live',
-        shape: 'circle',
+        shape: 'narrow',
         visual: 'mls-crest',
         title: 'MLS Scoreboard',
         tags: ['Broadcast', 'Motion'],
