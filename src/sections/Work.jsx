@@ -41,12 +41,14 @@ export default function Work() {
       {projectGroups.map((group) => (
         <div key={group.id} className="work__group" aria-labelledby={`work-${group.id}`}>
           <h2 id={`work-${group.id}`} className="work__title">
-            <SubjectHalftone className="work__figure" color="#eceef4" {...figures[group.figure]} />
             <span>{group.title}</span>
+            <SubjectHalftone className="work__figure" {...figures[group.figure]} />
           </h2>
-          {group.projects.map((project) => (
-            <ProjectTile key={project.id} project={project} />
-          ))}
+          <div className="work__folder">
+            {group.projects.map((project) => (
+              <ProjectTile key={project.id} project={project} />
+            ))}
+          </div>
         </div>
       ))}
     </section>

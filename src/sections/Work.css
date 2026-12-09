@@ -1,47 +1,99 @@
+/*
+ * Projects sit on a white sheet (rounded at the top, over the dark About).
+ * Each group: a big title with me in ink and a rule under it (after a logo-lockup reference),
+ * then a dark folder, tab on the top left, with the tiles standing on it.
+ */
 .work {
+  --folder: #10131c;
+  --tab-h: 2.5rem;
+  --tab-w: clamp(9rem, 24%, 20rem);
+  --tab-curve: 1.25rem;
+
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
+  padding-top: var(--s-12);
   padding-bottom: calc(var(--s-16) + var(--s-4)); /* clears the fixed footer bar */
+  border-radius: 32px 32px 0 0;
+  background: #fff;
+  color: #0b0d13;
 }
 
-/* One group: its small title (with me in ink beside it) on top, then a row of two tiles. */
 .work__group {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: center;
-  gap: var(--s-4);
+  display: flex;
+  flex-direction: column;
 }
 
-
-/* Me in ink on the left, the title beside it in bold caps at the figure's height. */
 .work__title {
-  grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.25em;
-  margin: 0;
-  font-size: clamp(1.75rem, 6.5vw, 6rem);
-  font-weight: 800;
-  line-height: 0.8;
+  gap: 0.05em 0.4em;
+  margin: 0 0 calc(var(--s-8) + var(--tab-h));
+  padding: var(--s-4) 0 var(--s-8);
+  border-bottom: 1px solid #0b0d13;
+  font-size: clamp(2.25rem, 8.5vw, 9rem);
+  font-weight: 500;
+  line-height: 0.95;
   letter-spacing: -0.045em;
-  text-transform: uppercase;
 }
 
 .work__figure {
   flex: none;
   display: block;
-  height: 0.95em;
+  height: 1.15em;
   width: auto;
+}
+
+/* The folder: tab on the top left, with a soft blue light rising from its bottom left. */
+.work__folder {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  background:
+    radial-gradient(110% 120% at 0% 100%, rgba(74, 110, 214, 0.55), rgba(74, 110, 214, 0) 65%),
+    var(--folder);
+  color: var(--c-ink);
+}
+
+.work__folder::before,
+.work__folder::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  pointer-events: none;
+}
+
+.work__folder::before {
+  left: 0;
+  width: var(--tab-w);
+  height: var(--tab-h);
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--folder);
+}
+
+/* Soft inside curve where the tab meets the folder's top edge. */
+.work__folder::after {
+  left: calc(var(--tab-w) - 1px);
+  width: var(--tab-curve);
+  height: var(--tab-curve);
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--tab-curve) - 0.5px), var(--folder) var(--tab-curve));
 }
 
 @media (max-width: 760px) {
   .work {
     gap: var(--s-16);
+    border-radius: 24px 24px 0 0;
   }
 
   /* Tiles stack full width here; 11 column gaps would be wider than a phone. */
-  .work__group {
+  .work__folder {
     column-gap: 0;
+    padding: var(--s-2);
   }
 }
