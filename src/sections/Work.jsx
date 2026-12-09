@@ -2,7 +2,7 @@ import { useRef } from 'react';
 
 import ProjectTile from '../components/ui/ProjectTile';
 import SubjectHalftone from '../components/ui/SubjectHalftone';
-import { contact, intro } from '../data/profile';
+import { contact } from '../data/profile';
 import { projectGroups } from '../data/projects';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
@@ -54,14 +54,15 @@ export default function Work() {
         </div>
       ))}
 
-      {/* Closing: my name with the hero figure, a line about me and how to reach me. */}
+      {/* Closing: my name with the hero figure, and how to reach me. */}
       <footer className="work__sign">
-        <p className="work__sign-name" aria-label="Afonso Calado">
-          <span aria-hidden="true">Afonso Calado</span>
-          <SubjectHalftone className="work__sign-figure" src={me} alt="" />
-        </p>
+        <div className="work__sign-left">
+          <p className="work__sign-name" aria-label="Afonso Calado">
+            <span aria-hidden="true">Afonso Calado</span>
+            <SubjectHalftone className="work__sign-figure" src={me} alt="" />
+          </p>
+        </div>
         <div className="work__sign-info">
-          <p>{intro}</p>
           <ul className="work__sign-links">
             <li>
               <span className="caps">Email</span>

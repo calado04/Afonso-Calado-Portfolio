@@ -41,16 +41,20 @@
   width: auto;
 }
 
-/* Closing at the bottom: name + hero figure on the left, a line about me and contacts on the right. */
+/* Closing at the bottom: name + hero figure filling the left, contacts on the right. */
 .work__sign {
   display: grid;
-  grid-template-columns: auto minmax(0, 26rem);
-  justify-content: space-between;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: center;
   gap: var(--s-6) var(--s-8);
   margin-top: var(--s-8);
   padding-top: var(--s-8);
   border-top: 1px solid #0b0d13;
+}
+
+/* The name fills its column: sized from the column width (cqi). */
+.work__sign-left {
+  container-type: inline-size;
 }
 
 .work__sign-name {
@@ -58,7 +62,7 @@
   align-items: center;
   gap: 0.12em;
   margin: 0;
-  font-size: clamp(2.25rem, 6vw, 7rem);
+  font-size: 13cqi;
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.05em;
@@ -119,9 +123,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .work__sign-name {
-    font-size: 9vw;
-  }
+
 }
 
 /*
