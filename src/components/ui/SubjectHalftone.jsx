@@ -210,10 +210,22 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
       field = new Float32Array(cols * rows);
       for (let y = 0; y < rows; y += 1) {
         for (let x = 0; x < cols; x += 1) {
-          const rough =
-            (noise(x / 26, y / 26) - 0.5) * 0.2 + (noise(x / 9, y / 9) - 0.5) * 0.1 + (noise(x / 3, y / 3) - 0.5) * 0.08;
+          // Only broad wobble: fine grain left white specks along the edge.
+          const rough = (noise(x / 26, y / 26) - 0.5) * 0.2 + (noise(x / 9, y / 9) - 0.5) * 0.06;
           field[y * cols + x] = mask[y * cols + x] + rough;
         }
+      }
+      tidy(field, cols, rows);
+
+      // Close small gaps (the white goggle band, notches in the edge): grow the shape, then shrink it back.
+      const closed = new Float32Array(cols * rows);
+      for (let index = 0; index < closed.length; index += 1) closed[index] = field[index] >= INK_EDGE ? 1 : 0;
+      const reach = Math.max(1, Math.round(cols * 0.012));
+      boxBlur(closed, cols, rows, reach, 2);
+      for (let index = 0; index < closed.length; index += 1) closed[index] = closed[index] > 0.12 ? 1 : 0;
+      boxBlur(closed, cols, rows, reach, 2);
+      for (let index = 0; index < closed.length; index += 1) {
+        if (closed[index] > 0.88) field[index] = Math.max(field[index], INK_EDGE + 0.05);
       }
       tidy(field, cols, rows);
       ink.width = cols;
