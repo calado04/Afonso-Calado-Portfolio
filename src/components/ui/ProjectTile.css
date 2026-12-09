@@ -90,12 +90,16 @@
   transform: translateY(-11%) scale(1.03);
 }
 
-/* Tonight tile: the pin alone on near-black lit in the logo's own colours (white, its lavender glow, night indigo), like the MLS tile. */
+/* Tonight tile: the pin alone on the logo's black, lit by soft white glows (the logo's two colours), like the MLS tile. */
 .tile__logo-field--night {
   background:
-    radial-gradient(circle at 28% 26%, rgba(205, 200, 255, 0.3), transparent 50%),
-    radial-gradient(circle at 78% 80%, rgba(88, 72, 200, 0.32), transparent 52%),
+    radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.22), transparent 50%),
+    radial-gradient(circle at 78% 80%, rgba(255, 255, 255, 0.1), transparent 52%),
     #09090d;
+}
+
+.tile__logo-field--night .tonight-logo__pin {
+  filter: drop-shadow(0 0 0.5em rgba(255, 255, 255, 0.35));
 }
 
 .tile__crest {
