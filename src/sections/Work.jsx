@@ -42,7 +42,7 @@ export default function Work() {
         <div key={group.id} className="work__group" aria-labelledby={`work-${group.id}`}>
           <InkTitle
             id={`work-${group.id}`}
-            label={group.title}
+            label={group.titleParts.join(' ')}
             before={group.titleParts[0]}
             after={group.titleParts[1]}
             {...figures[group.figure]}

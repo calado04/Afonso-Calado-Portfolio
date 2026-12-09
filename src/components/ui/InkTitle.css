@@ -1,10 +1,44 @@
 /* Section title in the style of the home headline: a full-width white band, black type, me in black ink. */
 .ink-title {
+  --corner: 32px;
+  position: relative;
   grid-column: 1 / -1;
-  margin: var(--s-8) calc(-1 * var(--edge)) var(--s-8);
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  margin: calc(var(--s-8) + var(--corner)) calc(-1 * var(--edge));
   padding: var(--s-12) var(--edge);
   background: #fff;
   color: #0b0d13;
+}
+
+/* The dark sections above and below get rounded corners against the white band (white fills the corners). */
+.ink-title::before,
+.ink-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--corner);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: var(--corner) var(--corner);
+}
+
+.ink-title::before {
+  bottom: 100%;
+  background-image:
+    radial-gradient(circle at 100% 0, transparent calc(var(--corner) - 0.5px), #fff var(--corner)),
+    radial-gradient(circle at 0 0, transparent calc(var(--corner) - 0.5px), #fff var(--corner));
+  background-position: left bottom, right bottom;
+}
+
+.ink-title::after {
+  top: 100%;
+  background-image:
+    radial-gradient(circle at 100% 100%, transparent calc(var(--corner) - 0.5px), #fff var(--corner)),
+    radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), #fff var(--corner));
+  background-position: left top, right top;
 }
 
 .ink-title__line {
@@ -39,6 +73,7 @@
 
 @media (max-width: 640px) {
   .ink-title {
+    --corner: 24px;
     padding-block: var(--s-8);
   }
 
