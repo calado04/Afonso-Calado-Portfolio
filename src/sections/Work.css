@@ -1,7 +1,7 @@
 .work {
   display: flex;
   flex-direction: column;
-  gap: var(--s-12);
+  gap: var(--section-gap);
   padding-bottom: calc(var(--s-16) + var(--s-4)); /* clears the fixed footer bar */
 }
 
@@ -37,7 +37,7 @@
 
 @media (max-width: 760px) {
   .work {
-    gap: var(--s-8);
+    gap: var(--s-16);
   }
 
   /* Tiles stack full width here; 11 column gaps would be wider than a phone. */

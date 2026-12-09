@@ -3,7 +3,7 @@
   grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: center;
   gap: var(--s-8) var(--s-4);
-  padding-block: var(--s-12) var(--s-16);
+  padding-block: var(--s-12) var(--section-gap);
 }
 
 /* ---------- Text ---------- */

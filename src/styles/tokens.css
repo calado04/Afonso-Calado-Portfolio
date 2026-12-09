@@ -27,6 +27,9 @@
   --s-12: 6rem;
   --s-16: 8rem;
 
+  /* Space between home sections (About, each project group) */
+  --section-gap: clamp(8rem, 16vw, 15rem);
+
   --edge: max(16px, 1.5vw); /* the reference runs content close to the screen edge */
   --radius: 24px;
 
