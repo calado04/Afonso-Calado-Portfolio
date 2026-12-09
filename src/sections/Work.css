@@ -41,6 +41,34 @@
   width: auto;
 }
 
+/* Closing headline at the bottom: name, then the hero figure on its right. */
+.work__sign {
+  display: flex;
+  align-items: center;
+  gap: 0.12em;
+  margin: var(--s-8) 0 0;
+  padding-top: var(--s-8);
+  border-top: 1px solid #0b0d13;
+  font-size: clamp(2.5rem, 13.2vw, 20rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.work__sign-figure {
+  flex: none;
+  display: block;
+  height: 1.25em;
+  width: auto;
+}
+
+@media (max-width: 640px) {
+  .work__sign {
+    font-size: 11.6vw;
+  }
+}
+
 /*
  * Up to three same-size projects per row, on the white. The row fills with however many there are
  * (data-count = min(projects, 3)); fewer cards get wider, flatter shapes so they don't tower.

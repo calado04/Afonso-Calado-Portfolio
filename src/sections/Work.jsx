@@ -7,6 +7,7 @@ import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
 import carve from '../assets/snowboard-carve.jpg';
 import ride from '../assets/snowboard-ride.jpg';
+import me from '../assets/snowboard-portrait.jpg';
 
 import './Work.css';
 
@@ -51,6 +52,12 @@ export default function Work() {
           </div>
         </div>
       ))}
+
+      {/* Closing headline: my name with the hero figure to its right. */}
+      <p className="work__sign" aria-label="Afonso Calado">
+        <span aria-hidden="true">Afonso Calado</span>
+        <SubjectHalftone className="work__sign-figure" src={me} alt="" />
+      </p>
     </section>
   );
 }
