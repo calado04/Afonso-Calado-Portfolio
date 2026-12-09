@@ -5,7 +5,7 @@
   padding-bottom: calc(var(--s-16) + var(--s-4)); /* clears the fixed footer bar */
 }
 
-/* One group: its small title on top, then a row of two tiles. */
+/* One group: its big ink title on top, then a row of two tiles. */
 .work__group {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -13,13 +13,6 @@
   gap: var(--s-4);
 }
 
-.work__title {
-  grid-column: 1 / -1;
-  margin: 0;
-  font-size: inherit;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
 
 @media (max-width: 760px) {
   .work {

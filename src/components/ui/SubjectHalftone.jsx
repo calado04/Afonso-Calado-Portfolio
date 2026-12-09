@@ -126,45 +126,53 @@ const readMask = (image, sx, sy, sw, sh, cols, rows) => {
   return mask;
 };
 
-/** Box around most of the figure's mass (ignores small far-away people), padded. */
+/** Box around the biggest connected dark shape (me, not lift towers or far-away people), padded. */
 const findCrop = (image) => {
   const cols = FIND_WIDTH;
   const rows = Math.round((FIND_WIDTH * image.naturalHeight) / image.naturalWidth);
   const mask = readMask(image, 0, 0, image.naturalWidth, image.naturalHeight, cols, rows);
 
-  const colMass = new Float32Array(cols);
-  const rowMass = new Float32Array(rows);
-  let total = 0;
-  for (let y = 0; y < rows; y += 1) {
-    for (let x = 0; x < cols; x += 1) {
-      const value = mask[y * cols + x] > 0.5 ? 1 : 0;
-      colMass[x] += value;
-      rowMass[y] += value;
-      total += value;
+  const seen = new Uint8Array(cols * rows);
+  const stack = new Int32Array(cols * rows);
+  let best = null;
+  for (let seed = 0; seed < mask.length; seed += 1) {
+    if (seen[seed] || mask[seed] <= 0.5) continue;
+    const box = { size: 0, x0: cols, y0: rows, x1: 0, y1: 0 };
+    let top = 0;
+    stack[top++] = seed;
+    seen[seed] = 1;
+    while (top) {
+      const at = stack[--top];
+      const x = at % cols;
+      const y = (at - x) / cols;
+      box.size += 1;
+      box.x0 = Math.min(box.x0, x);
+      box.x1 = Math.max(box.x1, x);
+      box.y0 = Math.min(box.y0, y);
+      box.y1 = Math.max(box.y1, y);
+      for (let dy = -1; dy <= 1; dy += 1) {
+        for (let dx = -1; dx <= 1; dx += 1) {
+          const nx = x + dx;
+          const ny = y + dy;
+          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+          const next = ny * cols + nx;
+          if (seen[next] || mask[next] <= 0.5) continue;
+          seen[next] = 1;
+          stack[top++] = next;
+        }
+      }
     }
+    if (!best || box.size > best.size) best = box;
   }
+  if (!best) return { x: 0, y: 0, width: image.naturalWidth, height: image.naturalHeight };
 
-  const range = (mass, low, high) => {
-    let sum = 0;
-    let start = 0;
-    let end = mass.length - 1;
-    for (let index = 0; index < mass.length; index += 1) {
-      sum += mass[index];
-      if (sum < total * low) start = index;
-      if (sum <= total * high) end = index;
-    }
-    return [start, end];
-  };
-
-  const [x0, x1] = range(colMass, 0.01, 0.995);
-  const [y0, y1] = range(rowMass, 0.005, 0.995);
-  const padX = (x1 - x0) * 0.14;
-  const padY = (y1 - y0) * 0.08;
+  const padX = (best.x1 - best.x0 + 1) * 0.14;
+  const padY = (best.y1 - best.y0 + 1) * 0.08;
   const scale = image.naturalWidth / cols;
-  const left = Math.max(0, (x0 - padX) * scale);
-  const top = Math.max(0, (y0 - padY) * scale);
-  const right = Math.min(image.naturalWidth, (x1 + padX) * scale);
-  const bottom = Math.min(image.naturalHeight, (y1 + padY) * scale);
+  const left = Math.max(0, (best.x0 - padX) * scale);
+  const top = Math.max(0, (best.y0 - padY) * scale);
+  const right = Math.min(image.naturalWidth, (best.x1 + 1 + padX) * scale);
+  const bottom = Math.min(image.naturalHeight, (best.y1 + 1 + padY) * scale);
   return { x: left, y: top, width: right - left, height: bottom - top };
 };
 

@@ -1,0 +1,52 @@
+/* Section title in the style of the home headline, in soft white on the glow. */
+.ink-title {
+  grid-column: 1 / -1;
+  margin: var(--s-8) 0 var(--s-8);
+  color: var(--c-ink);
+}
+
+.ink-title__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.18em;
+  font-size: 8vw; /* replaced by the fitted size once measured */
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ink-title__word {
+  display: block;
+  padding-block: 0.06em;
+}
+
+.ink-title__me {
+  flex: none;
+  display: block;
+  height: 2.1em;
+  margin-block: -0.65em;
+}
+
+.ink-title__figure {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+@media (max-width: 640px) {
+  .ink-title__line {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: 15vw;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .ink-title__me {
+    height: 1.9em;
+    margin-block: 0.08em;
+  }
+}

@@ -12,6 +12,9 @@ export const projectGroups = [
   {
     id: 'screens',
     title: 'Screens I design',
+    // Big title: first word, me in ink, then the rest (see components/ui/InkTitle).
+    titleParts: ['Screens', 'I design'],
+    figure: 'carve',
     projects: [
       {
         id: '01',
@@ -28,6 +31,8 @@ export const projectGroups = [
   {
     id: 'motion',
     title: 'Graphics I animate',
+    titleParts: ['Graphics', 'I animate'],
+    figure: 'goggles',
     projects: [
       {
         id: '03',
