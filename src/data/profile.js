@@ -44,6 +44,9 @@ export const contact = {
   resume: '#resume',
   resumePdf: 'Afonso_Calado_Resume.pdf',
   resumeImage: 'resume/resume.jpg',
+  // Portuguese version, picked with the EN / PT switch on the resume page.
+  resumePdfPt: 'Afonso_Calado_CV_PT.pdf',
+  resumeImagePt: 'resume/resume-pt.jpg',
 };
 
 /** Certificates, listed on the resume page (#resume) under the CV. Files in /public/certificates. */

@@ -69,6 +69,7 @@ public/
   favicon.png, apple-touch-icon.png  the hero ink figure on white (64 px rounded, 180 px), exported from the hero SubjectHalftone canvas (Dec 9, 2026; replaced the AC monogram)
   certificates/           certificate PDFs listed under the CV on #resume (`certificates` in data/profile.js); Cambridge C1 Advanced statement of results added Dec 9, 2026
   Afonso_Calado_Resume.pdf  his resume (EN), linked as "Open as PDF" at the end of the #resume page
+  Afonso_Calado_CV_PT.pdf + resume/resume-pt.jpg  Portuguese CV (Dec 9, 2026); the #resume page has an EN / PT switch that swaps image, PDF and labels. Re-render the same way as the English one.
   resume/resume.jpg       image of the resume shown on the #resume page (sections/Resume.jsx). The header (hidden on phones)
                           and About "Resume" links open #resume in a new tab. When he sends a new PDF, replace it AND re-render the image:
                           qlmanage -t -s 2400 -o "$TMPDIR" public/Afonso_Calado_Resume.pdf
