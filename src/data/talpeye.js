@@ -76,15 +76,15 @@ export const talpeye = {
   hero: {
     src: `${media}/screens/01-hero.jpg`,
     alt: 'Talpeye website hero: a refinery at night with the headline Keep your operation moving',
-    caption: 'Hero. Three crossfading plant photos under the headline Keep your operation moving.',
+    caption: 'Hero. Three plant photos crossfade under the headline; pick a scene on the bar.',
   },
 
-  // Key sections: full width.
+  // Key sections: full width, live (his own components in an iframe, see embeds/talpeye).
   key: [
-    { src: `${media}/screens/02-how.jpg`, title: 'How it works', text: 'What goes in, what the team gets, with Talpeye in the middle.' },
-    { src: `${media}/screens/04-loop.jpg`, title: 'Inside the platform', text: 'Report, predict, plan, execute, with a 3D phone showing the WhatsApp chat with Olly.' },
-    { src: `${media}/screens/07-sensor.jpg`, title: 'Sensor', text: 'One sensor, four ways of hearing a machine, on a 3D stage.' },
-    { src: `${media}/screens/09-research.jpg`, title: 'Research', text: 'Warning timelines on real failures from four industrial companies. The charts draw in on scroll.' },
+    { src: `${media}/screens/02-how.jpg`, section: 'how', title: 'How it works', text: 'What goes in, what the team gets, with Talpeye in the middle.' },
+    { src: `${media}/screens/04-loop.jpg`, section: 'loop', title: 'Inside the platform', text: 'Report, predict, plan, execute, with a 3D phone showing the WhatsApp chat with Olly. Try the tabs.' },
+    { src: `${media}/screens/07-sensor.jpg`, section: 'sensor', title: 'Sensor', text: 'One sensor, four ways of hearing a machine, on a 3D stage. Pick a channel.' },
+    { src: `${media}/screens/09-research.jpg`, section: 'research', title: 'Research', text: 'Warning timelines on real failures from four industrial companies. The charts draw in on scroll.' },
   ],
 
   // Less important sections: small.

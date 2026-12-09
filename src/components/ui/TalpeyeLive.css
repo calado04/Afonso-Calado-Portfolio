@@ -1,0 +1,23 @@
+/* Live Talpeye section in a rounded frame. */
+.tlive {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fcfbf9;
+}
+
+.tlive__frame {
+  display: block;
+  width: 100%;
+  height: 720px;
+  border: 0;
+}
+
+.tlive--fixed .tlive__frame {
+  height: clamp(520px, 58vw, 860px);
+}
+
+@media (max-width: 760px) {
+  .tlive--fixed .tlive__frame {
+    height: 680px;
+  }
+}

@@ -1,0 +1,6 @@
+/* Replica page chrome: no page scrollbar, the iframe is sized to the section. */
+html, body { overflow: hidden; }
+html[data-s="hero"] body { background: #1b2433; }
+html[data-s="hero"] .hero-wrap { margin-top: 0 !important; height: 100vh !important; }
+html[data-s="hero"] .hero-photo { height: 100vh !important; min-height: 0 !important; }
+html[data-s] main { margin-top: 0 !important; }

@@ -1,5 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
+import TalpeyeLive from '../components/ui/TalpeyeLive';
 import TalpeyeShowcase from '../components/ui/TalpeyeShowcase';
 import { talpeye } from '../data/talpeye';
 import { signal } from '../lib/signal';
@@ -14,6 +15,7 @@ import './ProjectTalpeye.css';
  */
 export default function ProjectTalpeye() {
   const rootRef = useRef(null);
+  const [openShot, setOpenShot] = useState(0);
 
   // Background: the soft blue glow only.
   useEffect(() => {
@@ -74,7 +76,7 @@ export default function ProjectTalpeye() {
 
       {/* ---------- The site's headline ---------- */}
       <figure className="talpeye__big edge case__reveal">
-        <img src={talpeye.hero.src} alt={talpeye.hero.alt} width="1800" height="1632" />
+        <TalpeyeLive section="hero" title="Hero" fixedHeight />
         <figcaption className="muted">{talpeye.hero.caption}</figcaption>
       </figure>
 
@@ -110,12 +112,12 @@ export default function ProjectTalpeye() {
       {/* ---------- Key sections, full width ---------- */}
       <section className="case__section edge" aria-labelledby="talpeye-key">
         <h2 id="talpeye-key" className="caps muted case__label">
-          Key sections
+          Key sections, live
         </h2>
         <div className="talpeye__keys">
           {talpeye.key.map((shot) => (
             <figure key={shot.src} className="talpeye__big case__reveal">
-              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1800" />
+              <TalpeyeLive section={shot.section} title={shot.title} />
               <figcaption>
                 <b>{shot.title}</b> <span className="muted">{shot.text}</span>
               </figcaption>
@@ -163,12 +165,28 @@ export default function ProjectTalpeye() {
           More of the site
         </h2>
         <div className="talpeye__gallery">
-          {talpeye.more.map((shot) => (
-            <a key={shot.src} className="talpeye__thumb" href={shot.src} target="_blank" rel="noreferrer">
-              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1800" />
-              <span className="muted">{shot.title}</span>
-            </a>
-          ))}
+          <figure className="talpeye__open" key={talpeye.more[openShot].src}>
+            <img
+              src={talpeye.more[openShot].src}
+              alt={`Talpeye website: ${talpeye.more[openShot].title}`}
+              width="1800"
+            />
+            <figcaption>{talpeye.more[openShot].title}</figcaption>
+          </figure>
+          <div className="talpeye__standby" role="group" aria-label="Other sections">
+            {talpeye.more.map((shot, i) => (
+              <button
+                key={shot.src}
+                type="button"
+                className="talpeye__thumb"
+                aria-pressed={i === openShot}
+                onClick={() => setOpenShot(i)}
+              >
+                <img src={shot.src} alt="" loading="lazy" width="1800" />
+                <span>{shot.title}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
