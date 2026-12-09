@@ -1,13 +1,67 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { hash2, smoothstep } from '../background/fields';
+import { hash2, lerp, smoothstep } from '../background/fields';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 
-/** Dot pitch in CSS px (dots sit on a 45° screen, like print halftone). */
-const PITCH = 5;
+/** Largest side of the ink mask, in pixels (it is drawn scaled to the canvas). */
+const INK_SIZE = 640;
 
-/** Blur radius on the mask, in probe cells: gives the soft halo of dots around the figure. */
-const BLUR = 2;
+/** Blur on the mask, as a share of its width: rounds the figure into a fat, blobby shape. */
+const SOFTEN = 0.012;
+
+/** Final ink threshold on the field (lower = fatter figure). */
+const INK_EDGE = 0.42;
+
+/**
+ * Cleans the ink shape: drops loose specks (snow spray) and fills small holes, so it reads as one figure.
+ * Works on the field in place, using 4-connected regions of the final threshold.
+ */
+const tidy = (field, cols, rows) => {
+  const labels = new Int32Array(cols * rows).fill(-1);
+  const stack = new Int32Array(cols * rows);
+  const regions = [];
+  for (let seed = 0; seed < field.length; seed += 1) {
+    if (labels[seed] !== -1) continue;
+    const inside = field[seed] >= INK_EDGE;
+    const id = regions.length;
+    let size = 0;
+    let border = false;
+    let top = 0;
+    stack[top++] = seed;
+    labels[seed] = id;
+    while (top) {
+      const at = stack[--top];
+      size += 1;
+      const x = at % cols;
+      const y = (at - x) / cols;
+      if (x === 0 || y === 0 || x === cols - 1 || y === rows - 1) border = true;
+      const near = [x > 0 ? at - 1 : -1, x < cols - 1 ? at + 1 : -1, y > 0 ? at - cols : -1, y < rows - 1 ? at + cols : -1];
+      for (const next of near) {
+        if (next < 0 || labels[next] !== -1 || field[next] >= INK_EDGE !== inside) continue;
+        labels[next] = id;
+        stack[top++] = next;
+      }
+    }
+    regions.push({ inside, size, border });
+  }
+  const biggest = Math.max(...regions.filter((region) => region.inside).map((region) => region.size));
+  for (let index = 0; index < field.length; index += 1) {
+    const region = regions[labels[index]];
+    if (region.inside && region.size < biggest * 0.06) field[index] = 0;
+    if (!region.inside && !region.border && region.size < biggest * 0.04) field[index] = 1;
+  }
+};
+
+/** Smooth value noise in 0 … 1, for the rough, stamped edge. */
+const noise = (x, y) => {
+  const xi = Math.floor(x);
+  const yi = Math.floor(y);
+  const xf = x - xi;
+  const yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf);
+  const v = yf * yf * (3 - 2 * yf);
+  return lerp(lerp(hash2(xi, yi), hash2(xi + 1, yi), u), lerp(hash2(xi, yi + 1), hash2(xi + 1, yi + 1), u), v);
+};
 
 /** Resolution used to find the figure and crop around it. */
 const FIND_WIDTH = 220;
@@ -115,9 +169,9 @@ const findCrop = (image) => {
 };
 
 /**
- * The figure from a photo, cut out as a field of round halftone dots with a soft, blurred edge.
- * Bright snow and blue sky drop away, so it sits straight on a white page.
- * Dots grow in from the middle on load.
+ * The figure from a photo, cut out as one solid ink silhouette with a rough, stamped edge
+ * (after his ink-figure references). Bright snow and blue sky drop away, so it sits on a white page.
+ * The ink spreads out from the body on load.
  */
 export default function SubjectHalftone({ src, alt, color = '#0b0d13', className = '' }) {
   const canvasRef = useRef(null);
@@ -129,60 +183,62 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
     const reduceMotion = prefersReducedMotion();
     const state = { reveal: reduceMotion ? 1 : 0 };
 
+    const ink = document.createElement('canvas');
+    const inkContext = ink.getContext('2d');
+    const [red, green, blue] = [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16));
+
     let image = null;
     let crop = null;
-    let dots = [];
+    let field = null;
+    let pixels = null;
+    let cols = 0;
+    let rows = 0;
     let width = 0;
     let height = 0;
     let frameId = 0;
     let tween;
 
     const build = () => {
-      if (!image || !crop || !width || !height) return;
-
-      // Mask over the crop at two probe cells per dot, blurred for the halo.
-      const cols = Math.max(8, Math.round((width / PITCH) * 2));
-      const rows = Math.max(8, Math.round((height / PITCH) * 2));
+      if (!image || !crop) return;
+      const scale = INK_SIZE / Math.max(crop.width, crop.height);
+      cols = Math.round(crop.width * scale);
+      rows = Math.round(crop.height * scale);
       const mask = readMask(image, crop.x, crop.y, crop.width, crop.height, cols, rows);
-      boxBlur(mask, cols, rows, BLUR);
+      boxBlur(mask, cols, rows, Math.max(1, Math.round(cols * SOFTEN)), 3);
 
-      // 45° screen: rows of dots, every other row shifted by half a pitch.
-      const step = PITCH / Math.SQRT2;
-      dots = [];
-      for (let row = 0, y = step / 2; y < height; row += 1, y += step) {
-        const shift = row % 2 ? step : 0;
-        for (let col = 0, x = step / 2 + shift; x < width; col += 1, x += step * 2) {
-          const mx = Math.min(cols - 1, Math.floor((x / width) * cols));
-          const my = Math.min(rows - 1, Math.floor((y / height) * rows));
-          const value = smoothstep(0.04, 0.85, mask[my * cols + mx]);
-          if (value < 0.03) continue;
-          const dx = x / width - 0.5;
-          const dy = y / height - 0.5;
-          dots.push({
-            x,
-            y,
-            // Nearest neighbours sit one PITCH apart on the diagonal; full dots just touch.
-            radius: (PITCH / 2) * Math.sqrt(value),
-            start: Math.min(1, Math.hypot(dx, dy) * 1.3) * 0.75 + hash2(col, row) * 0.25,
-          });
+      // Ink field: the blurred mask, nudged by noise at two scales so the edge comes out torn.
+      field = new Float32Array(cols * rows);
+      for (let y = 0; y < rows; y += 1) {
+        for (let x = 0; x < cols; x += 1) {
+          const rough =
+            (noise(x / 26, y / 26) - 0.5) * 0.2 + (noise(x / 9, y / 9) - 0.5) * 0.1 + (noise(x / 3, y / 3) - 0.5) * 0.08;
+          field[y * cols + x] = mask[y * cols + x] + rough;
         }
       }
+      tidy(field, cols, rows);
+      ink.width = cols;
+      ink.height = rows;
+      pixels = inkContext.createImageData(cols, rows);
     };
 
     const draw = () => {
       frameId = 0;
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = color;
-      context.beginPath();
-      for (let index = 0; index < dots.length; index += 1) {
-        const dot = dots[index];
-        const open = smoothstep(dot.start * 0.7, dot.start * 0.7 + 0.3, state.reveal);
-        const radius = dot.radius * open;
-        if (radius < 0.25) continue;
-        context.moveTo(dot.x + radius, dot.y);
-        context.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
+      if (!field || !width) return;
+      // Threshold falls as the ink spreads: the core shows first, the limbs follow.
+      const edge = lerp(0.95, INK_EDGE, state.reveal);
+      const { data } = pixels;
+      for (let index = 0; index < field.length; index += 1) {
+        const at = index * 4;
+        data[at] = red;
+        data[at + 1] = green;
+        data[at + 2] = blue;
+        data[at + 3] = 255 * smoothstep(edge, edge + 0.04, field[index]);
       }
-      context.fill();
+      inkContext.putImageData(pixels, 0, 0);
+      context.clearRect(0, 0, width, height);
+      context.imageSmoothingEnabled = true;
+      context.imageSmoothingQuality = 'high';
+      context.drawImage(ink, 0, 0, width, height);
     };
 
     const requestDraw = () => {
@@ -197,7 +253,6 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
-      build();
       requestDraw();
     };
 
@@ -213,7 +268,7 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
       build();
       requestDraw();
       if (!reduceMotion) {
-        tween = gsap.to(state, { reveal: 1, duration: 1.8, delay: 0.2, ease: 'power2.out', onUpdate: requestDraw });
+        tween = gsap.to(state, { reveal: 1, duration: 1.6, delay: 0.2, ease: 'power3.out', onUpdate: requestDraw });
       }
     };
     img.src = src;
