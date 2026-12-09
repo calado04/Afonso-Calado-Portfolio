@@ -9,7 +9,7 @@ import './Intro.css';
 
 /**
  * Opening headline on a white page (after a printed-portfolio reference):
- * a small label and the year above a huge name, with me cut out as a halftone between the two words.
+ * a small label and the year above a huge name with me cut out in ink between the two words.
  */
 export default function Intro() {
   const rootRef = useRef(null);
@@ -49,7 +49,7 @@ export default function Intro() {
       gsap
         .timeline({ defaults: { ease: 'expo.out' } })
         .from('.hero__word', { yPercent: 60, autoAlpha: 0, duration: 1.4, stagger: 0.12 })
-        .from('.hero__label, .hero__note', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.08 }, 0.5);
+        .from('.hero__label', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.08 }, 0.5);
     },
     { scope: rootRef }
   );
@@ -67,13 +67,7 @@ export default function Intro() {
             Afonso
           </span>
           <span className="hero__me">
-            <SubjectHalftone className="hero__figure" src={me} alt="Me on a snowboard, drawn as halftone dots" />
-            <span className="hero__note" aria-hidden="true">
-              <svg className="hero__arrow" viewBox="0 0 40 40" fill="none">
-                <path d="M34 36 C 20 34, 10 26, 8 8 M3 14 L8 7 L13 13" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-              That's me
-            </span>
+            <SubjectHalftone className="hero__figure" src={me} alt="Me on a snowboard, as an ink silhouette" />
           </span>
           <span className="hero__word" aria-hidden="true">
             Calado
