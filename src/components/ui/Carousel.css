@@ -1,8 +1,8 @@
 /* Same-size cards in a sliding row, lined up on the left; the first in line is bigger and brighter. */
 .carousel {
-  --card: min(34vw, 30rem);
+  --card: min(44vw, 40rem);
   --gap: var(--s-4);
-  --rest: 0.8; /* size of a card out of focus */
+  --rest: 0.86; /* size of a card out of focus */
 }
 
 .carousel__track {
@@ -37,7 +37,7 @@
 .carousel__card {
   transform: scale(calc(var(--rest) + (1 - var(--rest)) * var(--focus)));
   transform-origin: left center;
-  opacity: calc(0.4 + 0.6 * var(--focus));
+  opacity: calc(0.65 + 0.35 * var(--focus));
   transition: box-shadow 400ms var(--ease-out);
   border-radius: var(--radius);
   will-change: transform;
@@ -68,7 +68,7 @@
 }
 
 .carousel__card .tile__tags {
-  font-size: max(0.75rem, 2.6cqi);
+  font-size: max(0.875rem, 3.2cqi);
 }
 
 .carousel__slide.is-active .carousel__card {
