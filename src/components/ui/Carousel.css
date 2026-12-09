@@ -1,6 +1,6 @@
-/* Same-size cards in a sliding row; the one in the middle is bigger and brighter. */
+/* Same-size cards in a sliding row, lined up on the left; the first in line is bigger and brighter. */
 .carousel {
-  --card: min(52vw, 44rem);
+  --card: min(34vw, 30rem);
   --gap: var(--s-4);
   --rest: 0.8; /* size of a card out of focus */
 }
@@ -9,10 +9,12 @@
   position: relative;
   display: flex;
   gap: var(--gap);
-  padding: var(--s-4) calc(50% - var(--card) / 2) var(--s-12); /* room below for the focus glow to fade out */
+  /* Right padding lets the last card slide all the way to the left. Bottom: room for the focus glow. */
+  padding: var(--s-4) calc(100% - var(--card) - var(--s-4)) var(--s-12) var(--s-4);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--s-4); /* snap cards to the left padding, not the edge */
   scrollbar-width: none;
 }
 
@@ -24,7 +26,7 @@
   --focus: 0;
   flex: none;
   width: var(--card);
-  scroll-snap-align: center;
+  scroll-snap-align: start;
   cursor: pointer;
 }
 
@@ -34,6 +36,7 @@
 
 .carousel__card {
   transform: scale(calc(var(--rest) + (1 - var(--rest)) * var(--focus)));
+  transform-origin: left center;
   opacity: calc(0.4 + 0.6 * var(--focus));
   transition: box-shadow 400ms var(--ease-out);
   border-radius: var(--radius);
@@ -143,7 +146,7 @@
   }
 
   .carousel {
-    --card: 66vw;
+    --card: 70vw;
     --gap: 10px;
     --rest: 0.88;
   }

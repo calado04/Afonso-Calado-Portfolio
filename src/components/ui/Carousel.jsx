@@ -6,7 +6,7 @@ import './Carousel.css';
 
 /**
  * A row of same-size cards you slide through (swipe, trackpad, arrows, dots, or a click on a side card).
- * The card in the middle is the one in focus: full size and bright, the others shrink and dim.
+ * The card on the left is the one in focus: full size and bright, the others shrink and dim.
  * `--focus` (0 … 1) on each slide drives the look in CSS and updates every frame while sliding.
  */
 export default function Carousel({ label, children }) {
@@ -21,13 +21,13 @@ export default function Carousel({ label, children }) {
 
     const update = () => {
       frame = 0;
-      const box = track.getBoundingClientRect();
-      const center = box.left + box.width / 2;
+      // Focus point: the start of the track's content (cards line up on the left).
+      const anchor = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
       let best = 0;
       let bestDistance = Infinity;
       slides.forEach((slide, index) => {
         const rect = slide.getBoundingClientRect();
-        const distance = Math.abs(rect.left + rect.width / 2 - center);
+        const distance = Math.abs(rect.left - anchor);
         const focus = Math.max(0, 1 - distance / rect.width);
         slide.style.setProperty('--focus', focus.toFixed(3));
         if (distance < bestDistance) {
@@ -58,7 +58,7 @@ export default function Carousel({ label, children }) {
     const slide = track.children[Math.max(0, Math.min(track.children.length - 1, index))];
     if (!slide) return;
     track.scrollTo({
-      left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
+      left: slide.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft),
       behavior: prefersReducedMotion() ? 'auto' : 'smooth',
     });
   }, []);
