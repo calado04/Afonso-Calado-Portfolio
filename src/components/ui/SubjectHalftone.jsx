@@ -52,11 +52,6 @@ const tidy = (field, cols, rows) => {
   }
 };
 
-/** Halftone fringe just outside the ink: dot pitch and reach in mask pixels, and its densest coverage. Kept faint on purpose. */
-const FRINGE_PITCH = 5;
-const FRINGE_REACH = 4;
-const FRINGE_MAX = 0.32;
-
 /** Smooth value noise in 0 … 1, for the rough, stamped edge. */
 const noise = (x, y) => {
   const xi = Math.floor(x);
@@ -174,7 +169,7 @@ const findCrop = (image) => {
 };
 
 /**
- * The figure from a photo, cut out as one solid ink silhouette with a rough, stamped edge and a faint halftone fringe
+ * The figure from a photo, cut out as one solid ink silhouette with a rough, stamped edge
  * (after his ink-figure references). Bright snow and blue sky drop away, so it sits on a white page.
  * The ink spreads out from the body on load.
  */
@@ -196,8 +191,6 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
     let crop = null;
     let field = null;
     let pixels = null;
-    let screen = null;
-    let halo = null;
     let cols = 0;
     let rows = 0;
     let width = 0;
@@ -223,21 +216,6 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
         }
       }
       tidy(field, cols, rows);
-
-      // Halo around the final figure only (not around dropped specks): where the fringe dots go.
-      halo = new Float32Array(cols * rows);
-      for (let index = 0; index < halo.length; index += 1) halo[index] = field[index] >= INK_EDGE ? 1 : 0;
-      boxBlur(halo, cols, rows, FRINGE_REACH, 2);
-
-      // 45° halftone screen: distance from each pixel to its nearest dot centre (0 at the centre, 1 where dots touch).
-      screen = new Float32Array(cols * rows);
-      for (let y = 0; y < rows; y += 1) {
-        for (let x = 0; x < cols; x += 1) {
-          const u = (x + y) / Math.SQRT2 / FRINGE_PITCH;
-          const v = (x - y) / Math.SQRT2 / FRINGE_PITCH;
-          screen[y * cols + x] = Math.hypot(u - Math.round(u), v - Math.round(v)) * 2;
-        }
-      }
       ink.width = cols;
       ink.height = rows;
       pixels = inkContext.createImageData(cols, rows);
@@ -254,12 +232,7 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
         data[at] = red;
         data[at + 1] = green;
         data[at + 2] = blue;
-        const value = field[index];
-        const solid = smoothstep(edge, edge + 0.04, value);
-        // A few small dots just past the edge, barely there.
-        const cover = FRINGE_MAX * state.reveal * smoothstep(0.04, 0.5, halo[index]);
-        const dot = cover > 0 ? 1 - smoothstep(Math.sqrt(cover) - 0.12, Math.sqrt(cover), screen[index]) : 0;
-        data[at + 3] = 255 * Math.max(solid, dot);
+        data[at + 3] = 255 * smoothstep(edge, edge + 0.04, field[index]);
       }
       inkContext.putImageData(pixels, 0, 0);
       context.clearRect(0, 0, width, height);
