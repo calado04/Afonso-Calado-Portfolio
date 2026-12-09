@@ -1,7 +1,7 @@
 /*
  * Projects sit on a white sheet (rounded at the top, over the dark About).
  * Each group: a big title with me in ink and a rule under it (after a logo-lockup reference),
- * then a carousel of same-size project cards (components/ui/Carousel) on a dark panel.
+ * then the projects three to a row, all the same size, on the white.
  */
 .work {
   position: relative;
@@ -41,20 +41,48 @@
   width: auto;
 }
 
-/* The slideshow sits on a dark panel (no folder tab), with a soft blue light rising from its bottom left. */
-.work__slides {
-  overflow: hidden;
-  padding-bottom: var(--s-4);
+/* Three same-size projects per row, on the white. Content scales with each card (cqi = 1% of its width). */
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+}
+
+.work__grid .tile {
+  grid-column: auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
   border-radius: var(--radius);
-  background:
-    radial-gradient(110% 120% at 0% 100%, rgba(74, 110, 214, 0.55), rgba(74, 110, 214, 0) 65%),
-    #10131c;
-  color: var(--c-ink);
+  container-type: inline-size;
+}
+
+.work__grid .tile__title {
+  font-size: 17cqi;
+}
+
+.work__grid .tile__logo {
+  font-size: 15cqi;
+}
+
+.work__grid .tile__crest {
+  width: 40%;
+}
+
+.work__grid .tile__tags {
+  font-size: max(0.875rem, 4cqi);
 }
 
 @media (max-width: 760px) {
   .work {
     gap: var(--s-16);
     border-radius: 24px 24px 0 0;
+  }
+
+  .work__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work__grid .tile {
+    aspect-ratio: 1;
   }
 }
