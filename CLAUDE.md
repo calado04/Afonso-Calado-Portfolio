@@ -74,10 +74,10 @@ public/
 
 ## Page flow
 
-- **Home:** Intro paragraph ("Hi, I'm Afonso Calado, a UI and motion designer. I picture an idea, then make it real on screen.") → Work tiles (scrolling through them dissolves the halftone dots into the soft glow) → About ("Hey there," + his lines, a floating dock of flat tool icons, Design | AI split by a divider, magnifying under the cursor with the name on hover, email + LinkedIn, two snowboard photos). The old 3D tool tiles were dropped as "not modern nor creative"; the "When I'm not designing, I'm snowboarding." line was removed at his request (Nov 29, 2026) → fixed footer bar `2026 © · PROJECTS > · #ui #motion`.
+- **Home:** Intro paragraph ("Hi, I'm Afonso Calado, a UI and motion designer. I picture an idea, then make it real on screen.") → About ("Hey there," + his lines, a floating dock of flat tool icons, Design | AI split by a divider, magnifying under the cursor with the name on hover, email + LinkedIn + Resume, two snowboard photos; background stays clean behind it) → Work, in two groups with small caps titles: **"Screens I design"** (Tonight + soon UI System) and **"Graphics I animate"** (MLS + soon Motion). He asked for UI/UX and Motion groups but not those words; the titles were picked with the humanizer (Dec 9, 2026). Groups live in `projectGroups` in `data/projects.js`. Scrolling through the projects brings in the halftone dots and dissolves them into the soft glow → fixed footer bar `2026 © · PROJECTS > · #ui #motion`. The old 3D tool tiles were dropped as "not modern nor creative"; the "When I'm not designing, I'm snowboarding." line was removed at his request (Nov 29, 2026). A trial with the snowboard photos as a halftone opening was rejected ("I hate it", Dec 6, 2026).
 - **Tile 01 Tonight** (`#tonight`): his native iOS nightlife app for Lisbon. The page sits on the soft blue glow background (sets `signal.progress = 1`), not flat black. Tile shows the Tonight pin logo (redrawn as SVG). Page: logo, one-liner, meta, 15 s phone loop, problem, 4 screens, design decisions, build notes (315 tests), vertical promo. Screen 08's post photo was replaced with his DJ photo at his request.
-- **Tile 02 MLS Scoreboard** (`#mls`): concept redesign of the MLS score bug. Tile shows the MLS crest he supplied. The page sits on the soft blue glow background (`signal.progress = 1`); the live frames keep their black. Page order: header (MLS crest left of the title "Display Redesign", then his intro text) → live `scoreboard.html` (15 fixtures, goal takeover) → **Goal scorer card** (`scorer.html`) → the goal update (4 points) → replay transition (`replay.html?alpha`, his text) → back link + "Concept work. Not affiliated with or endorsed by Major League Soccer."
-- **Tiles 03–04:** placeholder "soon" tiles (Motion, UI System).
+- **Tile 03 MLS Scoreboard** (`#mls`): concept redesign of the MLS score bug. Tile shows the MLS crest he supplied. The page sits on the soft blue glow background (`signal.progress = 1`); the live frames keep their black. Page order: header (MLS crest left of the title "Display Redesign", then his intro text) → live `scoreboard.html` (15 fixtures, goal takeover) → **Goal scorer card** (`scorer.html`) → the goal update (4 points) → replay transition (`replay.html?alpha`, his text) → back link + "Concept work. Not affiliated with or endorsed by Major League Soccer."
+- **Tiles 02 and 04:** placeholder "soon" tiles (UI System, Motion).
 
 ## His HTML animations (embedded as iframes)
 
@@ -97,7 +97,7 @@ The MLS files in `public/projects/mls/` are **Afonso's own HTML animations**. Tr
 
 ## Open TODOs
 
-1. Tiles 03 and 04 are "soon" placeholders until he has more projects.
+1. Tiles 02 (UI System) and 04 (Motion) are "soon" placeholders until he has more projects.
 
 ## Working with Afonso
 

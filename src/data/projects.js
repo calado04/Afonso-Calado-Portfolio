@@ -1,6 +1,6 @@
 /**
- * Project tiles, laid out two per row:
- *   row 1 → wide + circle, row 2 → circle + wide (mirrors the rhythm of the reference).
+ * Project tiles, in two groups shown one after the other on the home page.
+ * Each group is one row: wide + circle, then circle + wide (the reference's rhythm).
  *
  * `status: 'soon'` shows a blurred colour field with the tile's number.
  * `status: 'live'` links to `href` (a project page such as '#tonight', or an
@@ -8,25 +8,37 @@
  *
  * `palette`: 'sky' (blues, from the dotted-sky reference) or 'spiral' (greys).
  */
-export const projects = [
+export const projectGroups = [
   {
-    id: '01',
-    status: 'live',
-    shape: 'wide',
-    visual: 'tonight-logo',
-    title: 'Tonight',
-    tags: ['iOS app', 'Nightlife'],
-    href: '#tonight',
+    id: 'screens',
+    title: 'Screens I design',
+    projects: [
+      {
+        id: '01',
+        status: 'live',
+        shape: 'wide',
+        visual: 'tonight-logo',
+        title: 'Tonight',
+        tags: ['iOS app', 'Nightlife'],
+        href: '#tonight',
+      },
+      { id: '02', status: 'soon', shape: 'circle', palette: 'sky', tags: ['UI System'] },
+    ],
   },
   {
-    id: '02',
-    status: 'live',
-    shape: 'circle',
-    visual: 'mls-crest',
-    title: 'MLS Scoreboard',
-    tags: ['Broadcast', 'Motion'],
-    href: '#mls',
+    id: 'motion',
+    title: 'Graphics I animate',
+    projects: [
+      {
+        id: '03',
+        status: 'live',
+        shape: 'circle',
+        visual: 'mls-crest',
+        title: 'MLS Scoreboard',
+        tags: ['Broadcast', 'Motion'],
+        href: '#mls',
+      },
+      { id: '04', status: 'soon', shape: 'wide', palette: 'spiral', tags: ['Motion'] },
+    ],
   },
-  { id: '03', status: 'soon', shape: 'circle', palette: 'spiral', tags: ['Motion'] },
-  { id: '04', status: 'soon', shape: 'wide', palette: 'sky', tags: ['UI System'] },
 ];

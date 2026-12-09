@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 
 import ProjectTile from '../components/ui/ProjectTile';
-import { projects } from '../data/projects';
+import { projectGroups } from '../data/projects';
 import { signal } from '../lib/signal';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
@@ -12,15 +12,15 @@ export default function Work() {
 
   useGSAP(
     () => {
-      // Background: scrolling through the work fades the dotted sky into the soft glow.
+      // Background: About (above) stays clean; the dotted sky arrives with the projects
+      // and dissolves into the soft glow by the end of the page.
       gsap.to(signal, {
         progress: 1,
         ease: 'none',
         scrollTrigger: {
           trigger: rootRef.current,
-          start: 'top 25%', // stays empty until you actually scroll
-          endTrigger: document.getElementById('about'), // element, not selector: lives outside this scope
-          end: 'top 30%',
+          start: 'top 55%',
+          end: 'bottom bottom',
           scrub: 0.8,
         },
       });
@@ -43,8 +43,15 @@ export default function Work() {
 
   return (
     <section ref={rootRef} id="work" className="work edge" aria-label="Projects">
-      {projects.map((project) => (
-        <ProjectTile key={project.id} project={project} />
+      {projectGroups.map((group) => (
+        <div key={group.id} className="work__group" aria-labelledby={`work-${group.id}`}>
+          <h2 id={`work-${group.id}`} className="caps muted work__title">
+            {group.title}
+          </h2>
+          {group.projects.map((project) => (
+            <ProjectTile key={project.id} project={project} />
+          ))}
+        </div>
       ))}
     </section>
   );

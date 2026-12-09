@@ -28,8 +28,8 @@ export default function App() {
         {route === 'home' && (
           <>
             <Intro />
-            <Work />
             <About />
+            <Work />
           </>
         )}
       </main>
