@@ -67,7 +67,7 @@
   justify-content: space-between;
   gap: var(--s-2);
   margin-top: calc(-1 * var(--s-8));
-  padding: 0 var(--edge);
+  padding: 0 var(--s-4);
   font-size: var(--t-small);
   letter-spacing: 0.04em;
 }
@@ -123,7 +123,7 @@
 }
 
 .carousel__arrow:hover:not(:disabled) {
-  background: rgba(11, 13, 19, 0.08);
+  background: rgba(236, 238, 244, 0.1);
 }
 
 .carousel__arrow:disabled {
@@ -138,6 +138,10 @@
 }
 
 @media (max-width: 760px) {
+  .carousel__controls {
+    padding-inline: var(--s-2);
+  }
+
   .carousel {
     --card: 66vw;
     --gap: 10px;

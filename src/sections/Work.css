@@ -1,7 +1,7 @@
 /*
  * Projects sit on a white sheet (rounded at the top, over the dark About).
  * Each group: a big title with me in ink and a rule under it (after a logo-lockup reference),
- * then a carousel of same-size project cards (components/ui/Carousel).
+ * then a carousel of same-size project cards (components/ui/Carousel) on a dark panel.
  */
 .work {
   position: relative;
@@ -41,9 +41,15 @@
   width: auto;
 }
 
-/* The slideshow runs edge to edge, past the page padding. */
+/* The slideshow sits on a dark panel (no folder tab), with a soft blue light rising from its bottom left. */
 .work__slides {
-  margin-inline: calc(-1 * var(--edge));
+  overflow: hidden;
+  padding-bottom: var(--s-4);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(110% 120% at 0% 100%, rgba(74, 110, 214, 0.55), rgba(74, 110, 214, 0) 65%),
+    #10131c;
+  color: var(--c-ink);
 }
 
 @media (max-width: 760px) {
