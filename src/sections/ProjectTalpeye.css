@@ -1,4 +1,4 @@
-/* Talpeye case study: reuses the .case page styles (ProjectTonight.css); screenshots in a two-up grid. */
+/* Talpeye case study: reuses the .case page styles (ProjectTonight.css); the live showcase, then each site section full width, one under the other. */
 .talpeye__mark {
   flex: none;
   display: block;
@@ -30,8 +30,8 @@
 .talpeye__shots {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-6) var(--s-4);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-12);
 }
 
 .talpeye__shot {
@@ -61,6 +61,15 @@
 
 @media (max-width: 760px) {
   .talpeye__shots {
-    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-8);
   }
+}
+
+.talpeye__live {
+  grid-column: 1 / -1;
+  margin-top: var(--s-4);
+}
+
+.talpeye__shot img {
+  border-radius: var(--radius);
 }

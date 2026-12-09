@@ -1,0 +1,287 @@
+/* The live Talpeye showcase: his light product-page stage, step menu left, panel right. */
+.tshow {
+  --t-ink: #15171c;
+  --t-muted: #5d6270;
+  --t-blue: #2d5bff;
+  --t-line: rgba(21, 23, 28, 0.1);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 22rem;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: clamp(560px, 46vw, 720px);
+  padding: var(--s-4);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--t-ink);
+  font-family: 'Inter Tight', system-ui, sans-serif;
+}
+
+.tshow__media {
+  position: absolute;
+  inset: 0;
+}
+
+.tshow__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tshow__rail,
+.tshow__info {
+  position: relative;
+  z-index: 3;
+  border: 1px solid var(--t-line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 48px -32px rgba(21, 23, 28, 0.35);
+}
+
+.tshow__rail {
+  grid-column: 1;
+  padding: 14px 10px;
+}
+
+.tshow__info {
+  grid-column: 3;
+  padding: 18px 20px 22px;
+}
+
+.tshow__rail-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 8px 8px;
+  font-size: 0.8125rem;
+  color: var(--t-muted);
+}
+
+.tshow__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--t-blue);
+}
+
+.tshow__live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--t-blue);
+  animation: tshow-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tshow-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.tshow__rail ol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tshow__rail button {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--t-muted);
+  font: inherit;
+  font-size: 1.0625rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 250ms, color 250ms;
+}
+
+.tshow__rail button small {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tshow__rail button:hover {
+  color: var(--t-ink);
+}
+
+.tshow__rail button.is-on {
+  background: #f1f2f5;
+  color: var(--t-ink);
+  box-shadow: inset 2px 0 0 var(--t-blue);
+}
+
+.tshow__rail button.is-on small {
+  color: var(--t-blue);
+}
+
+.tshow__info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  font-size: 0.8125rem;
+  color: var(--t-muted);
+}
+
+.tshow__count b {
+  font-weight: 400;
+  color: var(--t-blue);
+}
+
+.tshow__count span {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--t-line);
+  color: var(--t-ink);
+}
+
+.tshow__arrows {
+  display: flex;
+  gap: 6px;
+}
+
+.tshow__arrows button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--t-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--t-ink);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.tshow__title {
+  margin: 0 0 10px;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  animation: tshow-in 600ms var(--ease-out) both;
+}
+
+.tshow__text {
+  margin: 0;
+  color: var(--t-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  animation: tshow-in 600ms 80ms var(--ease-out) both;
+}
+
+@keyframes tshow-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* The "repair planned" badge the scene lays over the canvas (from his site). */
+.tshow .cine-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  transform-origin: 0 0;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px 9px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid rgba(21, 23, 28, 0.08);
+  white-space: nowrap;
+  box-shadow: 0 10px 28px -8px rgba(21, 23, 28, 0.28), 0 2px 6px rgba(21, 23, 28, 0.08);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--t-ink);
+  visibility: hidden;
+}
+
+.tshow .cine-badge i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #1f9d57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+
+/* Phones and narrow screens: the scene on top, then the steps as a row, then the panel. */
+@media (max-width: 980px) {
+  .tshow {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    min-height: 0;
+    padding: 0 var(--s-2) var(--s-2);
+  }
+
+  .tshow__media {
+    position: relative;
+    inset: auto;
+    height: clamp(260px, 64vw, 420px);
+    margin-inline: calc(-1 * var(--s-2));
+  }
+
+  .tshow__rail,
+  .tshow__info {
+    grid-column: 1;
+  }
+
+  .tshow__rail-head {
+    display: none;
+  }
+
+  .tshow__rail {
+    padding: 6px;
+  }
+
+  .tshow__rail ol {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tshow__rail button {
+    gap: 6px;
+    padding: 9px 12px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .tshow__rail button.is-on {
+    box-shadow: none;
+  }
+
+  .tshow .cine-badge {
+    font-size: 13px;
+    padding: 7px 14px 7px 8px;
+    gap: 8px;
+  }
+
+  .tshow .cine-badge i {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tshow__live i,
+  .tshow__title,
+  .tshow__text {
+    animation: none;
+  }
+}

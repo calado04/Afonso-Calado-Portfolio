@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 
+import TalpeyeShowcase from '../components/ui/TalpeyeShowcase';
 import { talpeye } from '../data/talpeye';
 import { signal } from '../lib/signal';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
@@ -69,7 +70,7 @@ export default function ProjectTalpeye() {
       </header>
 
       <div className="edge">
-        <img className="talpeye__hero" src={talpeye.hero.src} alt={talpeye.hero.alt} width="1600" height="1000" />
+        <img className="talpeye__hero" src={talpeye.hero.src} alt={talpeye.hero.alt} width="1800" height="1632" />
       </div>
 
       <section className="case__section edge case__reveal">
@@ -77,12 +78,22 @@ export default function ProjectTalpeye() {
         <p className="case__statement">{talpeye.brief}</p>
       </section>
 
+      <section className="case__section edge" aria-labelledby="talpeye-live">
+        <h2 id="talpeye-live" className="caps muted case__label">
+          {talpeye.live.title}
+        </h2>
+        <p className="case__statement talpeye__live-text">{talpeye.live.text}</p>
+        <div className="talpeye__live">
+          <TalpeyeShowcase />
+        </div>
+      </section>
+
       <section className="case__section edge" aria-labelledby="talpeye-site">
         <h2 id="talpeye-site" className="caps muted case__label">The site</h2>
         <div className="talpeye__shots">
           {talpeye.sections.map((shot) => (
             <figure key={shot.src} className="talpeye__shot">
-              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1600" height="956" />
+              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1800" />
               <figcaption>
                 <span className="case__phone-title">{shot.title}</span>
                 <span className="muted">{shot.text}</span>

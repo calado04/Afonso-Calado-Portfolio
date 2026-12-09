@@ -1,8 +1,10 @@
 /**
  * Talpeye: project page content. Client website Afonso designed and built (design, front-end,
  * motion, copy) in Figma with AI tools. Not launched yet; he chose to link the prototype and
- * show screenshots. Screenshots live in /public/projects/talpeye/screens (1600 px wide, taken
- * from the prototype at 1440 × 900). Draft copy: replace with his wording when he sends it.
+ * show screenshots. Screenshots live in /public/projects/talpeye/screens: each is a whole section
+ * from its heading down, 1800 px wide, taken headless from the prototype at 1440 px (nav, cookie
+ * banner and the floating sensor hidden). The 'See it work' section runs live instead
+ * (components/ui/TalpeyeShowcase). Draft copy: replace with his wording when he sends it.
  */
 const media = 'projects/talpeye';
 
@@ -22,23 +24,23 @@ export const talpeye = {
   prototype: 'https://talpeye-prototype.vercel.app',
 
   hero: {
-    src: `${media}/screens/01-top.jpg`,
+    src: `${media}/screens/01-hero.jpg`,
     alt: 'Talpeye website hero: a refinery at night with the headline Keep your operation moving',
   },
 
   brief:
     "Talpeye's product has many parts: sensors, a prediction model, a planner and a WhatsApp agent called Olly. The site had to show how they fit together without reading like a spec sheet.",
 
+  live: {
+    title: 'See it work',
+    text: 'The 3D showcase from the site, running live. Pick a step: the camera moves from the brain to the machine, the sensor drops onto the gearbox, the reading travels up and the repair gets booked.',
+  },
+
   sections: [
     {
       src: `${media}/screens/02-how.jpg`,
       title: 'How it works',
       text: 'What goes in, what Talpeye does with it and what the team gets back, in one diagram.',
-    },
-    {
-      src: `${media}/screens/03-cine.jpg`,
-      title: 'See it work',
-      text: 'An interactive walkthrough in five steps, from the machine to the repair it books.',
     },
     {
       src: `${media}/screens/04-loop.jpg`,
