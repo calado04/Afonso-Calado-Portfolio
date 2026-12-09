@@ -52,10 +52,6 @@ const tidy = (field, cols, rows) => {
   }
 };
 
-/** Board band: from this share of the height down, and how far the fill reaches (share of the width). */
-const BOARD_TOP = 0.8;
-const BOARD_REACH = 0.025;
-
 /** Smooth value noise in 0 … 1, for the rough, stamped edge. */
 const noise = (x, y) => {
   const xi = Math.floor(x);
@@ -220,21 +216,6 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
         }
       }
       tidy(field, cols, rows);
-
-      // Fill the notch where the gap between the legs meets the board, so the board reads as one solid bar
-      // (as it did in the halftone). Grow the shape, then shrink it back, only in the board's band.
-      const closed = new Float32Array(cols * rows);
-      for (let index = 0; index < closed.length; index += 1) closed[index] = field[index] >= INK_EDGE ? 1 : 0;
-      const reach = Math.max(1, Math.round(cols * BOARD_REACH));
-      boxBlur(closed, cols, rows, reach, 2);
-      for (let index = 0; index < closed.length; index += 1) closed[index] = closed[index] > 0.12 ? 1 : 0;
-      boxBlur(closed, cols, rows, reach, 2);
-      for (let y = Math.floor(rows * BOARD_TOP); y < rows; y += 1) {
-        for (let x = 0; x < cols; x += 1) {
-          const index = y * cols + x;
-          if (closed[index] > 0.88) field[index] = Math.max(field[index], INK_EDGE + 0.05);
-        }
-      }
 
       ink.width = cols;
       ink.height = rows;
