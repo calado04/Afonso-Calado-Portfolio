@@ -2,6 +2,7 @@ import { useRef } from 'react';
 
 import ProjectTile from '../components/ui/ProjectTile';
 import SubjectHalftone from '../components/ui/SubjectHalftone';
+import { contact, intro } from '../data/profile';
 import { projectGroups } from '../data/projects';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
@@ -53,11 +54,34 @@ export default function Work() {
         </div>
       ))}
 
-      {/* Closing headline: my name with the hero figure to its right. */}
-      <p className="work__sign" aria-label="Afonso Calado">
-        <span aria-hidden="true">Afonso Calado</span>
-        <SubjectHalftone className="work__sign-figure" src={me} alt="" />
-      </p>
+      {/* Closing: my name with the hero figure, a line about me and how to reach me. */}
+      <footer className="work__sign">
+        <p className="work__sign-name" aria-label="Afonso Calado">
+          <span aria-hidden="true">Afonso Calado</span>
+          <SubjectHalftone className="work__sign-figure" src={me} alt="" />
+        </p>
+        <div className="work__sign-info">
+          <p>{intro}</p>
+          <ul className="work__sign-links">
+            <li>
+              <span className="caps">Email</span>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+            <li>
+              <span className="caps">LinkedIn</span>
+              <a href={contact.linkedin} target="_blank" rel="noreferrer">
+                Afonso Calado ↗
+              </a>
+            </li>
+            <li>
+              <span className="caps">Resume</span>
+              <a href={contact.resume} target="_blank" rel="noreferrer">
+                View resume ↗
+              </a>
+            </li>
+          </ul>
+        </div>
+      </footer>
     </section>
   );
 }

@@ -41,15 +41,24 @@
   width: auto;
 }
 
-/* Closing headline at the bottom: name, then the hero figure on its right. */
+/* Closing at the bottom: name + hero figure on the left, a line about me and contacts on the right. */
 .work__sign {
+  display: grid;
+  grid-template-columns: auto minmax(0, 26rem);
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--s-6) var(--s-8);
+  margin-top: var(--s-8);
+  padding-top: var(--s-8);
+  border-top: 1px solid #0b0d13;
+}
+
+.work__sign-name {
   display: flex;
   align-items: center;
   gap: 0.12em;
-  margin: var(--s-8) 0 0;
-  padding-top: var(--s-8);
-  border-top: 1px solid #0b0d13;
-  font-size: clamp(2.5rem, 13.2vw, 20rem);
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 7rem);
   font-weight: 800;
   line-height: 0.8;
   letter-spacing: -0.05em;
@@ -63,9 +72,55 @@
   width: auto;
 }
 
-@media (max-width: 640px) {
+.work__sign-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.work__sign-info p {
+  margin: 0;
+}
+
+.work__sign-links {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work__sign-links li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s-2);
+  padding: 10px 0;
+  border-top: 1px solid rgba(11, 13, 19, 0.15);
+}
+
+.work__sign-links .caps {
+  color: rgba(11, 13, 19, 0.55);
+}
+
+.work__sign-links a {
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.work__sign-links a:hover {
+  opacity: 0.6;
+}
+
+@media (max-width: 900px) {
   .work__sign {
-    font-size: 11.6vw;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work__sign-name {
+    font-size: 9vw;
   }
 }
 
