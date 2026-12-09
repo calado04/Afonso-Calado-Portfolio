@@ -245,7 +245,8 @@ function useCount(to: number, key: number) {
     let raf = 0;
     const t0 = performance.now();
     const step = (now: number) => {
-      const p = Math.min(1, (now - t0) / 1100);
+      // Clamp at 0 too: a throttled frame can carry a timestamp older than t0, which sent the count negative.
+      const p = Math.min(1, Math.max(0, (now - t0) / 1100));
       setV(Math.round(to * (1 - Math.pow(1 - p, 3))));
       if (p < 1) raf = requestAnimationFrame(step);
     };
