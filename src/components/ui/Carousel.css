@@ -50,8 +50,25 @@
   border-radius: var(--radius);
 }
 
+/* Content scales with the card, not the screen (cqi = 1% of the card's width). */
+.carousel__card {
+  container-type: inline-size;
+}
+
 .carousel__card .tile__title {
-  font-size: calc(var(--t-tile) * 0.8);
+  font-size: 15cqi;
+}
+
+.carousel__card .tile__logo {
+  font-size: 13cqi;
+}
+
+.carousel__card .tile__crest {
+  width: 30%;
+}
+
+.carousel__card .tile__tags {
+  font-size: max(0.75rem, 2.6cqi);
 }
 
 .carousel__slide.is-active .carousel__card {
