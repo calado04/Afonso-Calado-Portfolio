@@ -72,16 +72,26 @@ export const talpeye = {
     'Hosted on Vercel',
   ],
 
-  // The rest of the site: shown, not highlighted.
-  gallery: [
-    { src: `${media}/screens/01-hero.jpg`, title: 'Hero' },
-    { src: `${media}/screens/02-how.jpg`, title: 'How it works' },
-    { src: `${media}/screens/04-loop.jpg`, title: 'Inside the platform' },
+  // The site's headline, shown big.
+  hero: {
+    src: `${media}/screens/01-hero.jpg`,
+    alt: 'Talpeye website hero: a refinery at night with the headline Keep your operation moving',
+    caption: 'Hero. Three crossfading plant photos under the headline Keep your operation moving.',
+  },
+
+  // Key sections: full width.
+  key: [
+    { src: `${media}/screens/02-how.jpg`, title: 'How it works', text: 'What goes in, what the team gets, with Talpeye in the middle.' },
+    { src: `${media}/screens/04-loop.jpg`, title: 'Inside the platform', text: 'Report, predict, plan, execute, with a 3D phone showing the WhatsApp chat with Olly.' },
+    { src: `${media}/screens/07-sensor.jpg`, title: 'Sensor', text: 'One sensor, four ways of hearing a machine, on a 3D stage.' },
+    { src: `${media}/screens/09-research.jpg`, title: 'Research', text: 'Warning timelines on real failures from four industrial companies. The charts draw in on scroll.' },
+  ],
+
+  // Less important sections: small.
+  more: [
     { src: `${media}/screens/05-industries.jpg`, title: 'Industries' },
     { src: `${media}/screens/06-rig.jpg`, title: 'Health cards' },
-    { src: `${media}/screens/07-sensor.jpg`, title: 'Sensor' },
     { src: `${media}/screens/08-roles.jpg`, title: 'Outcomes by role' },
-    { src: `${media}/screens/09-research.jpg`, title: 'Research' },
     { src: `${media}/screens/10-start.jpg`, title: 'Pilot' },
     { src: `${media}/screens/11-roi.jpg`, title: 'Downtime calculator' },
   ],

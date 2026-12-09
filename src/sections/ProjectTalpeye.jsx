@@ -10,7 +10,7 @@ import './ProjectTalpeye.css';
 
 /**
  * Case-study page for the Talpeye website. The live 3D showcase leads (his focus);
- * brief, design and build follow; the rest of the site is a small, quiet gallery.
+ * The site's hero and key sections are shown big; less important sections sit in a small gallery.
  */
 export default function ProjectTalpeye() {
   const rootRef = useRef(null);
@@ -72,13 +72,25 @@ export default function ProjectTalpeye() {
         </dl>
       </header>
 
+      {/* ---------- The site's headline ---------- */}
+      <figure className="talpeye__big edge case__reveal">
+        <img src={talpeye.hero.src} alt={talpeye.hero.alt} width="1800" height="1632" />
+        <figcaption className="muted">{talpeye.hero.caption}</figcaption>
+      </figure>
+
+      {/* ---------- Brief ---------- */}
+      <section className="case__section edge case__reveal">
+        <h2 className="caps muted case__label">The brief</h2>
+        <p className="case__statement">{talpeye.brief}</p>
+      </section>
+
       {/* ---------- The highlight: the single-object 3D showcase, live ---------- */}
       <section className="talpeye__feature edge" aria-labelledby="talpeye-live">
-        <div className="talpeye__feature-head">
-          <h2 id="talpeye-live" className="talpeye__feature-title">
+        <div className="case__section talpeye__feature-head">
+          <h2 id="talpeye-live" className="caps muted case__label">
             {live.label}
           </h2>
-          <p className="talpeye__feature-text">{live.statement}</p>
+          <p className="case__statement">{live.statement}</p>
         </div>
 
         <TalpeyeShowcase />
@@ -95,10 +107,21 @@ export default function ProjectTalpeye() {
         <p className="caps muted talpeye__note">{live.note}</p>
       </section>
 
-      {/* ---------- Brief ---------- */}
-      <section className="case__section edge case__reveal">
-        <h2 className="caps muted case__label">The brief</h2>
-        <p className="case__statement">{talpeye.brief}</p>
+      {/* ---------- Key sections, full width ---------- */}
+      <section className="case__section edge" aria-labelledby="talpeye-key">
+        <h2 id="talpeye-key" className="caps muted case__label">
+          Key sections
+        </h2>
+        <div className="talpeye__keys">
+          {talpeye.key.map((shot) => (
+            <figure key={shot.src} className="talpeye__big case__reveal">
+              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1800" />
+              <figcaption>
+                <b>{shot.title}</b> <span className="muted">{shot.text}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </section>
 
       {/* ---------- Design language ---------- */}
@@ -137,12 +160,12 @@ export default function ProjectTalpeye() {
       {/* ---------- The rest of the site, quietly ---------- */}
       <section className="case__section edge case__reveal" aria-labelledby="talpeye-rest">
         <h2 id="talpeye-rest" className="caps muted case__label">
-          The rest of the site
+          More of the site
         </h2>
         <div className="talpeye__gallery">
-          {talpeye.gallery.map((shot) => (
+          {talpeye.more.map((shot) => (
             <a key={shot.src} className="talpeye__thumb" href={shot.src} target="_blank" rel="noreferrer">
-              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" />
+              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1800" />
               <span className="muted">{shot.title}</span>
             </a>
           ))}

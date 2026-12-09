@@ -131,12 +131,11 @@
 .talpeye__thumb img {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
+  height: auto;
+  background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  opacity: 0.85;
+  opacity: 0.8;
   transition: opacity 300ms var(--ease-out);
 }
 
@@ -164,4 +163,42 @@
   .talpeye__gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+/* ---------- Headline and key sections: big, whole, centred ---------- */
+
+.talpeye__big {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.talpeye__big img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.talpeye__big figcaption {
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.talpeye__big figcaption b {
+  font-weight: 500;
+}
+
+.talpeye__keys {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.talpeye__feature-head {
+  padding: 0;
 }
