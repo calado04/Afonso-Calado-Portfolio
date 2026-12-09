@@ -11,7 +11,7 @@ const STACK_QUERY = '(max-width: 640px)';
  * A section title set like the home headline: a huge word, me cut out in ink, then the rest.
  * On wide screens the line is sized to fill the row exactly.
  */
-export default function InkTitle({ id, before, after, src, alt, label }) {
+export default function InkTitle({ id, before, after, src, alt, label, close = 0, head = 0 }) {
   const rowRef = useRef(null);
   const lineRef = useRef(null);
 
@@ -47,7 +47,7 @@ export default function InkTitle({ id, before, after, src, alt, label }) {
           {before}
         </span>
         <span className="ink-title__me">
-          <SubjectHalftone className="ink-title__figure" src={src} alt={alt} color="#eceef4" />
+          <SubjectHalftone className="ink-title__figure" src={src} alt={alt} color="#eceef4" close={close} head={head} />
         </span>
         <span className="ink-title__word" aria-hidden="true">
           {after}

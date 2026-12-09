@@ -50,6 +50,66 @@ const tidy = (field, cols, rows) => {
     if (region.inside && region.size < biggest * 0.06) field[index] = 0;
     if (!region.inside && !region.border && region.size < biggest * 0.04) field[index] = 1;
   }
+  // Ink next to a filled hole sits just above the threshold, which drew a faint outline of the old hole.
+  // Push everything within a few pixels of a filled hole to full ink.
+  const filled = new Float32Array(cols * rows);
+  for (let index = 0; index < field.length; index += 1) {
+    const region = regions[labels[index]];
+    filled[index] = !region.inside && !region.border && region.size < biggest * 0.04 ? 1 : 0;
+  }
+  boxBlur(filled, cols, rows, 3, 1);
+  for (let index = 0; index < field.length; index += 1) {
+    if (filled[index] > 0 && field[index] >= INK_EDGE - 0.1) field[index] = 1;
+  }
+};
+
+/** Fills each row and column solid between its first and last ink, in the top `share` of the figure (closes gaps in the head). */
+const fillHead = (field, cols, rows, share) => {
+  let first = -1;
+  let last = -1;
+  for (let y = 0; y < rows && first < 0; y += 1) {
+    for (let x = 0; x < cols; x += 1) if (field[y * cols + x] >= INK_EDGE) { first = y; break; }
+  }
+  for (let y = rows - 1; y >= 0 && last < 0; y -= 1) {
+    for (let x = 0; x < cols; x += 1) if (field[y * cols + x] >= INK_EDGE) { last = y; break; }
+  }
+  if (first < 0) return;
+  const end = Math.min(rows, first + Math.round((last - first) * share));
+  for (let y = first; y < end; y += 1) {
+    let left = -1;
+    let right = -1;
+    for (let x = 0; x < cols; x += 1) {
+      if (field[y * cols + x] < INK_EDGE) continue;
+      if (left < 0) left = x;
+      right = x;
+    }
+    for (let x = left + 1; x < right; x += 1) field[y * cols + x] = Math.max(field[y * cols + x], INK_EDGE + 0.06);
+  }
+  // Same down each column (a bit past the band), for bites that open sideways.
+  const bottom = Math.min(rows, end + Math.round((last - first) * 0.1));
+  for (let x = 0; x < cols; x += 1) {
+    let top = -1;
+    let low = -1;
+    for (let y = first; y < bottom; y += 1) {
+      if (field[y * cols + x] < INK_EDGE) continue;
+      if (top < 0) top = y;
+      low = y;
+    }
+    for (let y = top + 1; y < low; y += 1) field[y * cols + x] = Math.max(field[y * cols + x], INK_EDGE + 0.06);
+  }
+};
+
+/** Grows the ink shape, then shrinks it back: closes notches and gaps narrower than `reach` (share of the width). */
+const closeGaps = (field, cols, rows, reach) => {
+  const closed = new Float32Array(cols * rows);
+  for (let index = 0; index < closed.length; index += 1) closed[index] = field[index] >= INK_EDGE ? 1 : 0;
+  const radius = Math.max(1, Math.round(cols * reach));
+  boxBlur(closed, cols, rows, radius, 2);
+  for (let index = 0; index < closed.length; index += 1) closed[index] = closed[index] > 0.1 ? 1 : 0;
+  boxBlur(closed, cols, rows, radius, 2);
+  for (let index = 0; index < closed.length; index += 1) {
+    if (closed[index] > 0.9) field[index] = Math.max(field[index], INK_EDGE + 0.06);
+  }
 };
 
 /** Smooth value noise in 0 … 1, for the rough, stamped edge. */
@@ -181,7 +241,7 @@ const findCrop = (image) => {
  * (after his ink-figure references). Bright snow and blue sky drop away, so it sits on a white page.
  * The ink spreads out from the body on load.
  */
-export default function SubjectHalftone({ src, alt, color = '#0b0d13', className = '' }) {
+export default function SubjectHalftone({ src, alt, color = '#0b0d13', className = '', close = 0, head = 0 }) {
   const canvasRef = useRef(null);
   const [ratio, setRatio] = useState(0.62);
 
@@ -224,6 +284,14 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
         }
       }
       tidy(field, cols, rows);
+      // Optional: close gaps (e.g. between head and hand), then tidy again for any new holes.
+      if (close > 0) closeGaps(field, cols, rows, close);
+      if (head > 0) {
+        fillHead(field, cols, rows, head);
+        // Round off the straight edges the fill leaves.
+        boxBlur(field, cols, rows, Math.max(1, Math.round(cols * 0.012)), 2);
+      }
+      if (close > 0 || head > 0) tidy(field, cols, rows);
 
       ink.width = cols;
       ink.height = rows;
@@ -287,7 +355,7 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
       tween?.kill();
       cancelAnimationFrame(frameId);
     };
-  }, [src, color]);
+  }, [src, color, close, head]);
 
   return (
     <canvas

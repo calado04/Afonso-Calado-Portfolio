@@ -12,7 +12,7 @@ import './Work.css';
 
 const figures = {
   carve: { src: carve, alt: 'Me carving on a snowboard, as an ink silhouette' },
-  goggles: { src: goggles, alt: 'Me fixing my goggles, as an ink silhouette' },
+  goggles: { src: goggles, alt: 'Me fixing my goggles, as an ink silhouette', close: 0.03, head: 0.3 },
 };
 
 export default function Work() {
