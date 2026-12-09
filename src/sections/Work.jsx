@@ -40,9 +40,9 @@ export default function Work() {
     <section ref={rootRef} id="work" className="work edge" aria-label="Projects">
       {projectGroups.map((group) => (
         <div key={group.id} className="work__group" aria-labelledby={`work-${group.id}`}>
-          <h2 id={`work-${group.id}`} className="caps muted work__title">
-            {group.title}
+          <h2 id={`work-${group.id}`} className="work__title">
             <SubjectHalftone className="work__figure" color="#eceef4" {...figures[group.figure]} />
+            <span>{group.title}</span>
           </h2>
           {group.projects.map((project) => (
             <ProjectTile key={project.id} project={project} />

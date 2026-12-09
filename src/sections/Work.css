@@ -14,20 +14,24 @@
 }
 
 
+/* Me in ink on the left, the title beside it in bold caps at the figure's height. */
 .work__title {
   grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
-  gap: var(--s-2);
+  align-items: center;
+  gap: 0.25em;
   margin: 0;
-  font-size: inherit;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: clamp(1.75rem, 6.5vw, 6rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
 }
 
 .work__figure {
+  flex: none;
   display: block;
-  height: 4.5rem;
+  height: 0.95em;
   width: auto;
 }
 
