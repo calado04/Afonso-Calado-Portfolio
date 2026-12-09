@@ -71,13 +71,13 @@ export default function Work() {
             <li>
               <span className="caps">LinkedIn</span>
               <a href={contact.linkedin} target="_blank" rel="noreferrer">
-                Afonso Calado ↗
+                Afonso Calado ↗︎
               </a>
             </li>
             <li>
               <span className="caps">Resume</span>
               <a href={contact.resume} target="_blank" rel="noreferrer">
-                View resume ↗
+                View resume ↗︎
               </a>
             </li>
           </ul>

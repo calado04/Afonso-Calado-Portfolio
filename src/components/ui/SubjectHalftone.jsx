@@ -47,7 +47,8 @@ const tidy = (field, cols, rows) => {
   const biggest = Math.max(...regions.filter((region) => region.inside).map((region) => region.size));
   for (let index = 0; index < field.length; index += 1) {
     const region = regions[labels[index]];
-    if (region.inside && region.size < biggest * 0.06) field[index] = 0;
+    // Specks are about 1% of the body. Keep bigger pieces: Safari can split the helmet off at the goggle band (about 3%).
+    if (region.inside && region.size < biggest * 0.02) field[index] = 0;
     if (!region.inside && !region.border && region.size < biggest * 0.04) field[index] = 1;
   }
   // Ink next to a filled hole sits just above the threshold, which drew a faint outline of the old hole.
@@ -177,7 +178,21 @@ const readMask = (image, sx, sy, sw, sh, cols, rows) => {
   probe.width = cols;
   probe.height = rows;
   const context = probe.getContext('2d', { willReadFrequently: true });
-  context.drawImage(image, sx, sy, sw, sh, 0, 0, cols, rows);
+  // Shrink in halves: Safari's one-step downscale skips pixels, which lost thin parts (head, goggle band).
+  let source = image;
+  let [x, y, w, h] = [sx, sy, sw, sh];
+  while (w > cols * 2 && h > rows * 2) {
+    const half = document.createElement('canvas');
+    half.width = Math.max(cols, Math.round(w / 2));
+    half.height = Math.max(rows, Math.round(h / 2));
+    const halfContext = half.getContext('2d');
+    halfContext.imageSmoothingQuality = 'high';
+    halfContext.drawImage(source, x, y, w, h, 0, 0, half.width, half.height);
+    source = half;
+    [x, y, w, h] = [0, 0, half.width, half.height];
+  }
+  context.imageSmoothingQuality = 'high';
+  context.drawImage(source, x, y, w, h, 0, 0, cols, rows);
   const { data } = context.getImageData(0, 0, cols, rows);
   const mask = new Float32Array(cols * rows);
   for (let index = 0; index < mask.length; index += 1) {

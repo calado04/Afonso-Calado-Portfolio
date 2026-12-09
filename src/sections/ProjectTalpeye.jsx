@@ -60,7 +60,7 @@ export default function ProjectTalpeye() {
           <p className="caps muted">{talpeye.tagline}</p>
           <p className="case__lede">{talpeye.oneLine}</p>
           <a className="talpeye__visit" href={talpeye.prototype} target="_blank" rel="noreferrer">
-            View the prototype ↗
+            View the prototype ↗︎
           </a>
         </div>
 

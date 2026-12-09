@@ -87,7 +87,7 @@ export default function Resume() {
               </div>
               <span className="muted resume__cert-date">{c.date}</span>
               <a className="resume__cert-link" href={c.file} target="_blank" rel="noreferrer">
-                {t.view} ↗
+                {t.view} ↗︎
               </a>
             </li>
           ))}
@@ -96,7 +96,7 @@ export default function Resume() {
 
       <footer className="resume__end">
         <a className="resume__pdf link-underline" href={t.pdf} target="_blank" rel="noreferrer">
-          {t.open} ↗
+          {t.open} ↗︎
         </a>
       </footer>
     </article>
