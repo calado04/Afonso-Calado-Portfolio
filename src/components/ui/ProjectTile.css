@@ -200,6 +200,6 @@
   .tile--wide,
   .tile--narrow {
     grid-column: 1 / -1;
-    aspect-ratio: 1; /* taller on phones, so the title and tags have room inside the folder */
+    aspect-ratio: 1; /* taller on phones, so the title and tags have room */
   }
 }

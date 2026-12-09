@@ -17,7 +17,7 @@ const VISUALS = {
 };
 
 /**
- * One project: a wide or a narrow rounded rectangle (no circles: they clashed inside the folders).
+ * One project: a rounded rectangle (circles were dropped). In the home slideshow every card is the same size.
  * Live projects show a drawn visual or a cover; upcoming ones show a slow, blurred colour field.
  */
 export default function ProjectTile({ project }) {

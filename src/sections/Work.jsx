@@ -45,7 +45,7 @@ export default function Work() {
             <span>{group.title}</span>
             <SubjectHalftone className="work__figure" {...figures[group.figure]} />
           </h2>
-          <div className="work__folder">
+          <div className="work__slides">
             <Carousel label={group.title}>
               {group.projects.map((project) => (
                 <ProjectTile key={project.id} project={project} />
