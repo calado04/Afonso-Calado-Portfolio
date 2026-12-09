@@ -44,7 +44,7 @@ export default function Work() {
             <span>{group.title}</span>
             <SubjectHalftone className="work__figure" {...figures[group.figure]} />
           </h2>
-          <div className="work__grid">
+          <div className="work__grid" data-count={Math.min(group.projects.length, 3)}>
             {group.projects.map((project) => (
               <ProjectTile key={project.id} project={project} />
             ))}

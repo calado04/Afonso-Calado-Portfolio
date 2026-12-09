@@ -41,35 +41,51 @@
   width: auto;
 }
 
-/* Three same-size projects per row, on the white. Content scales with each card (cqi = 1% of its width). */
+/*
+ * Up to three same-size projects per row, on the white. The row fills with however many there are
+ * (data-count = min(projects, 3)); fewer cards get wider, flatter shapes so they don't tower.
+ * Content scales with each card (cqi = 1% of its width).
+ */
 .work__grid {
+  --cols: 3;
+  --shape: 4 / 5;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   gap: var(--s-4);
+}
+
+.work__grid[data-count='2'] {
+  --cols: 2;
+  --shape: 5 / 4;
+}
+
+.work__grid[data-count='1'] {
+  --cols: 1;
+  --shape: 21 / 9;
 }
 
 .work__grid .tile {
   grid-column: auto;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--shape);
   border-radius: var(--radius);
   container-type: inline-size;
 }
 
 .work__grid .tile__title {
-  font-size: 17cqi;
+  font-size: min(17cqi, 7rem);
 }
 
 .work__grid .tile__logo {
-  font-size: 15cqi;
+  font-size: min(15cqi, 6rem);
 }
 
 .work__grid .tile__crest {
-  width: 40%;
+  width: min(40%, 14rem);
 }
 
 .work__grid .tile__tags {
-  font-size: max(0.875rem, 4cqi);
+  font-size: max(0.875rem, min(4cqi, 1.25rem));
 }
 
 @media (max-width: 760px) {
@@ -78,11 +94,8 @@
     border-radius: 24px 24px 0 0;
   }
 
-  .work__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .work__grid .tile {
-    aspect-ratio: 1;
+  .work__grid[data-count] {
+    --cols: 1;
+    --shape: 1;
   }
 }
