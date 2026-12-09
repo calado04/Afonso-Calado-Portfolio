@@ -14,10 +14,15 @@ const VISUALS = {
       <img className="tile__crest" src="projects/mls/crest.png" alt="" />
     </div>
   ),
+  'talpeye-logo': () => (
+    <div className="tile__logo-field tile__logo-field--glow" aria-hidden="true">
+      <img className="tile__wordmark" src="projects/talpeye/logo.png" alt="" />
+    </div>
+  ),
 };
 
 /**
- * One project: a rounded rectangle (circles were dropped). In the home slideshow every card is the same size.
+ * One project: a rounded rectangle (circles were dropped). On the home page every card is the same size.
  * Live projects show a drawn visual or a cover; upcoming ones show a slow, blurred colour field.
  */
 export default function ProjectTile({ project }) {
@@ -56,7 +61,7 @@ export default function ProjectTile({ project }) {
 
   const className = `tile tile--${project.shape}${isLive ? ' tile--live' : ''}`;
 
-  if (isLive) {
+  if (isLive && project.href) {
     const external = project.href.startsWith('http');
     return (
       <a
@@ -70,5 +75,9 @@ export default function ProjectTile({ project }) {
     );
   }
 
-  return <article className={className}>{content}</article>;
+  return (
+    <article className={className} aria-label={isLive ? `${project.title}, ${project.tags.join(', ')}` : undefined}>
+      {content}
+    </article>
+  );
 }

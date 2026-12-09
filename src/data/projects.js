@@ -1,10 +1,11 @@
 /**
  * Project tiles, in two groups shown one after the other on the home page.
- * Each group is one row: wide + narrow, then narrow + wide (all rounded rectangles).
+ * Each group is a row of same-size tiles, up to three across (see sections/Work.css).
  *
  * `status: 'soon'` shows a blurred colour field with the tile's number.
  * `status: 'live'` links to `href` (a project page such as '#tonight', or an
  * external URL) and shows either `visual` (a drawn logo) or a `cover` image.
+ * A live tile without `href` is shown but not clickable (no page yet).
  *
  * `palette`: 'sky' (blues, from the dotted-sky reference) or 'spiral' (greys).
  */
@@ -24,7 +25,16 @@ export const projectGroups = [
         tags: ['iOS app', 'Nightlife'],
         href: '#tonight',
       },
-      { id: '02', status: 'soon', shape: 'narrow', palette: 'sky', tags: ['UI System'] },
+      {
+        id: '02',
+        status: 'live',
+        shape: 'narrow',
+        visual: 'talpeye-logo',
+        title: 'Talpeye',
+        tags: ['Brand', 'UI'],
+        // No page yet: the tile is only here to see how it looks.
+      },
+      { id: '03', status: 'soon', shape: 'narrow', palette: 'sky', tags: ['UI System'] },
     ],
   },
   {
@@ -33,7 +43,7 @@ export const projectGroups = [
     figure: 'ride',
     projects: [
       {
-        id: '03',
+        id: '04',
         status: 'live',
         shape: 'narrow',
         visual: 'mls-crest',
@@ -41,7 +51,7 @@ export const projectGroups = [
         tags: ['Broadcast', 'Motion'],
         href: '#mls',
       },
-      { id: '04', status: 'soon', shape: 'wide', palette: 'spiral', tags: ['Motion'] },
+      { id: '05', status: 'soon', shape: 'wide', palette: 'spiral', tags: ['Motion'] },
     ],
   },
 ];

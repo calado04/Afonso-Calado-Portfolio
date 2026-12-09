@@ -71,6 +71,25 @@
     #07080b;
 }
 
+/* Talpeye tile: the wordmark on the site's dark blue, with the soft glow rising from the bottom left (as behind About). */
+.tile__logo-field--glow {
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(74, 110, 214, 0.7), rgba(74, 110, 214, 0) 62%),
+    radial-gradient(80% 70% at 100% 0%, rgba(11, 13, 19, 0.9), rgba(11, 13, 19, 0) 70%),
+    #121a2e;
+}
+
+.tile__wordmark {
+  width: 62%;
+  height: auto;
+  transform: translateY(-8%);
+  transition: transform 900ms var(--ease-out);
+}
+
+.tile--live:hover .tile__wordmark {
+  transform: translateY(-11%) scale(1.03);
+}
+
 .tile__crest {
   width: 42%;
   height: auto;
