@@ -217,17 +217,6 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
       }
       tidy(field, cols, rows);
 
-      // Close small gaps (the white goggle band, notches in the edge): grow the shape, then shrink it back.
-      const closed = new Float32Array(cols * rows);
-      for (let index = 0; index < closed.length; index += 1) closed[index] = field[index] >= INK_EDGE ? 1 : 0;
-      const reach = Math.max(1, Math.round(cols * 0.012));
-      boxBlur(closed, cols, rows, reach, 2);
-      for (let index = 0; index < closed.length; index += 1) closed[index] = closed[index] > 0.12 ? 1 : 0;
-      boxBlur(closed, cols, rows, reach, 2);
-      for (let index = 0; index < closed.length; index += 1) {
-        if (closed[index] > 0.88) field[index] = Math.max(field[index], INK_EDGE + 0.05);
-      }
-      tidy(field, cols, rows);
       ink.width = cols;
       ink.height = rows;
       pixels = inkContext.createImageData(cols, rows);
