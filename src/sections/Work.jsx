@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 
+import Carousel from '../components/ui/Carousel';
 import ProjectTile from '../components/ui/ProjectTile';
 import SubjectHalftone from '../components/ui/SubjectHalftone';
 import { projectGroups } from '../data/projects';
@@ -45,9 +46,11 @@ export default function Work() {
             <SubjectHalftone className="work__figure" {...figures[group.figure]} />
           </h2>
           <div className="work__folder">
-            {group.projects.map((project) => (
-              <ProjectTile key={project.id} project={project} />
-            ))}
+            <Carousel label={group.title}>
+              {group.projects.map((project) => (
+                <ProjectTile key={project.id} project={project} />
+              ))}
+            </Carousel>
           </div>
         </div>
       ))}
