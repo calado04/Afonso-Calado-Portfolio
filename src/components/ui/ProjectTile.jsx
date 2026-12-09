@@ -5,8 +5,8 @@ import './ProjectTile.css';
 /** Drawn visuals a live tile can show instead of a cover image. */
 const VISUALS = {
   'tonight-logo': () => (
-    <div className="tile__logo-field" aria-hidden="true">
-      <TonightLogo className="tile__logo" />
+    <div className="tile__logo-field tile__logo-field--night" aria-hidden="true">
+      <TonightLogo className="tile__logo" withWordmark={false} />
     </div>
   ),
   'mls-crest': () => (

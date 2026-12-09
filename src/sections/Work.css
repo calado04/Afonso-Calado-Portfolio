@@ -77,7 +77,7 @@
 }
 
 .work__grid .tile__logo {
-  font-size: min(15cqi, 6rem);
+  font-size: min(18cqi, 7rem); /* the pin alone, no wordmark */
 }
 
 .work__grid .tile__crest {
