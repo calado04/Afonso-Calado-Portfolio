@@ -1,6 +1,8 @@
-/* Talpeye case study: reuses the .case page styles (ProjectTonight.css); the live showcase, then each site section full width, one under the other. */
+/*
+ * Talpeye case study. Reuses the .case page styles (ProjectTonight.css).
+ * The live 3D showcase is the highlight; the rest of the site sits in a small, quiet gallery.
+ */
 .talpeye__mark {
-  flex: none;
   display: block;
   width: min(100%, calc(var(--t-tile) * 3.2));
   height: auto;
@@ -19,57 +21,147 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
-.talpeye__hero {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
-  background: #0b0d13;
-}
+/* ---------- Highlight ---------- */
 
-.talpeye__shots {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-12);
-}
-
-.talpeye__shot {
+.talpeye__feature {
   display: flex;
   flex-direction: column;
-  gap: var(--s-2);
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+}
+
+.talpeye__feature-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--s-2) var(--s-4);
+}
+
+.talpeye__feature-title {
+  grid-column: 1 / span 6;
+  font-size: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.talpeye__feature-text {
+  grid-column: 8 / -1;
+  max-width: 40ch;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--c-ink);
+}
+
+.talpeye__objects {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-3);
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.talpeye__shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: calc(var(--radius) * 0.6);
-  background: #0b0d13;
-}
-
-.talpeye__shot figcaption {
+.talpeye__objects li {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-width: 46ch;
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--c-line);
   font-size: 0.9375rem;
   line-height: 1.4;
 }
 
-@media (max-width: 760px) {
-  .talpeye__shots {
-    gap: var(--s-8);
+.talpeye__objects b {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.talpeye__note {
+  margin: 0;
+}
+
+/* ---------- Design language ---------- */
+
+.talpeye__swatches {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.talpeye__swatches li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.talpeye__swatch {
+  display: block;
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+}
+
+.talpeye__swatches b {
+  font-weight: 500;
+}
+
+/* ---------- The rest of the site: small and quiet ---------- */
+
+.talpeye__gallery {
+  grid-column: 4 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-2);
+}
+
+.talpeye__thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+.talpeye__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  opacity: 0.85;
+  transition: opacity 300ms var(--ease-out);
+}
+
+.talpeye__thumb:hover img {
+  opacity: 1;
+}
+
+@media (max-width: 960px) {
+  .talpeye__feature-title,
+  .talpeye__feature-text,
+  .talpeye__gallery {
+    grid-column: 1 / -1;
+  }
+
+  .talpeye__objects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .talpeye__swatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.talpeye__live {
-  grid-column: 1 / -1;
-  margin-top: var(--s-4);
-}
-
-.talpeye__shot img {
-  border-radius: var(--radius);
+@media (max-width: 600px) {
+  .talpeye__gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

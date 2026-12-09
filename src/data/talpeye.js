@@ -1,10 +1,13 @@
 /**
- * Talpeye: project page content. Client website Afonso designed and built (design, front-end,
- * motion, copy) in Figma with AI tools. Not launched yet; he chose to link the prototype and
- * show screenshots. Screenshots live in /public/projects/talpeye/screens: each is a whole section
- * from its heading down, 1800 px wide, taken headless from the prototype at 1440 px (nav, cookie
- * banner and the floating sensor hidden). The 'See it work' section runs live instead
- * (components/ui/TalpeyeShowcase). Draft copy: replace with his wording when he sends it.
+ * Talpeye: project page content, from the site's own SITE-GUIDE.md and handoff
+ * (~/Desktop/Talpeye Website/talpeye-site). Client website Afonso designed and built: design,
+ * front-end, motion and copy, in Figma with AI tools. Not launched yet; he chose to link the
+ * prototype and show screenshots.
+ *
+ * Focus (his call, Dec 9, 2026): the single-object 3D animations of "See it work", run live
+ * (components/ui/TalpeyeShowcase). Everything else is shown, but quietly: a small gallery.
+ * Screenshots: /public/projects/talpeye/screens, each a whole section from its heading down,
+ * 1800 px wide, taken headless from the prototype at 1440 px.
  */
 const media = 'projects/talpeye';
 
@@ -12,75 +15,74 @@ export const talpeye = {
   title: 'Talpeye',
   tagline: 'Website for an industrial maintenance platform · Client work',
   oneLine:
-    'Talpeye predicts when industrial machines will fail and plans the repair. I designed and built their website, one long page that explains a technical product to maintenance teams, plant directors and CFOs.',
+    'Talpeye is an industrial maintenance system from Lisbon. It reads how each machine behaves, sees a failure coming and plans the repair. I designed and built their website.',
 
   meta: [
-    { label: 'Client', value: 'Talpeye' },
-    { label: 'Scope', value: 'Design, front-end, motion and copy' },
-    { label: 'Tools', value: 'Figma and AI tools' },
+    { label: 'Client', value: 'Talpeye, Lisbon' },
+    { label: 'Scope', value: 'Design, front-end, 3D motion and copy' },
+    { label: 'Tools', value: 'Figma, AI tools, Next.js, three.js' },
+    { label: 'Languages', value: 'English, Portuguese, Spanish' },
     { label: 'Status', value: 'Not launched yet' },
   ],
 
   prototype: 'https://talpeye-prototype.vercel.app',
 
-  hero: {
-    src: `${media}/screens/01-hero.jpg`,
-    alt: 'Talpeye website hero: a refinery at night with the headline Keep your operation moving',
+  // The highlight: one object at a time, like a product page.
+  live: {
+    label: 'One object at a time',
+    statement:
+      'The part I put the most into. Instead of a busy plant, the camera shows one object at a time and follows a single reading from the machine to the planned repair.',
+    objects: [
+      { n: '01', name: 'Brain', text: 'A navy orb with the Talpeye sun mark turning inside, ringed by a live mesh of nodes.' },
+      { n: '02', name: 'Machine', text: 'A motor and gearbox on a white plinth, turning slowly, its status ring on watch.' },
+      { n: '03', name: 'Sensor', text: 'The Talpeye sensor drops onto the gearbox and vibration rings spread from it.' },
+      { n: '04', name: 'Platform', text: 'The reading travels up a line into the brain as small Talpeye marks.' },
+      { n: '05', name: 'Plan', text: 'A "repair planned" badge pops up and the ring turns green.' },
+    ],
+    note: 'Built in three.js, loaded only when the section is on screen. It runs here with the same code as the site.',
   },
 
   brief:
-    "Talpeye's product has many parts: sensors, a prediction model, a planner and a WhatsApp agent called Olly. The site had to show how they fit together without reading like a spec sheet.",
+    "Talpeye's product has many parts: sensors, a prediction model, a planner and a WhatsApp assistant called Olly. The site had to explain how they fit together to maintenance teams, plant directors and IT, without reading like a spec sheet.",
 
-  live: {
-    title: 'See it work',
-    text: 'The 3D showcase from the site, running live. Pick a step: the camera moves from the brain to the machine, the sensor drops onto the gearbox, the reading travels up and the repair gets booked.',
+  design: {
+    colours: [
+      { name: 'Ink', hex: '#15171C' },
+      { name: 'Paper', hex: '#FCFBF9' },
+      { name: 'Electric', hex: '#2D5BFF' },
+      { name: 'Glow', hex: '#6C8DFF' },
+      { name: 'Sky', hex: '#7AA3E8' },
+      { name: 'Signal', hex: '#FFD400' },
+      { name: 'OK', hex: '#1F9D57' },
+    ],
+    notes: [
+      'TeX Gyre Heros, a Helvetica-like sans, self-hosted',
+      'Light pages, with dark navy bands and drifting blue aurora for the product',
+      'One brain orb reused across the site: in 3D on the home page, in 2D on Integrations',
+      'Short titles with no full stops, plain engineer-to-engineer copy',
+    ],
   },
 
-  sections: [
-    {
-      src: `${media}/screens/02-how.jpg`,
-      title: 'How it works',
-      text: 'What goes in, what Talpeye does with it and what the team gets back, in one diagram.',
-    },
-    {
-      src: `${media}/screens/04-loop.jpg`,
-      title: 'Inside the platform',
-      text: "Report, Predict, Plan and Execute as tabs, each with a working mock-up: Olly's WhatsApp chat, the forecast chart, the week planner and the synced work order.",
-    },
-    {
-      src: `${media}/screens/05-industries.jpg`,
-      title: 'Industries',
-      text: 'Ten sectors, each with the machines that fail first and the signals Talpeye reads.',
-    },
-    {
-      src: `${media}/screens/06-rig.jpg`,
-      title: 'Health cards',
-      text: 'Green, yellow and red. Every machine gets a score you can read from across the plant.',
-    },
-    {
-      src: `${media}/screens/07-sensor.jpg`,
-      title: 'The sensor',
-      text: 'A 3D view of the sensor next to its four readings: vibration, ultrasound, magnetic flux and temperature.',
-    },
-    {
-      src: `${media}/screens/08-roles.jpg`,
-      title: 'Outcomes by role',
-      text: 'Seven roles, from technician to CEO, each with its own view and the numbers it answers for.',
-    },
-    {
-      src: `${media}/screens/09-research.jpg`,
-      title: 'Research',
-      text: 'Warning times the model found in public failure data from Metro do Porto, EDP, Petrobras and Scania.',
-    },
-    {
-      src: `${media}/screens/10-start.jpg`,
-      title: 'Pilot',
-      text: 'How a pilot starts: two machines first, thirty once the numbers hold.',
-    },
-    {
-      src: `${media}/screens/11-roi.jpg`,
-      title: 'Downtime calculator',
-      text: 'Sliders for the size of your plant. The yearly saving updates as you move them.',
-    },
+  build: [
+    'Next.js 16 and React 19, in TypeScript',
+    'three.js 0.160 for the showcase, the 3D phone, the sensor and the floating sensor, each loaded lazily',
+    'One stylesheet with CSS variables, no frameworks',
+    'English, Portuguese and Spanish with my own small translation layer',
+    'Respects reduced motion; analytics only after cookie consent',
+    'Hosted on Vercel',
+  ],
+
+  // The rest of the site: shown, not highlighted.
+  gallery: [
+    { src: `${media}/screens/01-hero.jpg`, title: 'Hero' },
+    { src: `${media}/screens/02-how.jpg`, title: 'How it works' },
+    { src: `${media}/screens/04-loop.jpg`, title: 'Inside the platform' },
+    { src: `${media}/screens/05-industries.jpg`, title: 'Industries' },
+    { src: `${media}/screens/06-rig.jpg`, title: 'Health cards' },
+    { src: `${media}/screens/07-sensor.jpg`, title: 'Sensor' },
+    { src: `${media}/screens/08-roles.jpg`, title: 'Outcomes by role' },
+    { src: `${media}/screens/09-research.jpg`, title: 'Research' },
+    { src: `${media}/screens/10-start.jpg`, title: 'Pilot' },
+    { src: `${media}/screens/11-roi.jpg`, title: 'Downtime calculator' },
   ],
 };

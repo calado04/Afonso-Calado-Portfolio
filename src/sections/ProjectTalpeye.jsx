@@ -8,7 +8,10 @@ import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 import './ProjectTonight.css'; // shared .case page styles
 import './ProjectTalpeye.css';
 
-/** Case-study page for the Talpeye website: header, hero, brief, then the site section by section. */
+/**
+ * Case-study page for the Talpeye website. The live 3D showcase leads (his focus);
+ * brief, design and build follow; the rest of the site is a small, quiet gallery.
+ */
 export default function ProjectTalpeye() {
   const rootRef = useRef(null);
 
@@ -24,9 +27,9 @@ export default function ProjectTalpeye() {
       gsap
         .timeline({ defaults: { ease: 'expo.out' } })
         .from('.case__intro > *', { autoAlpha: 0, y: 20, duration: 1, stagger: 0.08 })
-        .from('.talpeye__hero', { autoAlpha: 0, y: 48, scale: 0.97, duration: 1.4 }, 0.2);
+        .from('.talpeye__feature', { autoAlpha: 0, y: 48, scale: 0.98, duration: 1.4 }, 0.25);
 
-      gsap.utils.toArray('.case__reveal, .talpeye__shot').forEach((block) => {
+      gsap.utils.toArray('.case__reveal').forEach((block) => {
         gsap.from(block, {
           autoAlpha: 0,
           y: 40,
@@ -39,6 +42,8 @@ export default function ProjectTalpeye() {
     { scope: rootRef }
   );
 
+  const { live, design } = talpeye;
+
   return (
     <article ref={rootRef} className="case case--tonight case--talpeye" aria-labelledby="case-title">
       <header className="case__head edge">
@@ -47,11 +52,9 @@ export default function ProjectTalpeye() {
         </a>
 
         <div className="case__intro">
-          <div className="case__title-row">
-            <h1 id="case-title" className="case__title">
-              <img className="talpeye__mark" src="projects/talpeye/logo.png" alt={talpeye.title} />
-            </h1>
-          </div>
+          <h1 id="case-title" className="case__title">
+            <img className="talpeye__mark" src="projects/talpeye/logo.png" alt={talpeye.title} />
+          </h1>
           <p className="caps muted">{talpeye.tagline}</p>
           <p className="case__lede">{talpeye.oneLine}</p>
           <a className="talpeye__visit" href={talpeye.prototype} target="_blank" rel="noreferrer">
@@ -69,36 +72,79 @@ export default function ProjectTalpeye() {
         </dl>
       </header>
 
-      <div className="edge">
-        <img className="talpeye__hero" src={talpeye.hero.src} alt={talpeye.hero.alt} width="1800" height="1632" />
-      </div>
+      {/* ---------- The highlight: the single-object 3D showcase, live ---------- */}
+      <section className="talpeye__feature edge" aria-labelledby="talpeye-live">
+        <div className="talpeye__feature-head">
+          <h2 id="talpeye-live" className="talpeye__feature-title">
+            {live.label}
+          </h2>
+          <p className="talpeye__feature-text">{live.statement}</p>
+        </div>
 
+        <TalpeyeShowcase />
+
+        <ol className="talpeye__objects">
+          {live.objects.map((o) => (
+            <li key={o.n}>
+              <span className="muted">{o.n}</span>
+              <b>{o.name}</b>
+              <span className="muted">{o.text}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="caps muted talpeye__note">{live.note}</p>
+      </section>
+
+      {/* ---------- Brief ---------- */}
       <section className="case__section edge case__reveal">
         <h2 className="caps muted case__label">The brief</h2>
         <p className="case__statement">{talpeye.brief}</p>
       </section>
 
-      <section className="case__section edge" aria-labelledby="talpeye-live">
-        <h2 id="talpeye-live" className="caps muted case__label">
-          {talpeye.live.title}
-        </h2>
-        <p className="case__statement talpeye__live-text">{talpeye.live.text}</p>
-        <div className="talpeye__live">
-          <TalpeyeShowcase />
+      {/* ---------- Design language ---------- */}
+      <section className="case__section edge case__reveal">
+        <h2 className="caps muted case__label">Design language</h2>
+        <div className="case__body">
+          <ul className="talpeye__swatches" aria-label="Colours">
+            {design.colours.map((c) => (
+              <li key={c.hex}>
+                <span className="talpeye__swatch" style={{ background: c.hex }} />
+                <b>{c.name}</b>
+                <span className="muted">{c.hex}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="case__rows">
+            {design.notes.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="case__section edge" aria-labelledby="talpeye-site">
-        <h2 id="talpeye-site" className="caps muted case__label">The site</h2>
-        <div className="talpeye__shots">
-          {talpeye.sections.map((shot) => (
-            <figure key={shot.src} className="talpeye__shot">
-              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" width="1800" />
-              <figcaption>
-                <span className="case__phone-title">{shot.title}</span>
-                <span className="muted">{shot.text}</span>
-              </figcaption>
-            </figure>
+      {/* ---------- Build ---------- */}
+      <section className="case__section edge case__reveal">
+        <h2 className="caps muted case__label">Build</h2>
+        <div className="case__body">
+          <ul className="case__rows">
+            {talpeye.build.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------- The rest of the site, quietly ---------- */}
+      <section className="case__section edge case__reveal" aria-labelledby="talpeye-rest">
+        <h2 id="talpeye-rest" className="caps muted case__label">
+          The rest of the site
+        </h2>
+        <div className="talpeye__gallery">
+          {talpeye.gallery.map((shot) => (
+            <a key={shot.src} className="talpeye__thumb" href={shot.src} target="_blank" rel="noreferrer">
+              <img src={shot.src} alt={`Talpeye website: ${shot.title}`} loading="lazy" />
+              <span className="muted">{shot.title}</span>
+            </a>
           ))}
         </div>
       </section>
