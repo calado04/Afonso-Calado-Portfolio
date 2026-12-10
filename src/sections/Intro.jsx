@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useRef } from 'react';
 
 import SubjectHalftone from '../components/ui/SubjectHalftone';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
@@ -6,18 +6,6 @@ import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 import me from '../assets/snowboard-portrait.jpg';
 
 import './Intro.css';
-
-// Page ready: fonts and the window load, capped so a slow file never blocks the intro.
-const pageReady = () =>
-  Promise.race([
-    Promise.all([
-      document.fonts?.ready,
-      document.readyState === 'complete'
-        ? null
-        : new Promise((resolve) => window.addEventListener('load', resolve, { once: true })),
-    ]),
-    new Promise((resolve) => setTimeout(resolve, 4000)),
-  ]);
 
 /**
  * Opening headline on a white page (after a printed-portfolio reference):
@@ -55,31 +43,16 @@ export default function Intro() {
     { scope: rootRef }
   );
 
-  // Loading: the figure fills with ink from the bottom up while the page loads; the name follows once it is full.
-  const [ready] = useState(pageReady);
-  const playedRef = useRef(false);
-  const introRef = useRef(null);
-
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.set(['.hero__word', '.hero__label'], { autoAlpha: 0 });
-      introRef.current = gsap
-        .timeline({ paused: true, defaults: { ease: 'expo.out' } })
-        .fromTo('.hero__word', { yPercent: 60, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1.4, stagger: 0.12 })
-        .fromTo('.hero__label', { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.08 }, 0.5);
-      // Safety net: show the name even if the figure never finishes.
-      const fallback = gsap.delayedCall(7, () => play());
-      return () => fallback.kill();
+      gsap
+        .timeline({ defaults: { ease: 'expo.out' } })
+        .from('.hero__word', { yPercent: 60, autoAlpha: 0, duration: 1.4, stagger: 0.12 })
+        .from('.hero__label', { autoAlpha: 0, y: 10, duration: 1, stagger: 0.08 }, 0.5);
     },
     { scope: rootRef }
   );
-
-  const play = useCallback(() => {
-    if (playedRef.current) return;
-    playedRef.current = true;
-    introRef.current?.play();
-  }, []);
 
   return (
     <section ref={rootRef} id="intro" className="hero edge">
@@ -94,14 +67,7 @@ export default function Intro() {
             Afonso
           </span>
           <span className="hero__me">
-            <SubjectHalftone
-              className="hero__figure"
-              src={me}
-              alt="Me on a snowboard, as an ink silhouette"
-              wait={ready}
-              onFilled={play}
-              priority
-            />
+            <SubjectHalftone className="hero__figure" src={me} alt="Me on a snowboard, as an ink silhouette" priority />
           </span>
           <span className="hero__word" aria-hidden="true">
             Calado

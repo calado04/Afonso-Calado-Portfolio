@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { smoothstep } from '../background/fields';
+import { lerp, smoothstep } from '../background/fields';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
 
 import { buildInk } from './buildInk';
@@ -104,32 +104,18 @@ const findCrop = (image) => {
 /**
  * The figure from a photo, cut out as one solid ink silhouette with a rough, stamped edge
  * (after his ink-figure references). Bright snow and blue sky drop away, so it sits on a white page.
- * On load the ink fills the figure from the bottom up, over a faint ghost of the shape.
- * `wait` (a promise) holds the fill just short of the top until it resolves; `onFilled` runs when it is full.
+ * The ink spreads out from the body when it first comes into view.
  * `priority` builds this figure before the others (the hero).
  */
-export default function SubjectHalftone({
-  src,
-  alt,
-  color = '#0b0d13',
-  className = '',
-  close = 0,
-  head = 0,
-  wait = null,
-  onFilled = null,
-  priority = false,
-}) {
+export default function SubjectHalftone({ src, alt, color = '#0b0d13', className = '', close = 0, head = 0, priority = false }) {
   const canvasRef = useRef(null);
   const [ratio, setRatio] = useState(0.62);
-  // Latest callback without restarting the effect.
-  const filledRef = useRef(onFilled);
-  filledRef.current = onFilled;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas.getContext('2d');
     const reduceMotion = prefersReducedMotion();
-    const state = { fill: reduceMotion ? 1 : 0 };
+    const state = { reveal: reduceMotion ? 1 : 0 };
 
     const ink = document.createElement('canvas');
     const inkContext = ink.getContext('2d');
@@ -137,21 +123,20 @@ export default function SubjectHalftone({
 
     let image = null;
     let crop = null;
-    let ready = false;
+    let field = null;
+    let pixels = null;
     let cols = 0;
     let rows = 0;
     let width = 0;
     let height = 0;
     let frameId = 0;
     let tween;
+    let seen = null;
+    let words = null;
     let disposed = false;
-    let waiting = Boolean(wait);
-    wait?.then(() => {
-      waiting = false;
-      if (tween?.paused()) tween.resume();
-    });
-
-    const filled = () => filledRef.current?.();
+    // Colour in the canvas's little-endian RGBA word, alpha added per level.
+    const rgb = (blue << 16) | (green << 8) | red;
+    const lut = new Uint32Array(256);
 
     const build = () => {
       if (!image || !crop) return;
@@ -159,58 +144,49 @@ export default function SubjectHalftone({
       cols = Math.round(crop.width * scale);
       rows = Math.round(crop.height * scale);
       const mask = readMask(image, crop.x, crop.y, crop.width, crop.height, cols, rows);
-      // The field takes ~50–100 ms per figure: build it off the main thread, so the page stays smooth.
-      buildInk(mask, cols, rows, close, head, priority).then((field) => {
+      // The field takes ~50–100 ms per figure: build it off the main thread, so the headline animation stays smooth.
+      buildInk(mask, cols, rows, close, head, priority).then((result) => {
         if (disposed) return;
-        // Paint the ink shape once; the fill only changes how much of it is drawn.
+        // Field as bytes (0 … 1 → 0 … 255): each frame is then one table lookup per pixel.
+        field = new Uint8Array(result.length);
+        for (let index = 0; index < result.length; index += 1) {
+          field[index] = Math.max(0, Math.min(255, Math.round(result[index] * 255)));
+        }
         ink.width = cols;
         ink.height = rows;
-        const pixels = inkContext.createImageData(cols, rows);
-        const { data } = pixels;
-        for (let index = 0; index < field.length; index += 1) {
-          const at = index * 4;
-          data[at] = red;
-          data[at + 1] = green;
-          data[at + 2] = blue;
-          data[at + 3] = 255 * smoothstep(INK_EDGE, INK_EDGE + 0.04, field[index]);
-        }
-        inkContext.putImageData(pixels, 0, 0);
-        ready = true;
+        pixels = inkContext.createImageData(cols, rows);
+        words = new Uint32Array(pixels.data.buffer);
         requestDraw();
-        if (reduceMotion) {
-          filled();
-          return;
-        }
-        tween = gsap.to(state, {
-          fill: 1,
-          duration: 1.5,
-          ease: 'power1.inOut',
-          onUpdate: () => {
-            // Loading: stop just short of the top until the page is ready.
-            if (waiting && state.fill >= 0.9) tween.pause();
-            requestDraw();
-          },
-          onComplete: filled,
-        });
+        startWhenSeen();
       });
+    };
+
+    // Spread the ink only once the figure is on screen (the hero right away, the others when scrolled to).
+    const startWhenSeen = () => {
+      if (reduceMotion) return;
+      seen = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        seen.disconnect();
+        tween = gsap.to(state, { reveal: 1, duration: 1.6, delay: 0.2, ease: 'power3.out', onUpdate: requestDraw });
+      });
+      seen.observe(canvas);
     };
 
     const draw = () => {
       frameId = 0;
-      if (!ready || !width) return;
+      if (!field || !width) return;
+      // Threshold falls as the ink spreads: the core shows first, the limbs follow.
+      const edge = lerp(0.95, INK_EDGE, state.reveal);
+      for (let level = 0; level < 256; level += 1) {
+        const alpha = Math.round(255 * smoothstep(edge, edge + 0.04, level / 255));
+        lut[level] = ((alpha << 24) | rgb) >>> 0;
+      }
+      for (let index = 0; index < field.length; index += 1) words[index] = lut[field[index]];
+      inkContext.putImageData(pixels, 0, 0);
       context.clearRect(0, 0, width, height);
       context.imageSmoothingEnabled = true;
       context.imageSmoothingQuality = 'high';
-      // Ghost of the whole figure, then the ink from the bottom up to the fill line.
-      if (state.fill < 1) {
-        context.globalAlpha = 0.1;
-        context.drawImage(ink, 0, 0, width, height);
-        context.globalAlpha = 1;
-      }
-      const share = state.fill;
-      if (share <= 0) return;
-      const sourceTop = rows * (1 - share);
-      context.drawImage(ink, 0, sourceTop, cols, rows - sourceTop, 0, height * (1 - share), width, height * share);
+      context.drawImage(ink, 0, 0, width, height);
     };
 
     const requestDraw = () => {
@@ -239,17 +215,16 @@ export default function SubjectHalftone({
       setRatio(crop.width / crop.height);
       build();
     };
-    // Never leave the page waiting on a figure that cannot load.
-    img.onerror = filled;
     img.src = src;
 
     return () => {
       disposed = true;
       observer.disconnect();
+      seen?.disconnect();
       tween?.kill();
       cancelAnimationFrame(frameId);
     };
-  }, [src, color, close, head, wait, priority]);
+  }, [src, color, close, head, priority]);
 
   return (
     <canvas
