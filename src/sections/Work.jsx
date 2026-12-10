@@ -6,15 +6,13 @@ import { contact } from '../data/profile';
 import { projectGroups } from '../data/projects';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
-import carve from '../assets/snowboard-carve.jpg';
-import ride from '../assets/snowboard-ride.jpg';
-import me from '../assets/snowboard-portrait.jpg';
+import { ink } from '../assets/ink';
 
 import './Work.css';
 
 const figures = {
-  carve: { src: carve, alt: 'Me carving on a snowboard, as an ink silhouette' },
-  ride: { src: ride, alt: 'Me riding a snowboard, as an ink silhouette' },
+  carve: { ...ink.carve, alt: 'Me carving on a snowboard, as an ink silhouette' },
+  ride: { ...ink.ride, alt: 'Me riding a snowboard, as an ink silhouette' },
 };
 
 export default function Work() {
@@ -59,7 +57,7 @@ export default function Work() {
         <div className="work__sign-left">
           <p className="work__sign-name" aria-label="Afonso Calado">
             <span aria-hidden="true">Afonso Calado</span>
-            <SubjectHalftone className="work__sign-figure" src={me} alt="" />
+            <SubjectHalftone className="work__sign-figure" {...ink.portrait} alt="" />
           </p>
         </div>
         <div className="work__sign-info">

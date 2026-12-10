@@ -1,221 +1,164 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { lerp, smoothstep } from '../background/fields';
 import { gsap, prefersReducedMotion } from '../../lib/gsap';
+import { INK_EDGE } from '../../lib/ink/inkField';
 
-import { buildInk } from './buildInk';
-import { INK_EDGE } from './inkField';
+/** How wide the soft edge of the ink is, in field units. */
+const SOFT = 0.04;
 
-/** Largest side of the ink mask, in pixels (it is drawn scaled to the canvas). */
-const INK_SIZE = 640;
+/** Threshold before the ink spreads: only the core of the body shows. */
+const START_EDGE = 0.95;
 
-/** Resolution used to find the figure and crop around it. */
-const FIND_WIDTH = 220;
+const VERTEX = `
+attribute vec2 p;
+varying vec2 uv;
+void main() {
+  uv = vec2(p.x * 0.5 + 0.5, 0.5 - p.y * 0.5);
+  gl_Position = vec4(p, 0.0, 1.0);
+}`;
 
-/**
- * Darkness that belongs to the figure (0 … 1) for one pixel.
- * Dark clothing counts; snow (bright) and blue sky (blue far above red) do not.
- */
-const figureMask = (r, g, b) => {
-  const luma = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
-  const blueness = (b - r) / 255;
-  return smoothstep(0.42, 0.8, 1 - luma) * (1 - smoothstep(0.1, 0.22, blueness));
+const FRAGMENT = `
+precision mediump float;
+uniform sampler2D field;
+uniform float edge;
+uniform vec3 ink;
+varying vec2 uv;
+void main() {
+  float a = smoothstep(edge, edge + ${SOFT.toFixed(3)}, texture2D(field, uv).r);
+  gl_FragColor = vec4(ink * a, a);
+}`;
+
+/** WebGL drawer: the threshold runs on the GPU, so a frame costs next to nothing. Null if WebGL is missing. */
+const glDrawer = (canvas, image, color) => {
+  const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
+  if (!gl) return null;
+  const shader = (type, source) => {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, source);
+    gl.compileShader(s);
+    return s;
+  };
+  const program = gl.createProgram();
+  gl.attachShader(program, shader(gl.VERTEX_SHADER, VERTEX));
+  gl.attachShader(program, shader(gl.FRAGMENT_SHADER, FRAGMENT));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+  gl.useProgram(program);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(program, 'p');
+  gl.enableVertexAttribArray(at);
+  gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+
+  const texture = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
+  // Linear filtering smooths the field when it is drawn larger than its pixels: clean edges at any size.
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+  const edgeAt = gl.getUniformLocation(program, 'edge');
+  gl.uniform3f(gl.getUniformLocation(program, 'ink'), ...color.map((c) => c / 255));
+
+  return (edge) => {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform1f(edgeAt, edge);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
 };
 
-/** Reads an image region into a mask grid of `cols` × `rows`. */
-const readMask = (image, sx, sy, sw, sh, cols, rows) => {
-  const probe = document.createElement('canvas');
-  probe.width = cols;
-  probe.height = rows;
-  const context = probe.getContext('2d', { willReadFrequently: true });
-  // Shrink in halves: Safari's one-step downscale skips pixels, which lost thin parts (head, goggle band).
-  let source = image;
-  let [x, y, w, h] = [sx, sy, sw, sh];
-  while (w > cols * 2 && h > rows * 2) {
-    const half = document.createElement('canvas');
-    half.width = Math.max(cols, Math.round(w / 2));
-    half.height = Math.max(rows, Math.round(h / 2));
-    const halfContext = half.getContext('2d');
-    halfContext.imageSmoothingQuality = 'high';
-    halfContext.drawImage(source, x, y, w, h, 0, 0, half.width, half.height);
-    source = half;
-    [x, y, w, h] = [0, 0, half.width, half.height];
-  }
-  context.imageSmoothingQuality = 'high';
-  context.drawImage(source, x, y, w, h, 0, 0, cols, rows);
-  const { data } = context.getImageData(0, 0, cols, rows);
-  const mask = new Float32Array(cols * rows);
-  for (let index = 0; index < mask.length; index += 1) {
-    mask[index] = figureMask(data[index * 4], data[index * 4 + 1], data[index * 4 + 2]);
-  }
-  return mask;
-};
-
-/** Box around the biggest connected dark shape (me, not lift towers or far-away people), padded. */
-const findCrop = (image) => {
-  const cols = FIND_WIDTH;
-  const rows = Math.round((FIND_WIDTH * image.naturalHeight) / image.naturalWidth);
-  const mask = readMask(image, 0, 0, image.naturalWidth, image.naturalHeight, cols, rows);
-
-  const seen = new Uint8Array(cols * rows);
-  const stack = new Int32Array(cols * rows);
-  let best = null;
-  for (let seed = 0; seed < mask.length; seed += 1) {
-    if (seen[seed] || mask[seed] <= 0.5) continue;
-    const box = { size: 0, x0: cols, y0: rows, x1: 0, y1: 0 };
-    let top = 0;
-    stack[top++] = seed;
-    seen[seed] = 1;
-    while (top) {
-      const at = stack[--top];
-      const x = at % cols;
-      const y = (at - x) / cols;
-      box.size += 1;
-      box.x0 = Math.min(box.x0, x);
-      box.x1 = Math.max(box.x1, x);
-      box.y0 = Math.min(box.y0, y);
-      box.y1 = Math.max(box.y1, y);
-      for (let dy = -1; dy <= 1; dy += 1) {
-        for (let dx = -1; dx <= 1; dx += 1) {
-          const nx = x + dx;
-          const ny = y + dy;
-          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
-          const next = ny * cols + nx;
-          if (seen[next] || mask[next] <= 0.5) continue;
-          seen[next] = 1;
-          stack[top++] = next;
-        }
-      }
+/** 2D fallback: one table lookup per field pixel. */
+const canvasDrawer = (canvas, image, [red, green, blue]) => {
+  const context = canvas.getContext('2d');
+  const cols = image.naturalWidth;
+  const rows = image.naturalHeight;
+  const ink = document.createElement('canvas');
+  ink.width = cols;
+  ink.height = rows;
+  const inkContext = ink.getContext('2d', { willReadFrequently: true });
+  inkContext.drawImage(image, 0, 0);
+  const source = inkContext.getImageData(0, 0, cols, rows).data;
+  const field = new Uint8Array(cols * rows);
+  for (let index = 0; index < field.length; index += 1) field[index] = source[index * 4];
+  const pixels = inkContext.createImageData(cols, rows);
+  const words = new Uint32Array(pixels.data.buffer);
+  const lut = new Uint32Array(256);
+  const rgb = (blue << 16) | (green << 8) | red;
+  return (edge) => {
+    for (let level = 0; level < 256; level += 1) {
+      lut[level] = ((Math.round(255 * smoothstep(edge, edge + SOFT, level / 255)) << 24) | rgb) >>> 0;
     }
-    if (!best || box.size > best.size) best = box;
-  }
-  if (!best) return { x: 0, y: 0, width: image.naturalWidth, height: image.naturalHeight };
-
-  const padX = (best.x1 - best.x0 + 1) * 0.14;
-  const padY = (best.y1 - best.y0 + 1) * 0.08;
-  const scale = image.naturalWidth / cols;
-  const left = Math.max(0, (best.x0 - padX) * scale);
-  const top = Math.max(0, (best.y0 - padY) * scale);
-  const right = Math.min(image.naturalWidth, (best.x1 + 1 + padX) * scale);
-  const bottom = Math.min(image.naturalHeight, (best.y1 + 1 + padY) * scale);
-  return { x: left, y: top, width: right - left, height: bottom - top };
+    for (let index = 0; index < field.length; index += 1) words[index] = lut[field[index]];
+    inkContext.putImageData(pixels, 0, 0);
+    context.setTransform(1, 0, 0, 1, 0, 0);
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(ink, 0, 0, canvas.width, canvas.height);
+  };
 };
 
 /**
- * The figure from a photo, cut out as one solid ink silhouette with a rough, stamped edge
- * (after his ink-figure references). Bright snow and blue sky drop away, so it sits on a white page.
- * The ink spreads out from the body when it first comes into view.
- * `priority` builds this figure before the others (the hero).
+ * Me as one solid ink silhouette with a rough, stamped edge (after his ink-figure references).
+ * `field` and `ratio` come from src/assets/ink (pre-rendered from a photo by lib/ink/makeInkField.js).
+ * The ink spreads out from the body as soon as the figure is on screen: the core first, the limbs after.
  */
-export default function SubjectHalftone({ src, alt, color = '#0b0d13', className = '', close = 0, head = 0, priority = false }) {
+export default function SubjectHalftone({ field, ratio, alt, color = '#0b0d13', className = '' }) {
   const canvasRef = useRef(null);
-  const [ratio, setRatio] = useState(0.62);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const context = canvas.getContext('2d');
     const reduceMotion = prefersReducedMotion();
     const state = { reveal: reduceMotion ? 1 : 0 };
+    const rgb = [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16));
 
-    const ink = document.createElement('canvas');
-    const inkContext = ink.getContext('2d');
-    const [red, green, blue] = [1, 3, 5].map((at) => parseInt(color.slice(at, at + 2), 16));
-
-    let image = null;
-    let crop = null;
-    let field = null;
-    let pixels = null;
-    let cols = 0;
-    let rows = 0;
-    let width = 0;
-    let height = 0;
+    let draw = null;
     let frameId = 0;
     let tween;
-    let seen = null;
-    let words = null;
+    let seen;
     let disposed = false;
-    // Colour in the canvas's little-endian RGBA word, alpha added per level.
-    const rgb = (blue << 16) | (green << 8) | red;
-    const lut = new Uint32Array(256);
 
-    const build = () => {
-      if (!image || !crop) return;
-      const scale = INK_SIZE / Math.max(crop.width, crop.height);
-      cols = Math.round(crop.width * scale);
-      rows = Math.round(crop.height * scale);
-      const mask = readMask(image, crop.x, crop.y, crop.width, crop.height, cols, rows);
-      // The field takes ~50–100 ms per figure: build it off the main thread, so the headline animation stays smooth.
-      buildInk(mask, cols, rows, close, head, priority).then((result) => {
-        if (disposed) return;
-        // Field as bytes (0 … 1 → 0 … 255): each frame is then one table lookup per pixel.
-        field = new Uint8Array(result.length);
-        for (let index = 0; index < result.length; index += 1) {
-          field[index] = Math.max(0, Math.min(255, Math.round(result[index] * 255)));
-        }
-        ink.width = cols;
-        ink.height = rows;
-        pixels = inkContext.createImageData(cols, rows);
-        words = new Uint32Array(pixels.data.buffer);
-        requestDraw();
-        startWhenSeen();
-      });
-    };
-
-    // Spread the ink only once the figure is on screen (the hero right away, the others when scrolled to).
-    const startWhenSeen = () => {
-      if (reduceMotion) return;
-      seen = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        seen.disconnect();
-        tween = gsap.to(state, { reveal: 1, duration: 1.6, delay: 0.2, ease: 'power3.out', onUpdate: requestDraw });
-      });
-      seen.observe(canvas);
-    };
-
-    const draw = () => {
+    const frame = () => {
       frameId = 0;
-      if (!field || !width) return;
-      // Threshold falls as the ink spreads: the core shows first, the limbs follow.
-      const edge = lerp(0.95, INK_EDGE, state.reveal);
-      for (let level = 0; level < 256; level += 1) {
-        const alpha = Math.round(255 * smoothstep(edge, edge + 0.04, level / 255));
-        lut[level] = ((alpha << 24) | rgb) >>> 0;
-      }
-      for (let index = 0; index < field.length; index += 1) words[index] = lut[field[index]];
-      inkContext.putImageData(pixels, 0, 0);
-      context.clearRect(0, 0, width, height);
-      context.imageSmoothingEnabled = true;
-      context.imageSmoothingQuality = 'high';
-      context.drawImage(ink, 0, 0, width, height);
+      draw?.(lerp(START_EDGE, INK_EDGE, state.reveal));
     };
-
     const requestDraw = () => {
-      if (!frameId) frameId = requestAnimationFrame(draw);
+      if (!frameId) frameId = requestAnimationFrame(frame);
     };
 
     const resize = () => {
       const box = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = box.width;
-      height = box.height;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.max(1, Math.round(box.width * dpr));
+      canvas.height = Math.max(1, Math.round(box.height * dpr));
       requestDraw();
     };
-
     const observer = new ResizeObserver(resize);
-    observer.observe(canvas);
 
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
-      image = img;
-      crop = findCrop(img);
-      setRatio(crop.width / crop.height);
-      build();
-    };
-    img.src = src;
+    const image = new Image();
+    image.src = field;
+    image
+      .decode()
+      .then(() => {
+        if (disposed) return;
+        draw = glDrawer(canvas, image, rgb) ?? canvasDrawer(canvas, image, rgb);
+        observer.observe(canvas);
+        if (reduceMotion) return;
+        // Start when on screen: the hero right away, the lower figures when scrolled to.
+        seen = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          seen.disconnect();
+          tween = gsap.to(state, { reveal: 1, duration: 1.6, ease: 'power3.out', onUpdate: requestDraw });
+        });
+        seen.observe(canvas);
+      })
+      .catch(() => {});
 
     return () => {
       disposed = true;
@@ -224,7 +167,7 @@ export default function SubjectHalftone({ src, alt, color = '#0b0d13', className
       tween?.kill();
       cancelAnimationFrame(frameId);
     };
-  }, [src, color, close, head, priority]);
+  }, [field, color]);
 
   return (
     <canvas

@@ -1,4 +1,4 @@
-import { hash2, lerp } from '../background/fields';
+import { hash2, lerp } from '../../components/background/fields';
 
 /** Ink field for SubjectHalftone: turns the figure mask into the blobby, torn-edged ink shape.
  * Pure maths, no DOM: it runs inside inkWorker.js (and on the main thread if workers are missing). */

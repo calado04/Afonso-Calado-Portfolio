@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import SubjectHalftone from '../components/ui/SubjectHalftone';
 import { gsap, prefersReducedMotion, useGSAP } from '../lib/gsap';
 
-import me from '../assets/snowboard-portrait.jpg';
+import { ink } from '../assets/ink';
 
 import './Intro.css';
 
@@ -67,7 +67,7 @@ export default function Intro() {
             Afonso
           </span>
           <span className="hero__me">
-            <SubjectHalftone className="hero__figure" src={me} alt="Me on a snowboard, as an ink silhouette" priority />
+            <SubjectHalftone className="hero__figure" {...ink.portrait} alt="Me on a snowboard, as an ink silhouette" />
           </span>
           <span className="hero__word" aria-hidden="true">
             Calado
