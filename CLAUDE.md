@@ -59,7 +59,7 @@ src/
   lib/lenis.js, lib/navigate.js, hooks/useRoute.js   tiny hash router + smooth section links
   hooks/useSmoothScroll.js  Lenis driven by gsap.ticker, ScrollTrigger.refresh on fonts/load
   components/background/SkyToGlow.jsx + fields.js   canvas: halftone squares dissolve into a soft blue glow
-  components/ui/          Header, FooterBar, ProjectTile, SubjectHalftone (ink cut-outs), ToolDock (tool icons dock), TonightLogo (SVG)
+  components/ui/          Header, FooterBar, ProjectTile, SubjectHalftone (ink cut-outs; its heavy field maths is in inkField.js and runs in a Web Worker, inkWorker.js via buildInk.js, so the hero animation doesn't stutter), ToolDock (tool icons dock), TonightLogo (SVG)
   sections/               Intro, Work, About, ProjectTonight, ProjectMls (+ CSS each)
   styles/tokens.css       colours, type scale, spacing
 public/
