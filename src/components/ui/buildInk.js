@@ -14,6 +14,8 @@ const getWorker = () => {
     worker.onmessage = ({ data: { id, field } }) => {
       pending.get(id)?.resolve(field);
       pending.delete(id);
+      busy = false;
+      pump();
     };
     worker.onerror = () => {
       failed = true;
@@ -21,6 +23,8 @@ const getWorker = () => {
       // Finish anything still waiting on the main thread.
       for (const job of pending.values()) job.resolve(buildField(job.mask, job.cols, job.rows, job.close, job.head));
       pending.clear();
+      busy = false;
+      pump();
     };
   } catch {
     failed = true;
@@ -28,14 +32,31 @@ const getWorker = () => {
   return worker;
 };
 
-/** Resolves with the ink field for a figure mask. */
-export const buildInk = (mask, cols, rows, close = 0, head = 0) => {
+// One job at a time, so a priority figure (the hero) can jump the queue.
+const queue = [];
+let busy = false;
+
+const pump = () => {
+  if (busy || !queue.length) return;
+  const job = queue.shift();
   const target = getWorker();
-  if (!target) return Promise.resolve(buildField(mask, cols, rows, close, head));
-  return new Promise((resolve) => {
-    const id = nextId++;
-    // Keep a copy for the fallback: the worker gets the original buffer.
-    pending.set(id, { resolve, mask: mask.slice(), cols, rows, close, head });
-    target.postMessage({ id, mask, cols, rows, close, head }, [mask.buffer]);
-  });
+  if (!target) {
+    job.resolve(buildField(job.mask, job.cols, job.rows, job.close, job.head));
+    pump();
+    return;
+  }
+  busy = true;
+  const id = nextId++;
+  // Keep a copy for the fallback: the worker gets the original buffer.
+  pending.set(id, { ...job, mask: job.mask.slice() });
+  target.postMessage({ id, mask: job.mask, cols: job.cols, rows: job.rows, close: job.close, head: job.head }, [job.mask.buffer]);
 };
+
+/** Resolves with the ink field for a figure mask. `first` puts it at the front of the queue. */
+export const buildInk = (mask, cols, rows, close = 0, head = 0, first = false) =>
+  new Promise((resolve) => {
+    const job = { resolve, mask, cols, rows, close, head };
+    if (first) queue.unshift(job);
+    else queue.push(job);
+    pump();
+  });
